@@ -609,9 +609,23 @@
     </div>
   </div>
 
-  <!-- Alt Bilgi -->
-  <footer class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 mt-6 border-t border-ivoryBorder dark:border-nightBorder text-center text-xs text-slate-500 dark:text-slate-400">
-    Kur'an Ezber &amp; Kelime Takip Uygulaması • Meal Kaynağı: <strong class="font-semibold text-slate-700 dark:text-slate-300">Diyanet İşleri Başkanlığı Meali</strong> • Kelimelere tıklayarak istediğiniz noktadan dinlemeye başlayabilirsiniz.
+  <!-- Alt Bilgi & İletişim -->
+  <footer class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 mt-6 border-t border-ivoryBorder dark:border-nightBorder text-center text-xs text-slate-500 dark:text-slate-400 space-y-2.5">
+    <div>
+      Kur'an Ezber &amp; Kelime Takip Uygulaması • Meal Kaynağı: <strong class="font-semibold text-slate-700 dark:text-slate-300">Diyanet İşleri Başkanlığı Meali</strong>
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <span>Görüş, öneri ve hata bildirimi:</span>
+      <a href="mailto:14karakas@gmail.com?subject=Kur'an%20Ezber%20Geri%20Bildirim" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ivoryCard dark:bg-nightCard border border-ivoryBorder dark:border-nightBorder hover:border-emeraldBrand text-emeraldBrand dark:text-emerald-300 font-semibold transition">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <span>14karakas@gmail.com</span>
+      </a>
+      <button id="copyContactEmailBtn" type="button" class="px-2.5 py-1 rounded-full bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder hover:border-emeraldBrand text-[11px] font-medium text-slate-600 dark:text-slate-300 transition" title="E-posta adresini kopyala">
+        Kopyala
+      </button>
+    </div>
   </footer>
 
   <!-- Ana HTML5 Audio Elementi -->
@@ -3704,6 +3718,18 @@
         localStorage.setItem('kuranEzber_theme', isDark ? 'dark' : 'light');
       } catch (_) {}
     });
+
+    const copyEmailBtn = document.getElementById('copyContactEmailBtn');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('14karakas@gmail.com').then(() => {
+            copyEmailBtn.textContent = 'Kopyalandı ✓';
+            setTimeout(() => { copyEmailBtn.textContent = 'Kopyala'; }, 2000);
+          }).catch(() => {});
+        }
+      });
+    }
 
     // Başlangıç: İlk açılışta 1. Fatiha Suresi
     populateJuzSelect();

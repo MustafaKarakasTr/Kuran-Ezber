@@ -16,3 +16,8 @@ Kelime kelime sesli takip, Diyanet İşleri Başkanlığı meali, ayet ve aralı
 ## Çalıştırma
 
 Herhangi bir derleme adımı gerekmez; `index.html` dosyasını doğrudan tarayıcıda açabilir veya yerel bir statik sunucu (`python3 -m http.server`) üzerinden çalıştırabilirsiniz.
+
+## İletişim
+
+Görüş, öneri ve hata bildirimleri için: **14karakas@gmail.com**
+
