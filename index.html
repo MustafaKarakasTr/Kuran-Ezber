@@ -351,26 +351,20 @@
             </div>
           </div>
 
-          <!-- Okuma Hızı -->
-          <div class="flex items-center justify-between gap-2 pt-1">
-            <span class="text-xs font-medium text-slate-600 dark:text-slate-400">Okuma Hızı:</span>
-            <div class="inline-flex rounded-xl bg-ivoryBg dark:bg-nightBg p-1 border border-ivoryBorder dark:border-nightBorder">
-              <button type="button" data-speed="0.75" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 transition">0.75x</button>
-              <button type="button" data-speed="1" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition">1x</button>
-              <button type="button" data-speed="1.25" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 transition">1.25x</button>
+          <!-- Okuma Hızı (0.75x – 2x) -->
+          <div class="pt-2 border-t border-ivoryBorder/70 dark:border-nightBorder/70 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-600 dark:text-slate-400">Okuma Hızı:</span>
+              <span id="activeSpeedBadge" class="text-[11px] font-mono font-bold text-emeraldBrand dark:text-emerald-400">1x</span>
             </div>
-          </div>
-
-          <!-- Takip İnce Ayarı Kaydırıcısı -->
-          <div class="pt-2 border-t border-ivoryBorder/70 dark:border-nightBorder/70 space-y-1">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="font-medium text-slate-600 dark:text-slate-400">Takip İnce Ayarı</span>
-              <div class="flex items-center gap-1.5">
-                <span id="syncOffsetValue" class="font-mono font-semibold text-slate-700 dark:text-slate-300">0.00 sn</span>
-                <button id="resetSyncOffsetBtn" type="button" class="text-[10px] text-slate-400 hover:text-emeraldBrand underline">Sıfırla</button>
-              </div>
+            <div class="grid grid-cols-6 gap-1 p-1 rounded-xl bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder">
+              <button type="button" data-speed="0.75" class="speed-btn py-1 rounded-lg text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">0.75x</button>
+              <button type="button" data-speed="1" class="speed-btn py-1 rounded-lg text-[11px] font-semibold bg-emeraldBrand text-white shadow-xs transition">1x</button>
+              <button type="button" data-speed="1.25" class="speed-btn py-1 rounded-lg text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">1.25x</button>
+              <button type="button" data-speed="1.5" class="speed-btn py-1 rounded-lg text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">1.5x</button>
+              <button type="button" data-speed="1.75" class="speed-btn py-1 rounded-lg text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">1.75x</button>
+              <button type="button" data-speed="2" class="speed-btn py-1 rounded-lg text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">2x</button>
             </div>
-            <input id="syncOffsetSlider" type="range" min="-1.5" max="1.5" step="0.05" value="0" class="w-full accent-emeraldBrand cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg" aria-label="Takip İnce Ayarı" />
           </div>
         </div>
 
@@ -1357,7 +1351,6 @@
       playbackSourceMode: 'ayah-qcom',
       activeVerseStartMs: 0,
       activeVerseEndMs: 0,
-      syncOffsetSec: 0,
       currentVerseIdx: 0,
       activeWordId: null,
       isPlaying: false,
@@ -1495,9 +1488,7 @@
       endActionHint: document.getElementById('endActionHint'),
       endActionGroup: document.getElementById('endActionGroup'),
       endActionNextPageBtn: document.getElementById('endActionNextPageBtn'),
-      syncOffsetValue: document.getElementById('syncOffsetValue'),
-      resetSyncOffsetBtn: document.getElementById('resetSyncOffsetBtn'),
-      syncOffsetSlider: document.getElementById('syncOffsetSlider'),
+      activeSpeedBadge: document.getElementById('activeSpeedBadge'),
       repeatCounterBadge: document.getElementById('repeatCounterBadge'),
       rangeTourBadge: document.getElementById('rangeTourBadge'),
       repeatProgressBar: document.getElementById('repeatProgressBar'),
@@ -3066,6 +3057,11 @@
       playVerse(verseIdx, 0);
     }
 
+    function applyPlaybackRate() {
+      dom.audio.defaultPlaybackRate = state.playbackRate;
+      dom.audio.playbackRate = state.playbackRate;
+    }
+
     function playNextIntroStage() {
       if (!state.introQueue.length) {
         state.isPlayingIntro = false;
@@ -3103,15 +3099,16 @@
       audio.dataset.activeChapterUrl = '';
       audio.dataset.fallbackUrls = JSON.stringify(urls.slice(1));
       audio.dataset.fallbackIdx = '0';
-      audio.playbackRate = state.playbackRate;
 
       audio.addEventListener('loadedmetadata', () => {
         if (playbackToken !== state.playbackRequestToken) return;
+        applyPlaybackRate();
         state.isTransitioningVerse = false;
         dom.timeDuration.textContent = formatTime(audio.duration);
       }, { once: true });
 
       audio.src = urls[0];
+      applyPlaybackRate();
 
       const p = audio.play();
       if (p && typeof p.then === 'function') {
@@ -3211,8 +3208,6 @@
       }
 
       const audio = dom.audio;
-      audio.playbackRate = state.playbackRate;
-
       const qRec = state.reciterAudioMap.get(verse.verseKey);
       const chapRec = state.chapterRecitationMap.get(verse.surahNumber);
       const everyAyahUrl = buildEveryAyahUrl(state.reciterFolder, verse.surahNumber, verse.numberInSurah);
@@ -3225,6 +3220,7 @@
 
         const onMeta = () => {
           if (playbackToken !== state.playbackRequestToken) return;
+          applyPlaybackRate();
           state.isTransitioningVerse = false;
           dom.timeDuration.textContent = formatTime(audio.duration);
           if (relSeek > 0 && isFinite(audio.duration)) {
@@ -3233,6 +3229,7 @@
         };
         audio.addEventListener('loadedmetadata', onMeta, { once: true });
         audio.src = qRec.audioUrl;
+        applyPlaybackRate();
       } else if (chapRec && chapRec.timestampsMap.has(verse.verseKey)) {
         state.playbackSourceMode = 'chapter-qcom';
         const ts = chapRec.timestampsMap.get(verse.verseKey);
@@ -3244,6 +3241,7 @@
         const startSec = (ts.fromMs / 1000) + (relSeek * ((ts.toMs - ts.fromMs) / 1000));
         const applyChapterSeek = () => {
           if (playbackToken !== state.playbackRequestToken) return;
+          applyPlaybackRate();
           audio.currentTime = Math.max(0, startSec);
           state.isTransitioningVerse = false;
           dom.timeDuration.textContent = formatTime((ts.toMs - ts.fromMs) / 1000);
@@ -3256,6 +3254,7 @@
           if (audio.dataset.activeChapterUrl !== chapRec.audioUrl) {
             audio.dataset.activeChapterUrl = chapRec.audioUrl;
             audio.src = chapRec.audioUrl;
+            applyPlaybackRate();
           }
         }
       } else {
@@ -3266,6 +3265,7 @@
 
         const onMeta = () => {
           if (playbackToken !== state.playbackRequestToken) return;
+          applyPlaybackRate();
           state.isTransitioningVerse = false;
           dom.timeDuration.textContent = formatTime(audio.duration);
           if (relSeek > 0 && isFinite(audio.duration)) {
@@ -3274,6 +3274,7 @@
         };
         audio.addEventListener('loadedmetadata', onMeta, { once: true });
         audio.src = everyAyahUrl;
+        applyPlaybackRate();
       }
 
       const playPromise = audio.play();
@@ -3511,11 +3512,11 @@
 
         const chapRec = state.chapterRecitationMap.get(verse.surahNumber);
         const ts = chapRec && chapRec.timestampsMap.get(verse.verseKey);
-        const curMs = (curSec + state.syncOffsetSec) * 1000;
+        const curMs = curSec * 1000;
         let matchedWord = findWordBySegments(verse, ts && ts.segments, curMs);
 
         if (!matchedWord) {
-          const ratio = Math.min(0.999, Math.max(0, (relElapsed + state.syncOffsetSec) / vDur));
+          const ratio = Math.min(0.999, Math.max(0, relElapsed / vDur));
           matchedWord = verse.words.find((w) => ratio >= w.relStart && ratio <= w.relEnd) || verse.words[verse.words.length - 1];
         }
         if (matchedWord) highlightWord(matchedWord, verse);
@@ -3524,12 +3525,12 @@
         dom.timeElapsed.textContent = formatTime(curSec);
         if (isFinite(dur) && dur > 0) {
           dom.audioScrubber.value = ((curSec / dur) * 100).toFixed(1);
-          const curMs = (curSec + state.syncOffsetSec) * 1000;
+          const curMs = curSec * 1000;
           const qRec = state.reciterAudioMap.get(verse.verseKey);
           let matchedWord = findWordBySegments(verse, qRec && qRec.segments, curMs);
 
           if (!matchedWord) {
-            const ratio = Math.min(0.999, Math.max(0, (curSec + state.syncOffsetSec) / dur));
+            const ratio = Math.min(0.999, Math.max(0, curSec / dur));
             matchedWord = verse.words.find((w) => ratio >= w.relStart && ratio <= w.relEnd) || verse.words[verse.words.length - 1];
           }
           if (matchedWord) highlightWord(matchedWord, verse);
@@ -3694,7 +3695,10 @@
     }
 
     // Audio Events
-    dom.audio.addEventListener('play', () => updatePlayPauseButtonsUI(true));
+    dom.audio.addEventListener('play', () => {
+      applyPlaybackRate();
+      updatePlayPauseButtonsUI(true);
+    });
     dom.audio.addEventListener('pause', () => {
       if (!state.isTransitioningVerse && !state.pauseTimerId) {
         updatePlayPauseButtonsUI(false);
@@ -4054,7 +4058,8 @@
       btn.addEventListener('click', () => {
         const spd = Number(btn.dataset.speed);
         state.playbackRate = spd;
-        dom.audio.playbackRate = spd;
+        applyPlaybackRate();
+        dom.activeSpeedBadge.textContent = `${spd}x`;
         document.querySelectorAll('.speed-btn').forEach((b) => {
           b.classList.remove('bg-emeraldBrand', 'text-white', 'shadow-xs', 'font-semibold');
           b.classList.add('text-slate-600', 'dark:text-slate-400', 'font-medium');
@@ -4062,18 +4067,6 @@
         btn.classList.add('bg-emeraldBrand', 'text-white', 'shadow-xs', 'font-semibold');
         btn.classList.remove('text-slate-600', 'dark:text-slate-400', 'font-medium');
       });
-    });
-
-    dom.syncOffsetSlider.addEventListener('input', (e) => {
-      state.syncOffsetSec = parseFloat(e.target.value);
-      const sign = state.syncOffsetSec > 0 ? '+' : '';
-      dom.syncOffsetValue.textContent = `${sign}${state.syncOffsetSec.toFixed(2)} sn`;
-    });
-
-    dom.resetSyncOffsetBtn.addEventListener('click', () => {
-      state.syncOffsetSec = 0;
-      dom.syncOffsetSlider.value = '0';
-      dom.syncOffsetValue.textContent = '0.00 sn';
     });
 
     dom.startVerseSelect.addEventListener('change', (e) => {
