@@ -143,20 +143,23 @@
             </span>
           </div>
           <p class="text-xs text-slate-500 dark:text-slate-400">
-            Kelime Takibi • Sayfa Sayfa Okuma • Kolay Ezber Modu
+            Kelime Takibi • Sayfa Sayfa Okuma • Osmanlı Usulü Ezber
           </p>
         </div>
       </div>
 
       <!-- Mod Seçici, Sure / Sayfa Seçici, Hafız Seçici ve Tema Butonu -->
       <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto">
-        <!-- Mod Anahtarı: Sure / Sayfa -->
+        <!-- Mod Anahtarı: Sure / Sayfa / Osmanlı Ezber -->
         <div id="modeSwitchGroup" class="inline-flex rounded-xl bg-ivoryBg dark:bg-nightBg p-1 border border-ivoryBorder dark:border-nightBorder shrink-0" role="tablist" aria-label="Okuma Modu">
           <button id="modeSurahBtn" type="button" data-mode="surah" class="mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition">
             Sure Modu
           </button>
           <button id="modePageBtn" type="button" data-mode="page" class="mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
             Sayfa Modu
+          </button>
+          <button id="modeOttomanBtn" type="button" data-mode="ottoman" class="mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-amber-800 dark:text-amber-300 hover:text-amber-950 dark:hover:text-amber-200 transition flex items-center gap-1">
+            <span>Osmanlı Ezber</span>
           </button>
         </div>
 
@@ -492,6 +495,146 @@
 
       <!-- SAĞ SÜTUN: MUSHAF AKIŞI & AYET KARTLARI -->
       <section class="lg:col-span-7 xl:col-span-8 space-y-4">
+
+        <!-- OSMANLI USULÜ EZBER MERKEZİ PANELİ -->
+        <div id="ottomanControlPanel" class="hidden rounded-2xl bg-gradient-to-br from-amber-50/90 via-ivoryCard to-emerald-50/60 dark:from-amber-950/30 dark:via-nightCard dark:to-emerald-950/30 border border-amber-500/35 dark:border-amber-400/25 p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ivoryBorder/80 dark:border-nightBorder/80 pb-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-900 dark:text-amber-300 border border-amber-500/30">
+                  Osmanlı Usulü Hafızlık
+                </span>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                  Son N Sayfa (4'lü / 5'li) &amp; Klasik Cüz-Tur Sistemi
+                </h2>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                Yeni ezberlediğiniz <strong>Ham</strong> sayfayı önceki <strong>Has</strong> sayfalarla birleştirerek okuyun veya dinleyin.
+              </p>
+            </div>
+
+            <!-- Alt Yöntem Seçici -->
+            <div class="inline-flex rounded-xl bg-ivoryBg dark:bg-nightBg p-1 border border-ivoryBorder dark:border-nightBorder">
+              <button id="ottomanSysWindowBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition">
+                N'li Paket (Son 4 Sayfa)
+              </button>
+              <button id="ottomanSysCuzTurBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+                Klasik Cüz &amp; Tur (20×30)
+              </button>
+            </div>
+          </div>
+
+          <!-- ALT MOD 1: N'Lİ PAKET / SON N SAYFA KONTROLLERİ (4'lü Gidenler vb.) -->
+          <div id="ottomanWindowControls" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <!-- Kaçlı Gidiliyor? -->
+              <div class="sm:col-span-7 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Kaçlı Gidiyorsunuz? (Sayfa Paketi)</span>
+                  <div class="flex items-center gap-1">
+                    <label for="ottomanCustomCountInput" class="text-[11px] text-slate-500 dark:text-slate-400">Özel:</label>
+                    <input id="ottomanCustomCountInput" type="number" min="1" max="20" value="4" class="w-12 rounded-lg bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder px-1.5 py-0.5 text-xs font-mono font-bold text-center text-emeraldBrand dark:text-emerald-300 focus:border-emeraldBrand focus:outline-none" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-6 gap-1 p-1 rounded-xl bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder">
+                  <button type="button" data-ott-count="2" class="ott-count-btn py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 transition">2'li</button>
+                  <button type="button" data-ott-count="3" class="ott-count-btn py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 transition">3'lü</button>
+                  <button type="button" data-ott-count="4" class="ott-count-btn py-1.5 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition">4'lü</button>
+                  <button type="button" data-ott-count="5" class="ott-count-btn py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 transition">5'li</button>
+                  <button type="button" data-ott-count="7" class="ott-count-btn py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 transition">7'li</button>
+                  <button type="button" data-ott-count="10" class="ott-count-btn py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 transition">10'lu</button>
+                </div>
+              </div>
+
+              <!-- Bugünkü Ham (Hedef) Sayfa -->
+              <div class="sm:col-span-5 space-y-1.5">
+                <label for="ottomanAnchorPageInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  Bugünkü Ezber (Ham) Sayfası
+                </label>
+                <div class="flex items-center gap-1.5">
+                  <button id="ottomanPrevAnchorBtn" type="button" class="px-3 py-1.5 rounded-xl border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg hover:border-emeraldBrand text-xs font-bold text-slate-700 dark:text-slate-200 transition" title="Bir Önceki Sayfa">
+                    −1
+                  </button>
+                  <div class="flex-1 flex items-center justify-center gap-1 rounded-xl bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder px-2.5 py-1.5">
+                    <span class="text-xs text-slate-500 dark:text-slate-400">Sayfa</span>
+                    <input id="ottomanAnchorPageInput" type="number" min="1" max="604" value="4" class="w-14 bg-transparent text-center font-mono text-sm font-bold text-emeraldBrand dark:text-emerald-300 focus:outline-none" />
+                    <span class="text-[11px] text-slate-400">/604</span>
+                  </div>
+                  <button id="ottomanNextAnchorBtn" type="button" class="px-3 py-1.5 rounded-xl border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg hover:border-emeraldBrand text-xs font-bold text-slate-700 dark:text-slate-200 transition" title="Bir Sonraki Sayfa">
+                    +1
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Okuma Yönü Seçimi -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button id="ottomanDirLastNBtn" type="button" class="p-2.5 rounded-xl border border-emeraldBrand bg-emerald-50/70 dark:bg-emerald-950/60 text-left transition">
+                <div class="text-xs font-bold text-emeraldBrand dark:text-emerald-300">Son N Sayfa (Has → Ham İleri Akış)</div>
+                <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Örn. 20. sayfadaysanız 17 → 18 → 19 → 20. sayfaları okur</div>
+              </button>
+              <button id="ottomanDirReverseJuzBtn" type="button" class="p-2.5 rounded-xl border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg hover:border-emeraldBrand text-left transition">
+                <div class="text-xs font-bold text-slate-800 dark:text-slate-200">Cüz Sonuna Doğru (Osmanlı Ters Sıra: Ham → Has)</div>
+                <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Örn. 18. sayfa Ham ise 18 → 19 → 20 → 21. sayfaları okur</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- ALT MOD 2: KLASİK CÜZ SONUNDAN BAŞA TUR SİSTEMİ (20 TUR x 30 CÜZ) -->
+          <div id="ottomanCuzTurControls" class="hidden space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label for="ottomanTurSelect" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Ezber Turu (Cüz Sonundan Başa)</label>
+                <select id="ottomanTurSelect" class="w-full rounded-xl bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder px-3 py-2 text-xs font-bold text-emeraldBrand dark:text-emerald-300"></select>
+              </div>
+              <div>
+                <label for="ottomanJuzSelect" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Aktif Cüz (1–30)</label>
+                <select id="ottomanJuzSelect" class="w-full rounded-xl bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder px-3 py-2 text-xs font-bold text-slate-800 dark:text-white"></select>
+              </div>
+              <div>
+                <label for="ottomanCuzHasLimitSelect" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Has Sayfa Okuma Sınırı</label>
+                <select id="ottomanCuzHasLimitSelect" class="w-full rounded-xl bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder px-3 py-2 text-xs font-semibold text-slate-800 dark:text-white">
+                  <option value="0">Cüz Sonuna Kadar Tümü (Klasik)</option>
+                  <option value="4">En Fazla 4 Sayfa (4'lü: Ham + 3 Has)</option>
+                  <option value="5">En Fazla 5 Sayfa (5'li: Ham + 4 Has)</option>
+                  <option value="3">En Fazla 3 Sayfa (3'lü: Ham + 2 Has)</option>
+                  <option value="2">En Fazla 2 Sayfa (2'li: Ham + 1 Has)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 30 Cüz Hızlı Takip Çizelgesi ve Ders Tamamlama -->
+            <div class="rounded-xl bg-ivoryBg/90 dark:bg-nightBg/90 border border-ivoryBorder dark:border-nightBorder p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="ottomanTurProgressLabel" class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                  4. Tur İlerlemesi: 0 / 30 Cüz Tamamlandı
+                </span>
+                <button id="ottomanMarkDoneNextJuzBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emeraldBrand hover:bg-emerald-800 text-white text-xs font-semibold shadow-xs transition">
+                  ✓ Bu Cüzün Dersini Verdim (Sonraki Cüz)
+                </button>
+              </div>
+              <div id="ottomanJuzGrid" class="grid grid-cols-10 sm:grid-cols-15 gap-1">
+                <!-- JS ile 1..30 Cüz kutucukları -->
+              </div>
+            </div>
+          </div>
+
+          <!-- ORTAK ALT ÇUBUK: ÇALIŞMA AŞAMASI (HAM + HAS BİRLİKTE vs SADECE HAM) & ÖZET -->
+          <div class="pt-3 border-t border-ivoryBorder/80 dark:border-nightBorder/80 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="inline-flex rounded-xl bg-ivoryBg dark:bg-nightBg p-1 border border-ivoryBorder dark:border-nightBorder">
+              <button id="ottomanStageCombinedBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white shadow-xs transition">
+                Ham + Has Birlikte Oku
+              </button>
+              <button id="ottomanStageHamOnlyBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+                Önce Sadece Ham Sayfayı Çalış
+              </button>
+            </div>
+
+            <div id="ottomanActiveSummaryBadge" class="text-xs font-semibold text-emeraldBrand dark:text-emerald-300">
+              Aktif Paket: Sayfa 1 → 2 → 3 → 4 (Ham: 4. Sayfa)
+            </div>
+          </div>
+        </div>
         
         <!-- Üst Sure / Sayfa Başlık Bandı -->
         <div id="surahHeaderBanner" class="rounded-2xl bg-ivoryCard dark:bg-nightCard border border-ivoryBorder dark:border-nightBorder p-5 text-center shadow-xs relative overflow-hidden transition-all duration-200">
@@ -513,6 +656,9 @@
           </div>
           <div id="surahTurkishHeader" class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">
             1. Fatiha Suresi (7 Ayet • 1. Sayfa)
+          </div>
+          <div id="ottomanPageChipsBar" class="hidden flex-wrap items-center justify-center gap-1.5 mt-3 pt-3 border-t border-ivoryBorder/70 dark:border-nightBorder/70">
+            <!-- JS ile Osmanlı Modu Hızlı Sayfa Çipleri -->
           </div>
           <div id="istiazahDisplay" class="mushaf-arabic text-xl sm:text-2xl font-normal text-emerald-700/90 dark:text-emerald-300/90 mt-3 pt-3 border-t border-ivoryBorder/70 dark:border-nightBorder/70" dir="rtl">
             أَعُوذُ بِٱللَّهِ مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ
@@ -1183,13 +1329,25 @@
     const chapterTimingCache = new Map();
 
     const state = {
-      viewMode: 'surah', // 'surah' | 'page'
+      viewMode: 'surah', // 'surah' | 'page' | 'ottoman'
       surahs: [...FALLBACK_SURAHS],
       surahSortMode: 'mushaf', // 'mushaf' | 'alpha'
       surahSearchQuery: '',
       surahLetterFilter: 'ALL',
       currentSurahNumber: 1, // İlk açılışta Fatiha Suresi
       currentPageNumber: 1,
+      // Osmanlı Usulü Ezber Durumu
+      ottomanSystem: 'window', // 'window' (Son N Sayfa / 4'lü vb.) | 'cuz-tur' (Klasik 20 Tur x 30 Cüz)
+      ottomanWindowSize: 4, // Varsayılan: 4'lü gidenler (Son 4 Sayfa)
+      ottomanDirection: 'last-n', // 'last-n' (P-N+1 .. P) | 'reverse-juz' (P .. P+N-1)
+      ottomanAnchorPage: 4,
+      ottomanTur: 4, // 1..20 Tur
+      ottomanJuz: 1, // 1..30 Cüz
+      ottomanCuzHasLimit: 0, // 0 = Cüz sonuna kadar tümü, >0 = N sayfa sınırı
+      ottomanFocusStage: 'combined', // 'combined' (Ham + Has birlikte) | 'ham-only' (Sadece Ham sayfa)
+      ottomanActivePages: [1, 2, 3, 4],
+      ottomanHamPage: 4,
+      ottomanCompletedMap: {}, // { "4:1": true, ... }
       reciterFolder: 'Abu_Bakr_Ash-Shaatree_128kbps',
       reciterQcomId: 4,
       chapterReciterId: 4,
@@ -1243,6 +1401,34 @@
       if (savedEndAction === 'stop' || savedEndAction === 'restart') {
         state.endAction = savedEndAction;
       }
+      const savedOttCfg = JSON.parse(localStorage.getItem('kuranEzber_ottomanConfig') || 'null');
+      if (savedOttCfg && typeof savedOttCfg === 'object') {
+        if (savedOttCfg.ottomanSystem === 'window' || savedOttCfg.ottomanSystem === 'cuz-tur') {
+          state.ottomanSystem = savedOttCfg.ottomanSystem;
+        }
+        if (savedOttCfg.ottomanWindowSize >= 1 && savedOttCfg.ottomanWindowSize <= 20) {
+          state.ottomanWindowSize = Number(savedOttCfg.ottomanWindowSize);
+        }
+        if (savedOttCfg.ottomanDirection === 'last-n' || savedOttCfg.ottomanDirection === 'reverse-juz') {
+          state.ottomanDirection = savedOttCfg.ottomanDirection;
+        }
+        if (savedOttCfg.ottomanAnchorPage >= 1 && savedOttCfg.ottomanAnchorPage <= 604) {
+          state.ottomanAnchorPage = Number(savedOttCfg.ottomanAnchorPage);
+        }
+        if (savedOttCfg.ottomanTur >= 1 && savedOttCfg.ottomanTur <= 20) {
+          state.ottomanTur = Number(savedOttCfg.ottomanTur);
+        }
+        if (savedOttCfg.ottomanJuz >= 1 && savedOttCfg.ottomanJuz <= 30) {
+          state.ottomanJuz = Number(savedOttCfg.ottomanJuz);
+        }
+        if (typeof savedOttCfg.ottomanCuzHasLimit === 'number') {
+          state.ottomanCuzHasLimit = Number(savedOttCfg.ottomanCuzHasLimit);
+        }
+      }
+      const savedOttProg = JSON.parse(localStorage.getItem('kuranEzber_ottomanProgress') || 'null');
+      if (savedOttProg && typeof savedOttProg === 'object') {
+        state.ottomanCompletedMap = savedOttProg;
+      }
     } catch (_) {}
 
     const dom = {
@@ -1251,6 +1437,28 @@
       diagText: document.getElementById('diagText'),
       modeSurahBtn: document.getElementById('modeSurahBtn'),
       modePageBtn: document.getElementById('modePageBtn'),
+      modeOttomanBtn: document.getElementById('modeOttomanBtn'),
+      ottomanControlPanel: document.getElementById('ottomanControlPanel'),
+      ottomanSysWindowBtn: document.getElementById('ottomanSysWindowBtn'),
+      ottomanSysCuzTurBtn: document.getElementById('ottomanSysCuzTurBtn'),
+      ottomanWindowControls: document.getElementById('ottomanWindowControls'),
+      ottomanCuzTurControls: document.getElementById('ottomanCuzTurControls'),
+      ottomanCustomCountInput: document.getElementById('ottomanCustomCountInput'),
+      ottomanPrevAnchorBtn: document.getElementById('ottomanPrevAnchorBtn'),
+      ottomanAnchorPageInput: document.getElementById('ottomanAnchorPageInput'),
+      ottomanNextAnchorBtn: document.getElementById('ottomanNextAnchorBtn'),
+      ottomanDirLastNBtn: document.getElementById('ottomanDirLastNBtn'),
+      ottomanDirReverseJuzBtn: document.getElementById('ottomanDirReverseJuzBtn'),
+      ottomanTurSelect: document.getElementById('ottomanTurSelect'),
+      ottomanJuzSelect: document.getElementById('ottomanJuzSelect'),
+      ottomanCuzHasLimitSelect: document.getElementById('ottomanCuzHasLimitSelect'),
+      ottomanTurProgressLabel: document.getElementById('ottomanTurProgressLabel'),
+      ottomanMarkDoneNextJuzBtn: document.getElementById('ottomanMarkDoneNextJuzBtn'),
+      ottomanJuzGrid: document.getElementById('ottomanJuzGrid'),
+      ottomanStageCombinedBtn: document.getElementById('ottomanStageCombinedBtn'),
+      ottomanStageHamOnlyBtn: document.getElementById('ottomanStageHamOnlyBtn'),
+      ottomanActiveSummaryBadge: document.getElementById('ottomanActiveSummaryBadge'),
+      ottomanPageChipsBar: document.getElementById('ottomanPageChipsBar'),
       surahPickerWrapper: document.getElementById('surahPickerWrapper'),
       surahPickerBtn: document.getElementById('surahPickerBtn'),
       surahPickerLabel: document.getElementById('surahPickerLabel'),
@@ -1492,20 +1700,28 @@
 
     function updateEndActionUI() {
       const isPageMode = state.viewMode === 'page';
-      dom.endActionTitle.textContent = isPageMode ? 'Sayfa Bitince:' : 'Sure Bitince:';
+      const isOttomanMode = state.viewMode === 'ottoman';
+      const allowNextStep = isPageMode || isOttomanMode;
 
-      if (!isPageMode && state.endAction === 'next-page') {
+      dom.endActionTitle.textContent = isOttomanMode
+        ? 'Ders Paketi Bitince:'
+        : isPageMode
+          ? 'Sayfa Bitince:'
+          : 'Sure Bitince:';
+
+      if (!allowNextStep && state.endAction === 'next-page') {
         state.endAction = 'stop';
       }
 
-      dom.endActionNextPageBtn.classList.toggle('hidden', !isPageMode);
-      dom.endActionGroup.classList.toggle('grid-cols-3', isPageMode);
-      dom.endActionGroup.classList.toggle('grid-cols-2', !isPageMode);
+      dom.endActionNextPageBtn.textContent = isOttomanMode ? 'Sonraki Ders' : 'Sonraki Sayfa';
+      dom.endActionNextPageBtn.classList.toggle('hidden', !allowNextStep);
+      dom.endActionGroup.classList.toggle('grid-cols-3', allowNextStep);
+      dom.endActionGroup.classList.toggle('grid-cols-2', !allowNextStep);
 
       const hintMap = {
-        stop: isPageMode ? 'Sayfa Bitince Durur' : 'Sure Bitince Durur',
-        restart: isPageMode ? 'Sayfayı Baştan Okur' : 'Sureye Yeniden Başlar',
-        'next-page': 'Sonraki Sayfaya Geçer'
+        stop: isOttomanMode ? 'Ders Bitince Durur' : isPageMode ? 'Sayfa Bitince Durur' : 'Sure Bitince Durur',
+        restart: isOttomanMode ? 'Sayfa Paketini Baştan Okur' : isPageMode ? 'Sayfayı Baştan Okur' : 'Sureye Yeniden Başlar',
+        'next-page': isOttomanMode ? 'Sonraki Derse Geçer' : 'Sonraki Sayfaya Geçer'
       };
       dom.endActionHint.textContent = hintMap[state.endAction] || hintMap.stop;
 
@@ -1761,7 +1977,9 @@
       state.verses.forEach((v, idx) => {
         const label = state.viewMode === 'surah'
           ? `${v.numberInSurah}. Ayet`
-          : `${v.surahTurkishName} ${v.numberInSurah}. Ayet (${v.verseKey})`;
+          : state.viewMode === 'ottoman'
+            ? `S.${v.pageNumber} • ${v.surahTurkishName} ${v.numberInSurah} (${v.verseKey})`
+            : `${v.surahTurkishName} ${v.numberInSurah}. Ayet (${v.verseKey})`;
 
         const opt1 = document.createElement('option');
         opt1.value = String(idx);
@@ -1780,20 +1998,189 @@
       dom.endVerseSelect.value = String(state.rangeEndIdx);
     }
 
+    function saveOttomanConfig() {
+      try {
+        localStorage.setItem('kuranEzber_ottomanConfig', JSON.stringify({
+          ottomanSystem: state.ottomanSystem,
+          ottomanWindowSize: state.ottomanWindowSize,
+          ottomanDirection: state.ottomanDirection,
+          ottomanAnchorPage: state.ottomanAnchorPage,
+          ottomanTur: state.ottomanTur,
+          ottomanJuz: state.ottomanJuz,
+          ottomanCuzHasLimit: state.ottomanCuzHasLimit
+        }));
+      } catch (_) {}
+    }
+
+    function computeOttomanPlan() {
+      let fullPages = [];
+      let hamPage = 1;
+      let planTitle = '';
+
+      if (state.ottomanSystem === 'cuz-tur') {
+        const juzEntry = JUZ_PAGE_RANGES.find(([j]) => j === state.ottomanJuz) || JUZ_PAGE_RANGES[0];
+        const [juzNum, juzStart, juzEnd] = juzEntry;
+        const tur = Math.max(1, Math.min(20, state.ottomanTur));
+        hamPage = Math.max(juzStart, juzEnd - (tur - 1));
+        // 1. Cüz 20. turda Fatiha (1. sayfa) da derse dahil edilir
+        const effectiveStart = (juzNum === 1 && tur === 20) ? 1 : hamPage;
+        const maxEnd = state.ottomanCuzHasLimit > 0
+          ? Math.min(juzEnd, effectiveStart + state.ottomanCuzHasLimit - 1)
+          : juzEnd;
+        for (let p = effectiveStart; p <= maxEnd; p++) {
+          fullPages.push(p);
+        }
+        planTitle = `${juzNum}. Cüz • ${tur}. Tur`;
+      } else {
+        const winSize = Math.max(1, Math.min(20, state.ottomanWindowSize));
+        const anchor = Math.max(1, Math.min(604, state.ottomanAnchorPage));
+        hamPage = anchor;
+        if (state.ottomanDirection === 'reverse-juz') {
+          const endP = Math.min(604, anchor + winSize - 1);
+          for (let p = anchor; p <= endP; p++) {
+            fullPages.push(p);
+          }
+          planTitle = `${winSize}'li Osmanlı Ters Sıra`;
+        } else {
+          const startP = Math.max(1, anchor - winSize + 1);
+          for (let p = startP; p <= anchor; p++) {
+            fullPages.push(p);
+          }
+          planTitle = `Son ${fullPages.length} Sayfa (${winSize}'li Paket)`;
+        }
+      }
+
+      const activePages = state.ottomanFocusStage === 'ham-only' ? [hamPage] : fullPages;
+      return { fullPages, activePages, hamPage, planTitle };
+    }
+
+    function populateOttomanSelects() {
+      dom.ottomanTurSelect.innerHTML = '';
+      for (let t = 1; t <= 20; t++) {
+        const opt = document.createElement('option');
+        opt.value = String(t);
+        const desc = t === 1 ? 'Cüz Sonu İlk Sayfa' : `${t}'li Ders (Sondan ${t}. Sayfa)`;
+        opt.textContent = `${t}. Tur — ${desc}`;
+        if (t === state.ottomanTur) opt.selected = true;
+        dom.ottomanTurSelect.appendChild(opt);
+      }
+
+      dom.ottomanJuzSelect.innerHTML = '';
+      JUZ_PAGE_RANGES.forEach(([juz, sP, eP]) => {
+        const opt = document.createElement('option');
+        opt.value = String(juz);
+        opt.textContent = `${juz}. Cüz (Sayfa ${sP}–${eP})`;
+        if (juz === state.ottomanJuz) opt.selected = true;
+        dom.ottomanJuzSelect.appendChild(opt);
+      });
+
+      dom.ottomanCuzHasLimitSelect.value = String(state.ottomanCuzHasLimit);
+    }
+
+    function renderOttomanJuzGrid() {
+      dom.ottomanJuzGrid.innerHTML = '';
+      let completedInTur = 0;
+      for (let j = 1; j <= 30; j++) {
+        const key = `${state.ottomanTur}:${j}`;
+        const isDone = Boolean(state.ottomanCompletedMap[key]);
+        if (isDone) completedInTur += 1;
+        const isCurrent = j === state.ottomanJuz;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.title = `${j}. Cüz (${state.ottomanTur}. Tur)${isDone ? ' — Tamamlandı' : ''}`;
+        btn.className = `py-1 rounded-lg text-[11px] font-mono font-bold border transition ${
+          isCurrent
+            ? 'bg-amber-500 text-white border-amber-600 ring-2 ring-amber-400/60'
+            : isDone
+              ? 'bg-emeraldBrand text-white border-emeraldBrand'
+              : 'bg-ivoryCard dark:bg-nightCard text-slate-600 dark:text-slate-300 border-ivoryBorder dark:border-nightBorder hover:border-emeraldBrand'
+        }`;
+        btn.textContent = isDone ? `${j}✓` : String(j);
+        btn.addEventListener('click', () => {
+          state.ottomanJuz = j;
+          dom.ottomanJuzSelect.value = String(j);
+          saveOttomanConfig();
+          loadOttomanData(false);
+        });
+        dom.ottomanJuzGrid.appendChild(btn);
+      }
+      dom.ottomanTurProgressLabel.textContent = `${state.ottomanTur}. Tur İlerlemesi: ${completedInTur} / 30 Cüz Tamamlandı`;
+    }
+
+    function updateOttomanControlsUI() {
+      const isWindow = state.ottomanSystem === 'window';
+      dom.ottomanWindowControls.classList.toggle('hidden', !isWindow);
+      dom.ottomanCuzTurControls.classList.toggle('hidden', isWindow);
+
+      dom.ottomanSysWindowBtn.className = isWindow
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+      dom.ottomanSysCuzTurBtn.className = !isWindow
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+
+      dom.ottomanCustomCountInput.value = String(state.ottomanWindowSize);
+      dom.ottomanAnchorPageInput.value = String(state.ottomanAnchorPage);
+
+      document.querySelectorAll('.ott-count-btn').forEach((btn) => {
+        const active = Number(btn.dataset.ottCount) === state.ottomanWindowSize;
+        btn.className = active
+          ? 'ott-count-btn py-1.5 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition'
+          : 'ott-count-btn py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+      });
+
+      const isLastN = state.ottomanDirection === 'last-n';
+      dom.ottomanDirLastNBtn.className = isLastN
+        ? 'p-2.5 rounded-xl border border-emeraldBrand bg-emerald-50/70 dark:bg-emerald-950/60 text-left transition'
+        : 'p-2.5 rounded-xl border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg hover:border-emeraldBrand text-left transition';
+      dom.ottomanDirReverseJuzBtn.className = !isLastN
+        ? 'p-2.5 rounded-xl border border-emeraldBrand bg-emerald-50/70 dark:bg-emerald-950/60 text-left transition'
+        : 'p-2.5 rounded-xl border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg hover:border-emeraldBrand text-left transition';
+
+      const isCombined = state.ottomanFocusStage === 'combined';
+      dom.ottomanStageCombinedBtn.className = isCombined
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white shadow-xs transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+      dom.ottomanStageHamOnlyBtn.className = !isCombined
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white shadow-xs transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+
+      if (!isWindow) {
+        dom.ottomanTurSelect.value = String(state.ottomanTur);
+        dom.ottomanJuzSelect.value = String(state.ottomanJuz);
+        dom.ottomanCuzHasLimitSelect.value = String(state.ottomanCuzHasLimit);
+        renderOttomanJuzGrid();
+      }
+
+      const { fullPages, activePages, hamPage } = computeOttomanPlan();
+      dom.ottomanStageCombinedBtn.textContent = `Ham + Has Birlikte Oku (${fullPages.length} Sayfa)`;
+      dom.ottomanActiveSummaryBadge.textContent = activePages.length === 1
+        ? `Odak: Sadece ${hamPage}. Sayfa (Ham Sayfa)`
+        : `Aktif Paket: Sayfa ${activePages.join(' → ')} (Ham: ${hamPage}. Sayfa)`;
+    }
+
     function switchViewMode(mode, triggerLoad = true) {
       state.viewMode = mode;
+      const isSurah = mode === 'surah';
       const isPage = mode === 'page';
+      const isOttoman = mode === 'ottoman';
 
-      dom.modeSurahBtn.className = !isPage
-        ? 'mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition'
-        : 'mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
-      dom.modePageBtn.className = isPage
-        ? 'mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition'
-        : 'mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+      const activeTabCls = 'mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition flex items-center gap-1';
+      const inactiveTabCls = 'mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1';
 
-      dom.surahPickerWrapper.classList.toggle('hidden', isPage);
+      dom.modeSurahBtn.className = isSurah ? activeTabCls : inactiveTabCls;
+      dom.modePageBtn.className = isPage ? activeTabCls : inactiveTabCls;
+      dom.modeOttomanBtn.className = isOttoman
+        ? 'mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white shadow-xs transition flex items-center gap-1'
+        : 'mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-amber-800 dark:text-amber-300 hover:text-amber-950 dark:hover:text-amber-200 transition flex items-center gap-1';
+
+      dom.surahPickerWrapper.classList.toggle('hidden', !isSurah);
       dom.pageNavHeaderGroup.classList.toggle('hidden', !isPage);
       dom.pageNavHeaderGroup.classList.toggle('flex', isPage);
+      dom.ottomanControlPanel.classList.toggle('hidden', !isOttoman);
+      dom.ottomanPageChipsBar.classList.toggle('hidden', !isOttoman);
+      dom.ottomanPageChipsBar.classList.toggle('flex', isOttoman);
       dom.bottomPageNav.classList.toggle('hidden', !isPage);
 
       updateEndActionUI();
@@ -1803,6 +2190,12 @@
           const curSurah = state.surahs.find((s) => s.number === state.currentSurahNumber);
           const targetPage = state.verses[state.currentVerseIdx]?.pageNumber || curSurah?.startPage || state.currentPageNumber || 1;
           loadPageData(targetPage);
+        } else if (isOttoman) {
+          // Eğer kullanıcı belirli bir sayfadaysa ve henüz özel sayfa seçmediyse onu referans alabiliriz
+          if (state.verses[state.currentVerseIdx]?.pageNumber && state.verses[state.currentVerseIdx].pageNumber > 1) {
+            state.ottomanAnchorPage = state.verses[state.currentVerseIdx].pageNumber;
+          }
+          loadOttomanData(false);
         } else {
           const targetSurah = state.verses[state.currentVerseIdx]?.surahNumber || state.currentSurahNumber || 1;
           loadSurahData(targetSurah);
@@ -2168,6 +2561,173 @@
       return verses;
     }
 
+    async function fetchMultiplePagesBundle(pageNumbers) {
+      const resultsByPage = new Map();
+      const batchSize = 3;
+      for (let i = 0; i < pageNumbers.length; i += batchSize) {
+        const slice = pageNumbers.slice(i, i + batchSize);
+        const batchResults = await Promise.all(slice.map((p) => fetchSinglePageBundle(p)));
+        slice.forEach((p, idx) => {
+          resultsByPage.set(p, batchResults[idx]);
+        });
+      }
+      return resultsByPage;
+    }
+
+    function updateBannerForOttomanMode(plan, verses) {
+      const { activePages, hamPage, planTitle } = plan;
+      const firstP = activePages[0];
+      const lastP = activePages[activePages.length - 1];
+      const distinctSurahNames = Array.from(new Set(verses.map((v) => v.surahTurkishName)));
+
+      dom.surahArabicHeader.textContent = activePages.length === 1
+        ? `ٱلصَّفْحَةُ ${toArabicIndicDigits(firstP)} (خَام)`
+        : `ٱلصَّفَحَاتُ ${toArabicIndicDigits(firstP)} – ${toArabicIndicDigits(lastP)}`;
+      dom.surahTurkishHeader.textContent = `${planTitle} • Sayfa ${activePages.join(', ')} • ${distinctSurahNames.join(', ')} (${verses.length} Ayet)`;
+
+      dom.istiazahDisplay.classList.add('hidden');
+      dom.bismillahDisplay.classList.add('hidden');
+
+      if (state.ottomanSystem === 'cuz-tur') {
+        dom.bannerPrevUnitBtn.disabled = state.ottomanJuz <= 1 && state.ottomanTur <= 1;
+        dom.bannerNextUnitBtn.disabled = state.ottomanJuz >= 30 && state.ottomanTur >= 20;
+        dom.bannerPrevUnitBtn.textContent = '‹ Önceki Cüz';
+        dom.bannerNextUnitBtn.textContent = 'Sonraki Cüz ›';
+      } else {
+        dom.bannerPrevUnitBtn.disabled = state.ottomanAnchorPage <= 1;
+        dom.bannerNextUnitBtn.disabled = state.ottomanAnchorPage >= 604;
+        dom.bannerPrevUnitBtn.textContent = '‹ Önceki Ders (-1 S.)';
+        dom.bannerNextUnitBtn.textContent = 'Sonraki Ders (+1 S.) ›';
+      }
+      dom.bannerQuickSwitchBtn.textContent = `Tek Sayfa Modunda Aç (${hamPage}. Sayfa)`;
+
+      // Hızlı sayfa atlama çiplerini oluştur
+      dom.ottomanPageChipsBar.innerHTML = '';
+      let hasCounter = 0;
+      activePages.forEach((pNum) => {
+        const isHam = pNum === hamPage;
+        if (!isHam) hasCounter += 1;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = isHam
+          ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-white shadow-xs transition hover:bg-amber-600'
+          : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950 text-emeraldBrand dark:text-emerald-300 border border-emeraldBrand/25 hover:bg-emerald-100 transition';
+        chip.textContent = isHam ? `S.${pNum} • HAM` : `S.${pNum} • ${hasCounter}. Has`;
+        chip.addEventListener('click', () => {
+          const divider = document.getElementById(`ottoman-page-divider-${pNum}`);
+          if (divider) {
+            divider.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+        dom.ottomanPageChipsBar.appendChild(chip);
+      });
+    }
+
+    async function loadOttomanData(autoPlayOnReady = false) {
+      const plan = computeOttomanPlan();
+      state.ottomanActivePages = plan.activePages;
+      state.ottomanHamPage = plan.hamPage;
+      updateOttomanControlsUI();
+
+      const loadToken = ++state.activeLoadToken;
+      const reciterToken = ++state.reciterLoadToken;
+      stopPlayback();
+      state.lastScrolledVerseUid = null;
+
+      dom.versesListContainer.innerHTML = '';
+      dom.feedbackPanel.classList.remove('hidden');
+      dom.loadingSpinner.classList.remove('hidden');
+      dom.retryLoadBtn.classList.add('hidden');
+      dom.feedbackMessage.textContent = `Osmanlı ezber paketi (${plan.activePages.map((p) => `${p}. sayfa`).join(', ')}) yükleniyor...`;
+      setStatus('loading', 'Ders Yükleniyor...');
+
+      try {
+        const pagesMap = await fetchMultiplePagesBundle(plan.activePages);
+        if (loadToken !== state.activeLoadToken) return;
+
+        const combinedVerses = [];
+        let hasIdx = 0;
+        plan.activePages.forEach((pNum) => {
+          const isHam = pNum === plan.hamPage;
+          if (!isHam) hasIdx += 1;
+          const pVerses = pagesMap.get(pNum) || [];
+          pVerses.forEach((v) => {
+            combinedVerses.push({
+              ...v,
+              ottomanRole: isHam ? 'ham' : 'has',
+              ottomanHasOrder: isHam ? 0 : hasIdx
+            });
+          });
+        });
+
+        state.verses = combinedVerses;
+        if (state.verses[0]) {
+          state.currentPageNumber = plan.hamPage;
+          state.currentSurahNumber = state.verses[0].surahNumber;
+          updateSurahPickerButtonLabel();
+        }
+
+        await loadReciterTimingDataForCurrentView(
+          () => loadToken === state.activeLoadToken && reciterToken === state.reciterLoadToken
+        );
+        if (loadToken !== state.activeLoadToken) return;
+
+        updateBannerForOttomanMode(plan, state.verses);
+        populateRangeSelects();
+        state.currentVerseIdx = 0;
+        state.chainTargetIdx = 0;
+        state.chainPhase = 'drill';
+        state.repeatCounter = 1;
+        state.rangeTourCounter = 1;
+
+        renderVersesList();
+        updateFocusCardForVerse(state.verses[0], 0);
+        updateRepeatUI();
+        updateChainStatusText();
+
+        dom.feedbackPanel.classList.add('hidden');
+        setStatus('ready', 'Hazır');
+
+        if (autoPlayOnReady && state.verses.length > 0) {
+          startPlaybackFromRangeStart();
+        }
+      } catch (err) {
+        if (loadToken !== state.activeLoadToken) return;
+        dom.loadingSpinner.classList.add('hidden');
+        dom.retryLoadBtn.classList.remove('hidden');
+        const reason = err && err.message ? err.message : 'Bilinmeyen hata';
+        dom.feedbackMessage.textContent = `Osmanlı ezber sayfaları yüklenemedi (${reason}). İnternet bağlantınızı kontrol edip yeniden deneyin.`;
+        setStatus('error', 'Yükleme Hatası');
+      }
+    }
+
+    function stepOttomanLesson(delta) {
+      if (state.ottomanSystem === 'cuz-tur') {
+        let nextJuz = state.ottomanJuz + delta;
+        let nextTur = state.ottomanTur;
+        if (nextJuz > 30) {
+          if (nextTur < 20) {
+            nextTur += 1;
+            nextJuz = 1;
+          } else {
+            nextJuz = 30;
+          }
+        } else if (nextJuz < 1) {
+          if (nextTur > 1) {
+            nextTur -= 1;
+            nextJuz = 30;
+          } else {
+            nextJuz = 1;
+          }
+        }
+        state.ottomanTur = nextTur;
+        state.ottomanJuz = nextJuz;
+      } else {
+        state.ottomanAnchorPage = Math.max(1, Math.min(604, state.ottomanAnchorPage + delta));
+      }
+      saveOttomanConfig();
+    }
+
     async function loadPageData(pageNumber, autoPlayOnReady = false) {
       const clampedPage = Math.max(1, Math.min(604, Number(pageNumber) || 1));
       const loadToken = ++state.activeLoadToken;
@@ -2250,7 +2810,36 @@
       dom.versesListContainer.innerHTML = '';
 
       state.verses.forEach((verse, vIdx) => {
-        // Sayfa modunda yeni bir sure başlıyorsa veya sayfa bir surenin ortasından başlıyorsa bilgilendirici başlık ekle
+        // Osmanlı ezber modunda her yeni sayfa başlangıcında HAM / HAS sayfa ayırıcı başlık göster
+        if (state.viewMode === 'ottoman' && (vIdx === 0 || state.verses[vIdx - 1].pageNumber !== verse.pageNumber)) {
+          const isHam = verse.ottomanRole === 'ham';
+          const pageHeader = document.createElement('div');
+          pageHeader.id = `ottoman-page-divider-${verse.pageNumber}`;
+          pageHeader.className = isHam
+            ? 'scroll-mt-24 rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-50/90 to-ivoryCard dark:from-amber-500/20 dark:via-nightCard dark:to-nightCard border-2 border-amber-500/50 p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-xs'
+            : 'scroll-mt-24 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-emerald-50/70 to-ivoryCard dark:from-emerald-900/30 dark:via-nightCard dark:to-nightCard border border-emeraldBrand/35 p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-xs';
+          const roleText = isHam
+            ? 'HAM SAYFA (Bugünkü Yeni Ezber)'
+            : `${verse.ottomanHasOrder}. HAS SAYFA (Önceki Ezber / Pekiştirme)`;
+          pageHeader.innerHTML = `
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${isHam ? 'bg-amber-500 text-white' : 'bg-emeraldBrand text-white'}">
+                ${verse.pageNumber}. Sayfa
+              </span>
+              <div>
+                <div class="text-xs font-bold text-slate-900 dark:text-white">${roleText}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">${verse.juzNumber}. Cüz • ${verse.surahTurkishName} Suresi</div>
+              </div>
+            </div>
+            <button type="button" data-ott-page-start-idx="${vIdx}" class="ott-page-play-btn px-3 py-1.5 rounded-xl bg-ivoryCard dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder hover:border-emeraldBrand text-xs font-semibold text-emeraldBrand dark:text-emerald-300 transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>Bu Sayfadan Başlat</span>
+            </button>
+          `;
+          dom.versesListContainer.appendChild(pageHeader);
+        }
+
+        // Sayfa veya Osmanlı modunda yeni bir sure başlıyorsa veya sayfa bir surenin ortasından başlıyorsa bilgilendirici başlık ekle
         if (state.viewMode !== 'surah') {
           if (verse.numberInSurah === 1) {
             dom.versesListContainer.appendChild(createInlineSurahDivider(verse));
@@ -2427,6 +3016,28 @@
           updateRepeatUI();
           updateChainStatusText();
           playVerse(idx, 0);
+        });
+      });
+
+      document.querySelectorAll('.ott-page-play-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.ottPageStartIdx);
+          if (!state.verses[idx]) return;
+          clearPauseTimer();
+          state.pausedPendingAction = null;
+          state.isPausedMidSession = false;
+          state.isPlayingIntro = false;
+          state.rangeStartIdx = idx;
+          state.rangeEndIdx = state.verses.length - 1;
+          dom.startVerseSelect.value = String(idx);
+          dom.endVerseSelect.value = String(state.rangeEndIdx);
+          state.chainTargetIdx = idx;
+          state.chainPhase = 'drill';
+          state.repeatCounter = 1;
+          state.rangeTourCounter = 1;
+          updateRepeatUI();
+          updateChainStatusText();
+          startVerseOrBasmalah(idx, true);
         });
       });
     }
@@ -2750,8 +3361,21 @@
         return;
       }
 
+      if (state.viewMode === 'ottoman' && state.endAction === 'next-page') {
+        stepOttomanLesson(1);
+        loadOttomanData(true);
+        return;
+      }
+
       stopPlayback();
-      setStatus('ready', state.viewMode === 'page' ? 'Sayfa Tamamlandı' : 'Sure Tamamlandı');
+      setStatus(
+        'ready',
+        state.viewMode === 'ottoman'
+          ? 'Ders Paketi Tamamlandı'
+          : state.viewMode === 'page'
+            ? 'Sayfa Tamamlandı'
+            : 'Sure Tamamlandı'
+      );
     }
 
     function handleVersePlaybackFinished() {
@@ -3136,6 +3760,125 @@
     dom.modePageBtn.addEventListener('click', () => {
       if (state.viewMode !== 'page') switchViewMode('page', true);
     });
+    dom.modeOttomanBtn.addEventListener('click', () => {
+      if (state.viewMode !== 'ottoman') switchViewMode('ottoman', true);
+    });
+
+    // Osmanlı Usulü Ezber Olay Dinleyicileri
+    dom.ottomanSysWindowBtn.addEventListener('click', () => {
+      if (state.ottomanSystem !== 'window') {
+        state.ottomanSystem = 'window';
+        saveOttomanConfig();
+        loadOttomanData(false);
+      }
+    });
+
+    dom.ottomanSysCuzTurBtn.addEventListener('click', () => {
+      if (state.ottomanSystem !== 'cuz-tur') {
+        state.ottomanSystem = 'cuz-tur';
+        saveOttomanConfig();
+        loadOttomanData(false);
+      }
+    });
+
+    document.querySelectorAll('.ott-count-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.ottomanWindowSize = Number(btn.dataset.ottCount) || 4;
+        if (state.ottomanDirection === 'last-n' && state.ottomanAnchorPage < state.ottomanWindowSize) {
+          state.ottomanAnchorPage = state.ottomanWindowSize;
+        }
+        saveOttomanConfig();
+        loadOttomanData(false);
+      });
+    });
+
+    dom.ottomanCustomCountInput.addEventListener('change', (e) => {
+      const val = Math.max(1, Math.min(20, parseInt(e.target.value, 10) || 4));
+      state.ottomanWindowSize = val;
+      saveOttomanConfig();
+      loadOttomanData(false);
+    });
+
+    dom.ottomanPrevAnchorBtn.addEventListener('click', () => {
+      if (state.ottomanAnchorPage > 1) {
+        state.ottomanAnchorPage -= 1;
+        saveOttomanConfig();
+        loadOttomanData(false);
+      }
+    });
+
+    dom.ottomanNextAnchorBtn.addEventListener('click', () => {
+      if (state.ottomanAnchorPage < 604) {
+        state.ottomanAnchorPage += 1;
+        saveOttomanConfig();
+        loadOttomanData(false);
+      }
+    });
+
+    dom.ottomanAnchorPageInput.addEventListener('change', (e) => {
+      state.ottomanAnchorPage = Math.max(1, Math.min(604, parseInt(e.target.value, 10) || 1));
+      saveOttomanConfig();
+      loadOttomanData(false);
+    });
+
+    dom.ottomanDirLastNBtn.addEventListener('click', () => {
+      if (state.ottomanDirection !== 'last-n') {
+        state.ottomanDirection = 'last-n';
+        saveOttomanConfig();
+        loadOttomanData(false);
+      }
+    });
+
+    dom.ottomanDirReverseJuzBtn.addEventListener('click', () => {
+      if (state.ottomanDirection !== 'reverse-juz') {
+        state.ottomanDirection = 'reverse-juz';
+        saveOttomanConfig();
+        loadOttomanData(false);
+      }
+    });
+
+    dom.ottomanTurSelect.addEventListener('change', (e) => {
+      state.ottomanTur = Math.max(1, Math.min(20, Number(e.target.value) || 1));
+      saveOttomanConfig();
+      loadOttomanData(false);
+    });
+
+    dom.ottomanJuzSelect.addEventListener('change', (e) => {
+      state.ottomanJuz = Math.max(1, Math.min(30, Number(e.target.value) || 1));
+      saveOttomanConfig();
+      loadOttomanData(false);
+    });
+
+    dom.ottomanCuzHasLimitSelect.addEventListener('change', (e) => {
+      state.ottomanCuzHasLimit = Number(e.target.value) || 0;
+      saveOttomanConfig();
+      loadOttomanData(false);
+    });
+
+    dom.ottomanMarkDoneNextJuzBtn.addEventListener('click', () => {
+      const key = `${state.ottomanTur}:${state.ottomanJuz}`;
+      state.ottomanCompletedMap[key] = true;
+      try {
+        localStorage.setItem('kuranEzber_ottomanProgress', JSON.stringify(state.ottomanCompletedMap));
+      } catch (_) {}
+      stepOttomanLesson(1);
+      loadOttomanData(false);
+    });
+
+    dom.ottomanStageCombinedBtn.addEventListener('click', () => {
+      if (state.ottomanFocusStage !== 'combined') {
+        state.ottomanFocusStage = 'combined';
+        loadOttomanData(false);
+      }
+    });
+
+    dom.ottomanStageHamOnlyBtn.addEventListener('click', () => {
+      if (state.ottomanFocusStage !== 'ham-only') {
+        state.ottomanFocusStage = 'ham-only';
+        if (state.repeatTarget === 1) setRepeatTarget(3);
+        loadOttomanData(false);
+      }
+    });
 
     // Sure Seçici Açılır Panel Olayları
     dom.surahPickerBtn.addEventListener('click', (e) => {
@@ -3234,6 +3977,9 @@
     dom.bannerPrevUnitBtn.addEventListener('click', () => {
       if (state.viewMode === 'surah') {
         if (state.currentSurahNumber > 1) loadSurahData(state.currentSurahNumber - 1);
+      } else if (state.viewMode === 'ottoman') {
+        stepOttomanLesson(-1);
+        loadOttomanData(false);
       } else if (state.currentPageNumber > 1) {
         loadPageData(state.currentPageNumber - 1);
       }
@@ -3242,6 +3988,9 @@
     dom.bannerNextUnitBtn.addEventListener('click', () => {
       if (state.viewMode === 'surah') {
         if (state.currentSurahNumber < 114) loadSurahData(state.currentSurahNumber + 1);
+      } else if (state.viewMode === 'ottoman') {
+        stepOttomanLesson(1);
+        loadOttomanData(false);
       } else if (state.currentPageNumber < 604) {
         loadPageData(state.currentPageNumber + 1);
       }
@@ -3250,6 +3999,10 @@
     dom.bannerQuickSwitchBtn.addEventListener('click', () => {
       if (state.viewMode === 'surah') {
         switchViewMode('page', true);
+      } else if (state.viewMode === 'ottoman') {
+        state.currentPageNumber = state.ottomanHamPage || 1;
+        switchViewMode('page', false);
+        loadPageData(state.currentPageNumber);
       } else {
         switchViewMode('surah', true);
       }
@@ -3288,7 +4041,9 @@
     });
 
     dom.retryLoadBtn.addEventListener('click', () => {
-      if (state.viewMode === 'page') {
+      if (state.viewMode === 'ottoman') {
+        loadOttomanData(false);
+      } else if (state.viewMode === 'page') {
         loadPageData(state.currentPageNumber);
       } else {
         loadSurahData(state.currentSurahNumber);
@@ -3447,6 +4202,7 @@
     // Başlangıç: İlk açılışta 1. Fatiha Suresi
     buildAlphaFilterBar();
     populateJuzSelect();
+    populateOttomanSelects();
     updateEndActionUI();
     updateSurahPickerButtonLabel();
     loadSurahData(1);
