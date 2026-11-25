@@ -35,6 +35,11 @@
         }
       }
     };
+    try {
+      if (localStorage.getItem('kuranEzber_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (_) {}
   </script>
   <style>
     ::-webkit-scrollbar {
@@ -118,19 +123,19 @@
 </head>
 <body class="bg-ivoryBg text-slate-800 dark:bg-nightBg dark:text-slate-100 min-h-screen flex flex-col pb-24 lg:pb-0 transition-colors duration-200 selection:bg-emerald-200 selection:text-emerald-950">
 
-  <!-- ÜST BAŞLIK & SURE / HAFIZ SEÇİCİ -->
+  <!-- ÜST BAŞLIK & MOD / SURE / SAYFA / HAFIZ SEÇİCİ -->
   <header class="sticky top-0 z-40 bg-ivoryCard/95 dark:bg-nightCard/95 backdrop-blur-md border-b border-ivoryBorder dark:border-nightBorder shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       
       <!-- Logo ve Başlık -->
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldBrand to-emerald-900 text-amber-300 flex items-center justify-center font-arabic text-2xl shadow-sm border border-amber-500/30">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldBrand to-emerald-900 text-amber-300 flex items-center justify-center font-arabic text-2xl shadow-sm border border-amber-500/30 shrink-0">
           ۞
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-              Kur'an Ezber & Kelime Takip Motoru
+              Kur'an Ezber &amp; Kelime Takip Motoru
             </h1>
             <span id="diagnosticsBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-600/20">
               <span id="diagDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -138,24 +143,98 @@
             </span>
           </div>
           <p class="text-xs text-slate-500 dark:text-slate-400">
-            Kelime Takibi • Ayet Tekrarı • Kolay Ezber Modu
+            Kelime Takibi • Sayfa Sayfa Okuma • Kolay Ezber Modu
           </p>
         </div>
       </div>
 
-      <!-- Sure Seçici, Hafız Seçici ve Tema Butonu -->
-      <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-        <div class="relative flex-1 sm:flex-initial min-w-[205px]">
-          <label for="surahSelect" class="sr-only">Sure Seçin</label>
-          <select id="surahSelect" class="w-full appearance-none bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder hover:border-emeraldBrand focus:border-emeraldBrand focus:outline-none rounded-xl px-3 py-2 pr-8 text-xs sm:text-sm font-semibold text-slate-800 dark:text-white transition cursor-pointer">
-            <option value="62">62. Cuma Suresi (Al-Jumu'a)</option>
-          </select>
-          <svg class="w-4 h-4 text-emeraldBrand dark:text-emerald-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
+      <!-- Mod Seçici, Sure / Sayfa Seçici, Hafız Seçici ve Tema Butonu -->
+      <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto">
+        <!-- Mod Anahtarı: Sure / Sayfa -->
+        <div id="modeSwitchGroup" class="inline-flex rounded-xl bg-ivoryBg dark:bg-nightBg p-1 border border-ivoryBorder dark:border-nightBorder shrink-0" role="tablist" aria-label="Okuma Modu">
+          <button id="modeSurahBtn" type="button" data-mode="surah" class="mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition">
+            Sure Modu
+          </button>
+          <button id="modePageBtn" type="button" data-mode="page" class="mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+            Sayfa Modu
+          </button>
         </div>
 
-        <div class="relative flex-1 sm:flex-initial min-w-[205px]">
+        <!-- Gelişmiş Alfabetik & Aranabilir Sure Seçici -->
+        <div id="surahPickerWrapper" class="relative flex-1 sm:flex-initial min-w-[220px]">
+          <button id="surahPickerBtn" type="button" aria-expanded="false" aria-haspopup="listbox" class="w-full flex items-center justify-between gap-2 bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder hover:border-emeraldBrand focus:border-emeraldBrand focus:outline-none rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-white transition cursor-pointer">
+            <span class="flex items-center gap-1.5 truncate">
+              <svg class="w-3.5 h-3.5 text-emeraldBrand dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <span id="surahPickerLabel" class="truncate">1. Fatiha Suresi (7 Ayet)</span>
+            </span>
+            <svg class="w-4 h-4 text-emeraldBrand dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- Açılır Arama ve Alfabetik Fihrist Paneli -->
+          <div id="surahPickerPanel" class="hidden absolute left-0 sm:right-0 sm:left-auto mt-2 w-[min(94vw,410px)] rounded-2xl bg-ivoryCard dark:bg-nightCard border border-ivoryBorder dark:border-nightBorder shadow-2xl p-3 z-50 space-y-2.5">
+            <!-- Arama Kutusu -->
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <input id="surahSearchInput" type="text" autocomplete="off" placeholder="Sure adı veya no ara (örn: Yasin, Mülk, Amme, 36)..." class="w-full rounded-xl bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder focus:border-emeraldBrand focus:outline-none pl-9 pr-8 py-2 text-xs sm:text-sm text-slate-800 dark:text-white placeholder:text-slate-400" />
+              <button id="clearSurahSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white text-sm font-bold px-1" title="Aramayı Temizle">✕</button>
+            </div>
+
+            <!-- Sıralama Seçici: Mushaf Sırası / Alfabetik (A-Z) -->
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Sıralama:</span>
+              <div class="inline-flex rounded-lg bg-ivoryBg dark:bg-nightBg p-0.5 border border-ivoryBorder dark:border-nightBorder">
+                <button id="sortMushafBtn" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emeraldBrand text-white transition">
+                  Mushaf (1–114)
+                </button>
+                <button id="sortAlphaBtn" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+                  Alfabetik (A–Z)
+                </button>
+              </div>
+            </div>
+
+            <!-- A-Z Hızlı Harf Fihristi -->
+            <div id="alphaFilterBar" class="flex flex-wrap gap-1 pt-0.5">
+              <!-- JS ile doldurulacak -->
+            </div>
+
+            <!-- Sure Sonuç Listesi -->
+            <div id="surahPickerList" role="listbox" class="max-h-72 overflow-y-auto divide-y divide-ivoryBorder/60 dark:divide-nightBorder/60 rounded-xl border border-ivoryBorder/80 dark:border-nightBorder/80 bg-ivoryBg/50 dark:bg-nightBg/50">
+              <!-- JS ile doldurulacak -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Sayfa Modu Üst Kontrolleri (Cüz & Sayfa 1-604) -->
+        <div id="pageNavHeaderGroup" class="hidden items-center gap-1.5 flex-wrap flex-1 sm:flex-initial">
+          <select id="juzSelectHeader" aria-label="Cüz Seçin" class="appearance-none bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder hover:border-emeraldBrand focus:border-emeraldBrand focus:outline-none rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-800 dark:text-white cursor-pointer">
+            <!-- JS ile 1..30 Cüz -->
+          </select>
+
+          <div class="inline-flex items-center rounded-xl bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder p-0.5">
+            <button id="prevPageHeaderBtn" type="button" class="px-2 py-1.5 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-700 dark:text-slate-300 text-xs font-bold transition" title="Önceki Sayfa">
+              ‹
+            </button>
+            <div class="flex items-center gap-1 px-1.5">
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">S.</span>
+              <input id="pageNumberInput" type="number" min="1" max="604" value="1" aria-label="Mushaf Sayfa Numarası" class="w-12 bg-transparent text-center font-mono text-xs sm:text-sm font-bold text-emeraldBrand dark:text-emerald-300 focus:outline-none" />
+              <span class="text-[11px] text-slate-400">/604</span>
+            </div>
+            <button id="nextPageHeaderBtn" type="button" class="px-2 py-1.5 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-700 dark:text-slate-300 text-xs font-bold transition" title="Sonraki Sayfa">
+              ›
+            </button>
+          </div>
+        </div>
+
+        <!-- Hafız Seçici -->
+        <div class="relative flex-1 sm:flex-initial min-w-[195px]">
           <label for="reciterSelect" class="sr-only">Hafız Seçin</label>
           <select id="reciterSelect" class="w-full appearance-none bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder hover:border-emeraldBrand focus:border-emeraldBrand focus:outline-none rounded-xl px-3 py-2 pr-8 text-xs sm:text-sm font-medium text-emeraldBrand dark:text-emerald-300 transition cursor-pointer">
             <option value="Abu_Bakr_Ash-Shaatree_128kbps" data-qcom-id="4" data-chapter-id="4">Ebubekir Şatiri</option>
@@ -163,13 +242,13 @@
             <option value="Husary_128kbps" data-qcom-id="6" data-chapter-id="6">Mahmud Halil el-Husari</option>
             <option value="MaherAlMuaiqly128kbps" data-qcom-id="0" data-chapter-id="0">Mahir el-Muaykli</option>
             <option value="Abdurrahmaan_As-Sudais_192kbps" data-qcom-id="3" data-chapter-id="3">Abdurrahman es-Sudeys</option>
-            <option value="Minshawy_Murattal_128kbps" data-qcom-id="9" data-chapter-id="0">Muhammed Sıddık el-Minşâvî (Murattal)</option>
-            <option value="Abdul_Basit_Murattal_192kbps" data-qcom-id="2" data-chapter-id="0">Abdulbasit Abdussamed (Murattal)</option>
-            <option value="Abdul_Basit_Mujawwad_128kbps" data-qcom-id="1" data-chapter-id="0">Abdulbasit Abdussamed (Mücevved)</option>
+            <option value="Minshawy_Murattal_128kbps" data-qcom-id="9" data-chapter-id="9">Muhammed Sıddık el-Minşâvî (Murattal)</option>
+            <option value="Abdul_Basit_Murattal_192kbps" data-qcom-id="2" data-chapter-id="2">Abdulbasit Abdussamed (Murattal)</option>
+            <option value="Abdul_Basit_Mujawwad_128kbps" data-qcom-id="1" data-chapter-id="1">Abdulbasit Abdussamed (Mücevved)</option>
             <option value="Ghamadi_40kbps" data-qcom-id="0" data-chapter-id="0">Saad el-Gâmidî</option>
-            <option value="Saood_ash-Shuraym_128kbps" data-qcom-id="10" data-chapter-id="0">Suud eş-Şureym</option>
-            <option value="Hani_Rifai_192kbps" data-qcom-id="5" data-chapter-id="0">Hânî er-Rifâî</option>
-            <option value="Yasser_Ad-Dussary_128kbps" data-qcom-id="0" data-chapter-id="0">Yasir ed-Devserî</option>
+            <option value="Saood_ash-Shuraym_128kbps" data-qcom-id="10" data-chapter-id="10">Suud eş-Şureym</option>
+            <option value="Hani_Rifai_192kbps" data-qcom-id="5" data-chapter-id="5">Hânî er-Rifâî</option>
+            <option value="Yasser_Ad-Dussary_128kbps" data-qcom-id="0" data-chapter-id="97">Yasir ed-Devserî</option>
           </select>
           <svg class="w-4 h-4 text-emeraldBrand dark:text-emerald-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -205,19 +284,19 @@
               Aktif Kelime Odağı
             </span>
             <span id="activeAyahPill" class="px-2.5 py-0.5 rounded-full bg-black/25 text-amber-200 font-mono font-semibold border border-white/10">
-              62:1
+              1:1
             </span>
           </div>
 
           <div class="text-center py-2">
             <div id="focusArabic" class="mushaf-arabic text-3xl sm:text-4xl font-normal text-amber-200 min-h-[4.2rem] py-1 flex items-center justify-center leading-relaxed" dir="rtl">
-              بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+              بِسْمِ
             </div>
             <div id="focusTranslit" class="text-sm italic font-medium text-emerald-100 mt-2">
-              Bismillâhirrahmânirrahîm
+              bismi
             </div>
             <div id="focusMeaning" class="mt-2 inline-block px-3.5 py-1 rounded-xl bg-black/30 text-white font-semibold text-sm border border-white/10">
-              Rahmân ve Rahîm olan Allah'ın adıyla
+              Adıyla
             </div>
           </div>
 
@@ -226,13 +305,13 @@
             <input id="audioScrubber" type="range" min="0" max="100" step="0.1" value="0" class="w-full accent-amber-400 cursor-pointer h-1.5 bg-white/20 rounded-lg" aria-label="Ayet İlerleme Çubuğu" />
             <div class="flex items-center justify-between text-[11px] font-mono text-emerald-200/80">
               <span id="timeElapsed">00:00</span>
-              <span id="chainStatusLabel" class="text-amber-300 font-sans font-semibold">Normal Akış</span>
+              <span id="chainStatusLabel" class="text-amber-300 font-sans font-semibold truncate px-1">1–7. Ayet Aralığı</span>
               <span id="timeDuration">00:00</span>
             </div>
           </div>
         </div>
 
-        <!-- 2. OYNATMA & HIZ KONTROLLERİ -->
+        <!-- 2. OYNATMA, BİTİŞ DAVRANIŞI & HIZ KONTROLLERİ -->
         <div class="rounded-2xl bg-ivoryCard dark:bg-nightCard border border-ivoryBorder dark:border-nightBorder p-4 shadow-xs space-y-3">
           <div class="flex items-center justify-between gap-2">
             <button id="prevVerseBtn" type="button" class="p-2.5 rounded-xl border border-ivoryBorder dark:border-nightBorder hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-700 dark:text-slate-300 transition" title="Önceki Ayet">
@@ -248,6 +327,25 @@
             <button id="nextVerseBtn" type="button" class="p-2.5 rounded-xl border border-ivoryBorder dark:border-nightBorder hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-700 dark:text-slate-300 transition" title="Sonraki Ayet">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
             </button>
+          </div>
+
+          <!-- Sure / Sayfa Bitince Ne Olsun? -->
+          <div class="pt-2 border-t border-ivoryBorder/70 dark:border-nightBorder/70 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span id="endActionTitle" class="text-xs font-medium text-slate-600 dark:text-slate-400">Sure Bitince:</span>
+              <span id="endActionHint" class="text-[11px] font-semibold text-emeraldBrand dark:text-emerald-400">Bitince Durur</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder" id="endActionGroup">
+              <button type="button" data-end-action="stop" class="end-action-btn py-1.5 px-2 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition">
+                Dur
+              </button>
+              <button type="button" data-end-action="restart" class="end-action-btn py-1.5 px-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                Yeniden Başla
+              </button>
+              <button id="endActionNextPageBtn" type="button" data-end-action="next-page" class="end-action-btn hidden py-1.5 px-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                Sonraki Sayfa
+              </button>
+            </div>
           </div>
 
           <!-- Okuma Hızı -->
@@ -337,7 +435,7 @@
             <div>
               <label for="rangeLoopCountSelect" class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Aralık (A–B) Turu</label>
               <select id="rangeLoopCountSelect" class="w-full rounded-xl bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder px-2.5 py-1.5 text-xs font-semibold text-emeraldBrand dark:text-emerald-300">
-                <option value="1" selected>1 Tur (Bitince Dur)</option>
+                <option value="1" selected>1 Tur</option>
                 <option value="2">2 Tur Tekrarla</option>
                 <option value="3">3 Tur Tekrarla</option>
                 <option value="5">5 Tur Tekrarla</option>
@@ -351,11 +449,11 @@
             İçten Tekrar Molası: 2 sn
           </div>
 
-          <!-- Zincirleme Bağlama (Klasik Hafızlık Yöntemi) -->
+          <!-- Zincirleme Bağlama -->
           <button id="chainModeToggleBtn" type="button" class="w-full p-2.5 rounded-xl border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg hover:border-goldBrand transition text-left flex items-center justify-between gap-2">
             <div>
               <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
-                <span>Zincirleme Ezber (Hafızlık Modu)</span>
+                <span>Zincirleme Ezber (Ayet Bağlama)</span>
               </div>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                 Ayetleri tekrarlayıp öncekilerle birleştirerek okutur
@@ -395,18 +493,31 @@
       <!-- SAĞ SÜTUN: MUSHAF AKIŞI & AYET KARTLARI -->
       <section class="lg:col-span-7 xl:col-span-8 space-y-4">
         
-        <!-- Sure Başlık Bandı -->
+        <!-- Üst Sure / Sayfa Başlık Bandı -->
         <div id="surahHeaderBanner" class="rounded-2xl bg-ivoryCard dark:bg-nightCard border border-ivoryBorder dark:border-nightBorder p-5 text-center shadow-xs relative overflow-hidden transition-all duration-200">
+          <!-- Üst Navigasyon Satırı (Önceki/Sonraki Sure veya Sayfa & Hızlı Geçiş) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-ivoryBorder/60 dark:border-nightBorder/60 text-xs">
+            <button id="bannerPrevUnitBtn" type="button" class="px-2.5 py-1 rounded-lg border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg hover:border-emeraldBrand text-slate-600 dark:text-slate-300 font-medium transition disabled:opacity-40 disabled:pointer-events-none">
+              ‹ Önceki
+            </button>
+            <button id="bannerQuickSwitchBtn" type="button" class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emeraldBrand dark:text-emerald-300 border border-emeraldBrand/20 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 font-semibold transition">
+              Sayfa Görünümünde Aç (1. Sayfa)
+            </button>
+            <button id="bannerNextUnitBtn" type="button" class="px-2.5 py-1 rounded-lg border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg hover:border-emeraldBrand text-slate-600 dark:text-slate-300 font-medium transition disabled:opacity-40 disabled:pointer-events-none">
+              Sonraki ›
+            </button>
+          </div>
+
           <div id="surahArabicHeader" class="mushaf-arabic text-3xl sm:text-4xl font-normal text-emeraldBrand dark:text-emerald-300" dir="rtl">
-            سُورَةُ الجُمُعَةِ
+            سُورَةُ ٱلْفَاتِحَةِ
           </div>
           <div id="surahTurkishHeader" class="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">
-            62. Cuma Suresi (11 Ayet)
+            1. Fatiha Suresi (7 Ayet • 1. Sayfa)
           </div>
           <div id="istiazahDisplay" class="mushaf-arabic text-xl sm:text-2xl font-normal text-emerald-700/90 dark:text-emerald-300/90 mt-3 pt-3 border-t border-ivoryBorder/70 dark:border-nightBorder/70" dir="rtl">
             أَعُوذُ بِٱللَّهِ مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ
           </div>
-          <div id="bismillahDisplay" class="mushaf-arabic text-2xl sm:text-3xl font-normal text-goldBrand dark:text-amber-300 mt-1.5" dir="rtl">
+          <div id="bismillahDisplay" class="hidden mushaf-arabic text-2xl sm:text-3xl font-normal text-goldBrand dark:text-amber-300 mt-1.5" dir="rtl">
             بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
           </div>
         </div>
@@ -414,7 +525,7 @@
         <!-- Yükleme / Hata Kurtarma Kutusu -->
         <div id="feedbackPanel" class="hidden rounded-2xl bg-ivoryCard dark:bg-nightCard border border-ivoryBorder dark:border-nightBorder p-8 text-center space-y-3">
           <div id="loadingSpinner" class="w-8 h-8 border-2 border-emeraldBrand border-t-transparent rounded-full animate-spin mx-auto"></div>
-          <p id="feedbackMessage" class="text-sm text-slate-600 dark:text-slate-300">Sure metni, Diyanet meali ve kelime verileri yükleniyor...</p>
+          <p id="feedbackMessage" class="text-sm text-slate-600 dark:text-slate-300">Kur'an metni, Diyanet meali ve kelime verileri yükleniyor...</p>
           <button id="retryLoadBtn" type="button" class="hidden px-4 py-2 rounded-xl bg-emeraldBrand text-white text-xs font-semibold hover:bg-emerald-800 transition">
             Yeniden Dene
           </button>
@@ -423,6 +534,19 @@
         <!-- Ayet Listesi -->
         <div id="versesListContainer" class="space-y-4">
           <!-- JS ile doldurulacak -->
+        </div>
+
+        <!-- Sayfa Modu Alt Sayfa Geçiş Çubuğu -->
+        <div id="bottomPageNav" class="hidden rounded-2xl bg-ivoryCard dark:bg-nightCard border border-ivoryBorder dark:border-nightBorder p-3.5 flex items-center justify-between gap-2 shadow-xs">
+          <button id="bottomPrevPageBtn" type="button" class="px-3.5 py-2 rounded-xl border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg hover:border-emeraldBrand text-xs font-semibold text-slate-700 dark:text-slate-200 transition disabled:opacity-40 disabled:pointer-events-none">
+            ‹ Önceki Sayfa
+          </button>
+          <span id="bottomPageLabel" class="text-xs font-bold text-emeraldBrand dark:text-emerald-300">
+            1. Sayfa / 604
+          </span>
+          <button id="bottomNextPageBtn" type="button" class="px-3.5 py-2 rounded-xl border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg hover:border-emeraldBrand text-xs font-semibold text-slate-700 dark:text-slate-200 transition disabled:opacity-40 disabled:pointer-events-none">
+            Sonraki Sayfa ›
+          </button>
         </div>
 
       </section>
@@ -436,7 +560,7 @@
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-1.5">
           <span id="mobileAyahBadge" class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950 text-emeraldBrand dark:text-emerald-300 font-mono text-xs font-bold border border-emeraldBrand/20">
-            62:1
+            1:1
           </span>
           <span id="mobileRepeatBadge" class="px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 font-mono text-[11px] font-semibold">
             1/1
@@ -482,9 +606,57 @@
   <script>
     /**
      * ============================================================================
-     * 1. YERLEŞİK YEDEK (OFFLINE FALLBACK) 114 SURE LİSTESİ
+     * 1. YERLEŞİK 114 SURE LİSTESİ, SAYFA HARİTASI VE 30 CÜZ TABLOSU
      * ============================================================================
      */
+    const SURAH_START_PAGES = [
+      1, 2, 50, 77, 106, 128, 151, 177, 187, 208, 221, 235, 249, 255, 262, 267, 282, 293, 305, 312,
+      322, 332, 342, 350, 359, 367, 377, 385, 396, 404, 411, 415, 418, 428, 434, 440, 446, 453, 458, 467,
+      477, 483, 489, 496, 499, 502, 507, 511, 515, 518, 520, 523, 526, 528, 531, 534, 537, 542, 545, 549,
+      551, 553, 554, 556, 558, 560, 562, 564, 566, 568, 570, 572, 574, 575, 577, 578, 580, 582, 583, 585,
+      586, 587, 587, 589, 590, 591, 591, 592, 593, 594, 595, 595, 596, 596, 597, 597, 598, 598, 599, 599,
+      600, 600, 601, 601, 601, 602, 602, 602, 603, 603, 603, 604, 604, 604
+    ];
+
+    const JUZ_PAGE_RANGES = [
+      [1, 1, 21], [2, 22, 41], [3, 42, 61], [4, 62, 81], [5, 82, 101],
+      [6, 102, 120], [7, 121, 141], [8, 142, 161], [9, 162, 181], [10, 182, 200],
+      [11, 201, 221], [12, 222, 241], [13, 242, 261], [14, 262, 281], [15, 282, 301],
+      [16, 302, 321], [17, 322, 341], [18, 342, 361], [19, 362, 381], [20, 382, 401],
+      [21, 402, 421], [22, 422, 441], [23, 442, 461], [24, 462, 481], [25, 482, 501],
+      [26, 502, 521], [27, 522, 541], [28, 542, 561], [29, 562, 581], [30, 582, 604]
+    ];
+
+    const SURAH_SEARCH_ALIASES = {
+      1: 'elham hamd ummul kitap',
+      2: 'elif lam mim ayetel kursi amenerrasulu',
+      17: 'beni israil subhanellezi',
+      36: 'yasin yasini serif',
+      40: 'mumin gafir',
+      41: 'ha mim secde',
+      48: 'fetih inna fetahna',
+      55: 'rahman errahman',
+      56: 'vakia vakıa',
+      67: 'mulk tebareke',
+      76: 'insan dehr hel eta',
+      78: 'nebe amme',
+      93: 'duha vedduha',
+      94: 'insirah serh elem nesrah',
+      96: 'alak ikra',
+      97: 'kadir inna enzelnahu',
+      99: 'zilzal zelzele izazulziletil',
+      105: 'fil elem tera keyfe',
+      106: 'kureys liilafi',
+      107: 'maun eraeytellezi',
+      108: 'kevser inna ataynakel',
+      109: 'kafirun kul ya eyyuhel',
+      110: 'nasr izacae',
+      111: 'tebbet mesed leheb',
+      112: 'ihlas kul huvallahu',
+      113: 'felak kul euzu birabbil felak',
+      114: 'nas kul euzu birabbin nas'
+    };
+
     const FALLBACK_SURAHS = [
       { number: 1, name: "سُورَةُ ٱلْفَاتِحَةِ", turkishName: "Fatiha", numberOfAyahs: 7 },
       { number: 2, name: "سُورَةُ البَقَرَةِ", turkishName: "Bakara", numberOfAyahs: 286 },
@@ -600,11 +772,52 @@
       { number: 112, name: "سُورَةُ الإِخۡلَاصِ", turkishName: "İhlâs", numberOfAyahs: 4 },
       { number: 113, name: "سُورَةُ الفَلَقِ", turkishName: "Felak", numberOfAyahs: 5 },
       { number: 114, name: "سُورَةُ النَّاسِ", turkishName: "Nâs", numberOfAyahs: 6 }
-    ];
+    ].map((s, idx) => ({
+      ...s,
+      startPage: SURAH_START_PAGES[idx] || 1,
+      aliases: SURAH_SEARCH_ALIASES[s.number] || ''
+    }));
+
+    function getJuzForPage(pageNum) {
+      const p = Math.max(1, Math.min(604, Number(pageNum) || 1));
+      for (const [juz, startP, endP] of JUZ_PAGE_RANGES) {
+        if (p >= startP && p <= endP) return juz;
+      }
+      return 1;
+    }
+
+    function normalizeTurkishSearch(str) {
+      if (!str) return '';
+      return str
+        .toLocaleLowerCase('tr-TR')
+        .replace(/[âā]/g, 'a')
+        .replace(/[îīı]/g, 'i')
+        .replace(/[ûūü]/g, 'u')
+        .replace(/ö/g, 'o')
+        .replace(/ş/g, 's')
+        .replace(/ğ/g, 'g')
+        .replace(/ç/g, 'c')
+        .replace(/['’`\-().]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function getSurahInitialLetter(turkishName) {
+      if (!turkishName) return 'A';
+      const first = turkishName.trim().charAt(0);
+      const map = {
+        'Â': 'A', 'A': 'A',
+        'Î': 'İ', 'İ': 'İ', 'I': 'İ',
+        'Û': 'U', 'Ü': 'Ü',
+        'Ö': 'Ö', 'Ğ': 'Ğ', 'Ş': 'Ş', 'Ç': 'Ç'
+      };
+      const upper = first.toLocaleUpperCase('tr-TR');
+      return map[upper] || upper;
+    }
 
     /**
      * ============================================================================
-     * 2. DOĞRULANMIŞ KUR'AN KELİME SÖZLÜĞÜ & İMLA NORMALİZASYONU (SIFIR İNGİLİZCE)
+     * 2. DOĞRULANMIŞ KUR'AN KELİME SÖZLÜĞÜ & İMLA NORMALİZASYONU
      * ============================================================================
      */
     const VERIFIED_QURAN_LEXICON = {
@@ -846,6 +1059,26 @@
         .trim();
     }
 
+    function stripLeadingBasmalahIfNeeded(arabicText, surahNum, numInSurah) {
+      if (!arabicText || surahNum === 1 || numInSurah !== 1) {
+        return (arabicText || '').trim();
+      }
+      let cleaned = arabicText
+        .replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/u, '')
+        .replace(/^بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\s*/u, '')
+        .trim();
+      if (cleaned === arabicText.trim()) {
+        const tokens = cleaned.split(/\s+/);
+        if (tokens.length > 4) {
+          const firstFourNorm = tokens.slice(0, 4).map(normalizeArabicKey).join(' ');
+          if (firstFourNorm === 'بسم الله الرحمن الرحيم') {
+            cleaned = tokens.slice(4).join(' ').trim();
+          }
+        }
+      }
+      return cleaned;
+    }
+
     function lookupVerifiedTurkishMeaning(arabicWord, apiTranslationObj) {
       if (
         apiTranslationObj &&
@@ -943,18 +1176,26 @@
 
     /**
      * ============================================================================
-     * 3. UYGULAMA DURUMU (STATE) VE DOM REFERANSLARI
+     * 3. UYGULAMA DURUMU (STATE), ÖNBELLEKLER VE DOM REFERANSLARI
      * ============================================================================
      */
+    const pageBundleCache = new Map();
+    const chapterTimingCache = new Map();
+
     const state = {
+      viewMode: 'surah', // 'surah' | 'page'
       surahs: [...FALLBACK_SURAHS],
-      currentSurahNumber: 62,
+      surahSortMode: 'mushaf', // 'mushaf' | 'alpha'
+      surahSearchQuery: '',
+      surahLetterFilter: 'ALL',
+      currentSurahNumber: 1, // İlk açılışta Fatiha Suresi
+      currentPageNumber: 1,
       reciterFolder: 'Abu_Bakr_Ash-Shaatree_128kbps',
       reciterQcomId: 4,
       chapterReciterId: 4,
       verses: [],
       reciterAudioMap: new Map(),
-      chapterRecitationData: null,
+      chapterRecitationMap: new Map(), // surahNumber -> { audioUrl, timestampsMap }
       playbackSourceMode: 'ayah-qcom',
       activeVerseStartMs: 0,
       activeVerseEndMs: 0,
@@ -962,9 +1203,13 @@
       currentVerseIdx: 0,
       activeWordId: null,
       isPlaying: false,
+      isPausedMidSession: false,
+      pendingScheduledCallback: null,
+      pausedPendingAction: null,
       playbackRate: 1.0,
-      rangeStart: 1,
-      rangeEnd: 11,
+      endAction: 'stop', // 'stop' | 'restart' | 'next-page'
+      rangeStartIdx: 0,
+      rangeEndIdx: 6,
       repeatTarget: 1,
       repeatCounter: 1,
       pauseBetweenSeconds: 0,
@@ -973,15 +1218,15 @@
       rangeTourCounter: 1,
       chainMode: false,
       chainPhase: 'drill',
-      chainTargetVerse: 1,
-      chainLinkCursor: 1,
+      chainTargetIdx: 0,
+      chainLinkCursorIdx: 0,
       playIntroBasmalah: true,
       isPlayingIntro: false,
       introStage: null,
       introQueue: [],
       pendingStartIdx: 0,
       autoScroll: true,
-      lastScrolledVerseNumber: null,
+      lastScrolledVerseUid: null,
       lastScrollTimestamp: 0,
       showTranslit: true,
       showWordMeaning: true,
@@ -989,17 +1234,38 @@
       activeLoadToken: 0,
       reciterLoadToken: 0,
       playbackRequestToken: 0,
-      lastWatchdogTime: -1,
-      watchdogStallTicks: 0,
       preloadAudioObj: null,
       rafId: null
     };
+
+    try {
+      const savedEndAction = localStorage.getItem('kuranEzber_endAction');
+      if (savedEndAction === 'stop' || savedEndAction === 'restart') {
+        state.endAction = savedEndAction;
+      }
+    } catch (_) {}
 
     const dom = {
       diagnosticsBadge: document.getElementById('diagnosticsBadge'),
       diagDot: document.getElementById('diagDot'),
       diagText: document.getElementById('diagText'),
-      surahSelect: document.getElementById('surahSelect'),
+      modeSurahBtn: document.getElementById('modeSurahBtn'),
+      modePageBtn: document.getElementById('modePageBtn'),
+      surahPickerWrapper: document.getElementById('surahPickerWrapper'),
+      surahPickerBtn: document.getElementById('surahPickerBtn'),
+      surahPickerLabel: document.getElementById('surahPickerLabel'),
+      surahPickerPanel: document.getElementById('surahPickerPanel'),
+      surahSearchInput: document.getElementById('surahSearchInput'),
+      clearSurahSearchBtn: document.getElementById('clearSurahSearchBtn'),
+      sortMushafBtn: document.getElementById('sortMushafBtn'),
+      sortAlphaBtn: document.getElementById('sortAlphaBtn'),
+      alphaFilterBar: document.getElementById('alphaFilterBar'),
+      surahPickerList: document.getElementById('surahPickerList'),
+      pageNavHeaderGroup: document.getElementById('pageNavHeaderGroup'),
+      juzSelectHeader: document.getElementById('juzSelectHeader'),
+      prevPageHeaderBtn: document.getElementById('prevPageHeaderBtn'),
+      pageNumberInput: document.getElementById('pageNumberInput'),
+      nextPageHeaderBtn: document.getElementById('nextPageHeaderBtn'),
       reciterSelect: document.getElementById('reciterSelect'),
       themeToggleBtn: document.getElementById('themeToggleBtn'),
       liveIndicatorDot: document.getElementById('liveIndicatorDot'),
@@ -1017,6 +1283,10 @@
       pauseIcon: document.getElementById('pauseIcon'),
       playPauseText: document.getElementById('playPauseText'),
       nextVerseBtn: document.getElementById('nextVerseBtn'),
+      endActionTitle: document.getElementById('endActionTitle'),
+      endActionHint: document.getElementById('endActionHint'),
+      endActionGroup: document.getElementById('endActionGroup'),
+      endActionNextPageBtn: document.getElementById('endActionNextPageBtn'),
       syncOffsetValue: document.getElementById('syncOffsetValue'),
       resetSyncOffsetBtn: document.getElementById('resetSyncOffsetBtn'),
       syncOffsetSlider: document.getElementById('syncOffsetSlider'),
@@ -1040,6 +1310,9 @@
       toggleWordMeaningBtn: document.getElementById('toggleWordMeaningBtn'),
       dotWordMeaning: document.getElementById('dotWordMeaning'),
       surahHeaderBanner: document.getElementById('surahHeaderBanner'),
+      bannerPrevUnitBtn: document.getElementById('bannerPrevUnitBtn'),
+      bannerQuickSwitchBtn: document.getElementById('bannerQuickSwitchBtn'),
+      bannerNextUnitBtn: document.getElementById('bannerNextUnitBtn'),
       surahArabicHeader: document.getElementById('surahArabicHeader'),
       surahTurkishHeader: document.getElementById('surahTurkishHeader'),
       istiazahDisplay: document.getElementById('istiazahDisplay'),
@@ -1049,6 +1322,10 @@
       feedbackMessage: document.getElementById('feedbackMessage'),
       retryLoadBtn: document.getElementById('retryLoadBtn'),
       versesListContainer: document.getElementById('versesListContainer'),
+      bottomPageNav: document.getElementById('bottomPageNav'),
+      bottomPrevPageBtn: document.getElementById('bottomPrevPageBtn'),
+      bottomPageLabel: document.getElementById('bottomPageLabel'),
+      bottomNextPageBtn: document.getElementById('bottomNextPageBtn'),
       mobileAyahBadge: document.getElementById('mobileAyahBadge'),
       mobileRepeatBadge: document.getElementById('mobileRepeatBadge'),
       mobileFocusWord: document.getElementById('mobileFocusWord'),
@@ -1125,6 +1402,10 @@
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
+    function toArabicIndicDigits(num) {
+      return String(num).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+    }
+
     function buildEveryAyahUrl(folder, surahNum, ayahNum) {
       const s = String(surahNum).padStart(3, '0');
       const a = String(ayahNum).padStart(3, '0');
@@ -1143,16 +1424,29 @@
       return 'https://verses.quran.com' + clean;
     }
 
-    async function fetchWithTimeout(url, timeoutMs = 9000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const res = await fetch(url, { signal: controller.signal });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return await res.json();
-      } finally {
-        clearTimeout(timer);
+    async function fetchWithTimeout(url, timeoutMs = 10000, retries = 2) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          if (res.status === 429 || res.status >= 500) {
+            if (attempt < retries) {
+              clearTimeout(timer);
+              await new Promise((r) => setTimeout(r, 550 * (attempt + 1)));
+              continue;
+            }
+          }
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch (err) {
+          if (attempt >= retries) throw err;
+          await new Promise((r) => setTimeout(r, 450 * (attempt + 1)));
+        } finally {
+          clearTimeout(timer);
+        }
       }
+      throw new Error('İstek zaman aşımına uğradı');
     }
 
     function clearPauseTimer() {
@@ -1160,6 +1454,7 @@
         clearInterval(state.pauseTimerId);
         state.pauseTimerId = null;
       }
+      state.pendingScheduledCallback = null;
       dom.pauseCountdownBadge.classList.add('hidden');
     }
 
@@ -1184,15 +1479,46 @@
       } else {
         dom.playIcon.classList.remove('hidden');
         dom.pauseIcon.classList.add('hidden');
-        dom.playPauseText.textContent = 'Başlat';
+        dom.playPauseText.textContent = state.isPausedMidSession ? 'Devam Et' : 'Başlat';
         dom.mobilePlayIcon.classList.remove('hidden');
         dom.mobilePauseIcon.classList.add('hidden');
-        dom.mobilePlayPauseText.textContent = 'Başlat';
+        dom.mobilePlayPauseText.textContent = state.isPausedMidSession ? 'Devam' : 'Başlat';
         dom.liveIndicatorDot.classList.remove('animate-pulse');
         if (state.verses.length > 0) {
-          setStatus('ready', 'Hazır');
+          setStatus('ready', state.isPausedMidSession ? 'Duraklatıldı' : 'Hazır');
         }
       }
+    }
+
+    function updateEndActionUI() {
+      const isPageMode = state.viewMode === 'page';
+      dom.endActionTitle.textContent = isPageMode ? 'Sayfa Bitince:' : 'Sure Bitince:';
+
+      if (!isPageMode && state.endAction === 'next-page') {
+        state.endAction = 'stop';
+      }
+
+      dom.endActionNextPageBtn.classList.toggle('hidden', !isPageMode);
+      dom.endActionGroup.classList.toggle('grid-cols-3', isPageMode);
+      dom.endActionGroup.classList.toggle('grid-cols-2', !isPageMode);
+
+      const hintMap = {
+        stop: isPageMode ? 'Sayfa Bitince Durur' : 'Sure Bitince Durur',
+        restart: isPageMode ? 'Sayfayı Baştan Okur' : 'Sureye Yeniden Başlar',
+        'next-page': 'Sonraki Sayfaya Geçer'
+      };
+      dom.endActionHint.textContent = hintMap[state.endAction] || hintMap.stop;
+
+      document.querySelectorAll('.end-action-btn').forEach((btn) => {
+        const active = btn.dataset.endAction === state.endAction;
+        btn.classList.toggle('bg-emeraldBrand', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-xs', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-400', !active);
+        btn.classList.toggle('font-medium', !active);
+      });
     }
 
     function updateRepeatUI() {
@@ -1213,7 +1539,7 @@
       const currentVerse = state.verses[state.currentVerseIdx];
       document.querySelectorAll('.verse-repeat-pill').forEach((el) => el.classList.add('hidden'));
       if (currentVerse) {
-        const pill = document.getElementById(`verse-repeat-pill-${currentVerse.numberInSurah}`);
+        const pill = document.getElementById(`verse-repeat-pill-${currentVerse.uid}`);
         if (pill) {
           pill.textContent = `Tekrar: ${state.repeatCounter} / ${targetText}`;
           pill.classList.remove('hidden');
@@ -1221,148 +1547,524 @@
       }
     }
 
+    function formatVerseShortLabel(verse) {
+      if (!verse) return '';
+      if (state.viewMode === 'surah') {
+        return `${verse.numberInSurah}. Ayet`;
+      }
+      return `${verse.surahTurkishName} ${verse.numberInSurah}`;
+    }
+
     function updateChainStatusText() {
       if (state.isPlayingIntro) {
         dom.chainStatusLabel.textContent = 'Besmele Okunuyor';
         return;
       }
+      const startV = state.verses[state.rangeStartIdx];
+      const endV = state.verses[state.rangeEndIdx];
+      if (!startV || !endV) {
+        dom.chainStatusLabel.textContent = 'Hazır';
+        return;
+      }
       if (!state.chainMode) {
-        if (state.rangeStart === state.rangeEnd) {
-          dom.chainStatusLabel.textContent = `${state.rangeStart}. Ayet Ezberi`;
+        if (state.rangeStartIdx === state.rangeEndIdx) {
+          dom.chainStatusLabel.textContent = `${formatVerseShortLabel(startV)} Ezberi`;
+        } else if (state.viewMode === 'surah') {
+          dom.chainStatusLabel.textContent = `${startV.numberInSurah}–${endV.numberInSurah}. Ayet Aralığı`;
         } else {
-          dom.chainStatusLabel.textContent = `${state.rangeStart}–${state.rangeEnd}. Ayet Aralığı`;
+          dom.chainStatusLabel.textContent = `${startV.verseKey} → ${endV.verseKey}`;
         }
       } else {
+        const targetV = state.verses[state.chainTargetIdx] || startV;
         if (state.chainPhase === 'drill') {
-          dom.chainStatusLabel.textContent = `Zincir Tekrar (${state.chainTargetVerse}. Ayet)`;
+          dom.chainStatusLabel.textContent = `Zincir Tekrar (${targetV.verseKey})`;
         } else {
-          dom.chainStatusLabel.textContent = `Zincir Birleştirme (${state.rangeStart}→${state.chainTargetVerse})`;
+          dom.chainStatusLabel.textContent = `Zincir Bağlama (${startV.verseKey}→${targetV.verseKey})`;
         }
       }
     }
 
     /**
      * ============================================================================
-     * 5. SURE LİSTESİ & SURE VERİSİ YÜKLEME
+     * 5. ALFABETİK & ARANABİLİR SURE SEÇİCİ VE CÜZ / SAYFA KONTROLLERİ
      * ============================================================================
      */
-    function populateSurahDropdown() {
-      dom.surahSelect.innerHTML = '';
-      state.surahs.forEach((s) => {
-        const opt = document.createElement('option');
-        opt.value = s.number;
-        opt.textContent = `${s.number}. ${s.turkishName} Suresi (${s.numberOfAyahs} Ayet)`;
-        if (s.number === state.currentSurahNumber) opt.selected = true;
-        dom.surahSelect.appendChild(opt);
+    function buildAlphaFilterBar() {
+      const letters = new Set();
+      state.surahs.forEach((s) => letters.add(getSurahInitialLetter(s.turkishName)));
+      const sortedLetters = Array.from(letters).sort((a, b) => a.localeCompare(b, 'tr'));
+
+      dom.alphaFilterBar.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.dataset.letter = 'ALL';
+      allBtn.textContent = 'Tümü';
+      dom.alphaFilterBar.appendChild(allBtn);
+
+      sortedLetters.forEach((ltr) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.letter = ltr;
+        btn.textContent = ltr;
+        dom.alphaFilterBar.appendChild(btn);
+      });
+
+      refreshAlphaFilterStyles();
+
+      dom.alphaFilterBar.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const clicked = btn.dataset.letter;
+          if (clicked === 'ALL' || state.surahLetterFilter === clicked) {
+            state.surahLetterFilter = 'ALL';
+          } else {
+            state.surahLetterFilter = clicked;
+            // Harf seçildiğinde alfabetik görünüm aramayı çok daha kolaylaştırır
+            state.surahSortMode = 'alpha';
+            updateSortButtonsUI();
+          }
+          refreshAlphaFilterStyles();
+          renderSurahPickerList();
+        });
       });
     }
 
-    function populateRangeSelects(totalAyahs) {
+    function refreshAlphaFilterStyles() {
+      dom.alphaFilterBar.querySelectorAll('button').forEach((btn) => {
+        const active = btn.dataset.letter === state.surahLetterFilter;
+        btn.className = active
+          ? 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-emeraldBrand text-white shadow-xs transition'
+          : 'px-2 py-0.5 rounded-md text-[11px] font-semibold bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder text-slate-600 dark:text-slate-300 hover:border-emeraldBrand transition';
+      });
+    }
+
+    function updateSortButtonsUI() {
+      const isAlpha = state.surahSortMode === 'alpha';
+      dom.sortAlphaBtn.className = isAlpha
+        ? 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emeraldBrand text-white transition'
+        : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+      dom.sortMushafBtn.className = !isAlpha
+        ? 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emeraldBrand text-white transition'
+        : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+    }
+
+    function updateSurahPickerButtonLabel() {
+      const s = state.surahs.find((x) => x.number === state.currentSurahNumber) || state.surahs[0];
+      if (s) {
+        dom.surahPickerLabel.textContent = `${s.number}. ${s.turkishName} Suresi (${s.numberOfAyahs} Ayet)`;
+      }
+    }
+
+    function getFilteredSortedSurahs() {
+      const qNorm = normalizeTurkishSearch(state.surahSearchQuery);
+      let list = state.surahs.filter((s) => {
+        if (state.surahLetterFilter !== 'ALL') {
+          if (getSurahInitialLetter(s.turkishName) !== state.surahLetterFilter) return false;
+        }
+        if (!qNorm) return true;
+        if (String(s.number) === qNorm || `sayfa ${s.startPage}` === qNorm) return true;
+        const haystack = normalizeTurkishSearch(`${s.number} ${s.turkishName} suresi ${s.aliases} s.${s.startPage}`);
+        return haystack.includes(qNorm);
+      });
+
+      if (state.surahSortMode === 'alpha') {
+        list = [...list].sort((a, b) => a.turkishName.localeCompare(b.turkishName, 'tr'));
+      } else if (qNorm && !/^\d+$/.test(qNorm)) {
+        // Arama yapılırken isimle başlayanları üste çıkar
+        list = [...list].sort((a, b) => {
+          const aStarts = normalizeTurkishSearch(a.turkishName).startsWith(qNorm) ? 0 : 1;
+          const bStarts = normalizeTurkishSearch(b.turkishName).startsWith(qNorm) ? 0 : 1;
+          if (aStarts !== bStarts) return aStarts - bStarts;
+          return a.turkishName.localeCompare(b.turkishName, 'tr');
+        });
+      }
+      return list;
+    }
+
+    function renderSurahPickerList() {
+      const list = getFilteredSortedSurahs();
+      dom.surahPickerList.innerHTML = '';
+
+      if (list.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'p-5 text-center text-xs text-slate-500 dark:text-slate-400';
+        empty.textContent = 'Aramanızla eşleşen sure bulunamadı.';
+        dom.surahPickerList.appendChild(empty);
+        return;
+      }
+
+      list.forEach((s) => {
+        const isSelected = state.viewMode === 'surah' && s.number === state.currentSurahNumber;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.role = 'option';
+        item.ariaSelected = isSelected ? 'true' : 'false';
+        item.dataset.surahNum = s.number;
+        item.className = `w-full px-3 py-2 text-left flex items-center justify-between gap-2 transition ${
+          isSelected
+            ? 'bg-emerald-50 dark:bg-emerald-950/80 text-emeraldBrand dark:text-emerald-300 font-bold'
+            : 'hover:bg-ivoryCard dark:hover:bg-nightCard text-slate-700 dark:text-slate-200'
+        }`;
+
+        item.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100/80 dark:bg-emerald-950 text-emeraldBrand dark:text-emerald-300 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+              ${s.number}
+            </span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-semibold truncate">${s.turkishName} Suresi</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">${s.numberOfAyahs} Ayet • Sayfa ${s.startPage}</div>
+            </div>
+          </div>
+          <span class="mushaf-arabic text-lg text-emeraldBrand/90 dark:text-emerald-300/90 shrink-0" dir="rtl">${s.name.replace(/^سُورَةُ\s*/, '')}</span>
+        `;
+
+        item.addEventListener('click', () => {
+          closeSurahPickerPanel();
+          switchViewMode('surah', false);
+          loadSurahData(s.number);
+        });
+
+        dom.surahPickerList.appendChild(item);
+      });
+    }
+
+    function openSurahPickerPanel() {
+      dom.surahPickerPanel.classList.remove('hidden');
+      dom.surahPickerBtn.setAttribute('aria-expanded', 'true');
+      renderSurahPickerList();
+      setTimeout(() => {
+        dom.surahSearchInput.focus();
+        dom.surahSearchInput.select();
+      }, 20);
+    }
+
+    function closeSurahPickerPanel() {
+      dom.surahPickerPanel.classList.add('hidden');
+      dom.surahPickerBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function populateJuzSelect() {
+      dom.juzSelectHeader.innerHTML = '';
+      JUZ_PAGE_RANGES.forEach(([juz, startP, endP]) => {
+        const opt = document.createElement('option');
+        opt.value = String(juz);
+        opt.textContent = `${juz}. Cüz (S.${startP}–${endP})`;
+        dom.juzSelectHeader.appendChild(opt);
+      });
+    }
+
+    function populateRangeSelects() {
       dom.startVerseSelect.innerHTML = '';
       dom.endVerseSelect.innerHTML = '';
-      for (let i = 1; i <= totalAyahs; i++) {
+      const total = state.verses.length;
+
+      state.verses.forEach((v, idx) => {
+        const label = state.viewMode === 'surah'
+          ? `${v.numberInSurah}. Ayet`
+          : `${v.surahTurkishName} ${v.numberInSurah}. Ayet (${v.verseKey})`;
+
         const opt1 = document.createElement('option');
-        opt1.value = i;
-        opt1.textContent = `${i}. Ayet`;
+        opt1.value = String(idx);
+        opt1.textContent = label;
         dom.startVerseSelect.appendChild(opt1);
 
         const opt2 = document.createElement('option');
-        opt2.value = i;
-        opt2.textContent = `${i}. Ayet`;
+        opt2.value = String(idx);
+        opt2.textContent = label;
         dom.endVerseSelect.appendChild(opt2);
-      }
-      state.rangeStart = 1;
-      state.rangeEnd = totalAyahs;
-      dom.startVerseSelect.value = '1';
-      dom.endVerseSelect.value = String(totalAyahs);
+      });
+
+      state.rangeStartIdx = 0;
+      state.rangeEndIdx = Math.max(0, total - 1);
+      dom.startVerseSelect.value = '0';
+      dom.endVerseSelect.value = String(state.rangeEndIdx);
     }
 
-    async function loadReciterTimingData(surahNumber, qcomReciterId, isCurrent = () => true, chapterReciterId = qcomReciterId) {
-      const audioMap = new Map();
-      let chapterData = null;
+    function switchViewMode(mode, triggerLoad = true) {
+      state.viewMode = mode;
+      const isPage = mode === 'page';
 
-      // A zero ID means this reciter is served by EveryAyah only. Do not
-      // accidentally query Quran.com with another reciter's numeric ID.
+      dom.modeSurahBtn.className = !isPage
+        ? 'mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition'
+        : 'mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+      dom.modePageBtn.className = isPage
+        ? 'mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldBrand text-white shadow-xs transition'
+        : 'mode-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+
+      dom.surahPickerWrapper.classList.toggle('hidden', isPage);
+      dom.pageNavHeaderGroup.classList.toggle('hidden', !isPage);
+      dom.pageNavHeaderGroup.classList.toggle('flex', isPage);
+      dom.bottomPageNav.classList.toggle('hidden', !isPage);
+
+      updateEndActionUI();
+
+      if (triggerLoad) {
+        if (isPage) {
+          const curSurah = state.surahs.find((s) => s.number === state.currentSurahNumber);
+          const targetPage = state.verses[state.currentVerseIdx]?.pageNumber || curSurah?.startPage || state.currentPageNumber || 1;
+          loadPageData(targetPage);
+        } else {
+          const targetSurah = state.verses[state.currentVerseIdx]?.surahNumber || state.currentSurahNumber || 1;
+          loadSurahData(targetSurah);
+        }
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 6. VERİ VE SES ZAMANLAMA YÜKLEYİCİLERİ (SURE & SAYFA MODU)
+     * ============================================================================
+     */
+    async function fetchChapterTimingForSurah(surahNum, chapterReciterId) {
+      if (!chapterReciterId) return null;
+      const cacheKey = `${chapterReciterId}:${surahNum}`;
+      if (chapterTimingCache.has(cacheKey)) {
+        return chapterTimingCache.get(cacheKey);
+      }
       try {
-        if (!qcomReciterId) throw new Error('No Quran.com verse-recitation ID for this reciter');
-        const url = `https://api.quran.com/api/v4/recitations/${qcomReciterId}/by_chapter/${surahNumber}?per_page=300`;
-        const data = await fetchWithTimeout(url, 8000);
-        if (data && Array.isArray(data.audio_files)) {
-          data.audio_files.forEach((af) => {
-            if (af.verse_key && af.url) {
-              audioMap.set(af.verse_key, {
-                audioUrl: resolveQcomAudioUrl(af.url),
-                segments: Array.isArray(af.segments) ? af.segments : []
+        const chapUrl = `https://api.quran.com/api/v4/chapter_recitations/${chapterReciterId}/${surahNum}?segments=true`;
+        const chapData = await fetchWithTimeout(chapUrl, 9000);
+        const audioFile = chapData && chapData.audio_file;
+        if (audioFile && audioFile.audio_url && Array.isArray(audioFile.timestamps)) {
+          const tsMap = new Map();
+          audioFile.timestamps.forEach((ts) => {
+            if (ts.verse_key) {
+              tsMap.set(ts.verse_key, {
+                fromMs: Number(ts.timestamp_from) || 0,
+                toMs: Number(ts.timestamp_to) || 0,
+                segments: Array.isArray(ts.segments) ? ts.segments : []
               });
             }
           });
+          const parsed = { audioUrl: resolveQcomAudioUrl(audioFile.audio_url), timestampsMap: tsMap };
+          chapterTimingCache.set(cacheKey, parsed);
+          return parsed;
         }
-      } catch (e) {
-        // Try chapter-level audio if per-verse audio is unavailable.
+      } catch (_) {}
+      return null;
+    }
+
+    async function loadReciterTimingDataForCurrentView(isCurrent = () => true) {
+      const audioMap = new Map();
+      const chapterMap = new Map();
+      const qcomReciterId = state.reciterQcomId;
+      const chapterReciterId = state.chapterReciterId;
+
+      if (state.viewMode === 'surah') {
+        const surahNumber = state.currentSurahNumber;
+        if (qcomReciterId) {
+          try {
+            const url = `https://api.quran.com/api/v4/recitations/${qcomReciterId}/by_chapter/${surahNumber}?fields=segments&per_page=300`;
+            const data = await fetchWithTimeout(url, 8500);
+            if (data && Array.isArray(data.audio_files)) {
+              data.audio_files.forEach((af) => {
+                if (af.verse_key && af.url) {
+                  audioMap.set(af.verse_key, {
+                    audioUrl: resolveQcomAudioUrl(af.url),
+                    segments: Array.isArray(af.segments) ? af.segments : []
+                  });
+                }
+              });
+            }
+          } catch (_) {}
+        }
+
+        if (audioMap.size === 0 && chapterReciterId) {
+          const chap = await fetchChapterTimingForSurah(surahNumber, chapterReciterId);
+          if (chap) chapterMap.set(surahNumber, chap);
+        }
+      } else {
+        // Sayfa (veya çoklu sayfa) görünümü
+        const distinctPages = Array.from(new Set(state.verses.map((v) => v.pageNumber).filter(Boolean)));
+        const distinctSurahs = Array.from(new Set(state.verses.map((v) => v.surahNumber).filter(Boolean)));
+
+        if (qcomReciterId && distinctPages.length > 0) {
+          await Promise.all(
+            distinctPages.map(async (pNum) => {
+              try {
+                const url = `https://api.quran.com/api/v4/recitations/${qcomReciterId}/by_page/${pNum}?fields=segments&per_page=50`;
+                const data = await fetchWithTimeout(url, 8500);
+                if (data && Array.isArray(data.audio_files)) {
+                  data.audio_files.forEach((af) => {
+                    if (af.verse_key && af.url) {
+                      audioMap.set(af.verse_key, {
+                        audioUrl: resolveQcomAudioUrl(af.url),
+                        segments: Array.isArray(af.segments) ? af.segments : []
+                      });
+                    }
+                  });
+                }
+              } catch (_) {}
+            })
+          );
+        }
+
+        if (audioMap.size === 0 && chapterReciterId && distinctSurahs.length > 0) {
+          await Promise.all(
+            distinctSurahs.map(async (sNum) => {
+              const chap = await fetchChapterTimingForSurah(sNum, chapterReciterId);
+              if (chap) chapterMap.set(sNum, chap);
+            })
+          );
+        }
       }
 
-      if (audioMap.size === 0 && chapterReciterId) {
-        try {
-          const chapUrl = `https://api.quran.com/api/v4/chapter_recitations/${chapterReciterId}/${surahNumber}?segments=true`;
-          const chapData = await fetchWithTimeout(chapUrl, 8000);
-          const audioFile = chapData && chapData.audio_file;
-          if (audioFile && audioFile.audio_url && Array.isArray(audioFile.timestamps)) {
-            const tsMap = new Map();
-            audioFile.timestamps.forEach((ts) => {
-              if (ts.verse_key) {
-                tsMap.set(ts.verse_key, {
-                  fromMs: Number(ts.timestamp_from) || 0,
-                  toMs: Number(ts.timestamp_to) || 0,
-                  segments: Array.isArray(ts.segments) ? ts.segments : []
-                });
-              }
-            });
-            chapterData = { audioUrl: audioFile.audio_url, timestampsMap: tsMap };
-          }
-        } catch (e) {
-          // Per-ayah EveryAyah audio remains the final fallback.
-        }
-      }
-
-      // Commit atomically only if this request still belongs to the active selection.
       if (isCurrent()) {
         state.reciterAudioMap = audioMap;
-        state.chapterRecitationData = chapterData;
+        state.chapterRecitationMap = chapterMap;
       }
     }
 
-    async function loadSurahData(surahNumber) {
-      const loadToken = ++state.activeLoadToken;
-      const reciterToken = ++state.reciterLoadToken;
-      stopPlayback();
-      state.currentSurahNumber = Number(surahNumber);
+    function buildVerseObject({ arAyah, trText, qVerse, fallbackSurahNumber, fallbackPageNumber }) {
+      const surahNum = (arAyah.surah && arAyah.surah.number) || fallbackSurahNumber || 1;
+      const surahMeta = state.surahs.find((s) => s.number === surahNum) || FALLBACK_SURAHS[0];
+      const numInSurah = arAyah.numberInSurah;
+      const pageNumber = arAyah.page || (qVerse && qVerse.page_number) || fallbackPageNumber || surahMeta.startPage || 1;
+      const juzNumber = arAyah.juz || (qVerse && qVerse.juz_number) || getJuzForPage(pageNumber);
+      const verseKey = `${surahNum}:${numInSurah}`;
+      const uid = `${surahNum}-${numInSurah}`;
 
-      const surahMeta = state.surahs.find((s) => s.number === state.currentSurahNumber) || FALLBACK_SURAHS[0];
+      const cleanArabicText = stripLeadingBasmalahIfNeeded(arAyah.text || '', surahNum, numInSurah);
+
+      let words = [];
+      if (qVerse && Array.isArray(qVerse.words)) {
+        const actualWords = qVerse.words.filter((w) => w.char_type_name === 'word');
+        words = actualWords.map((w, wIdx) => {
+          const arWord = w.text_uthmani || '';
+          const rawTr = w.transliteration && w.transliteration.text ? w.transliteration.text : '';
+          const trWord = toTurkishTransliteration(rawTr, arWord);
+          const meWord = lookupVerifiedTurkishMeaning(arWord, w.translation);
+          return {
+            id: `${uid}-${wIdx + 1}`,
+            position: Number(w.position) || (wIdx + 1),
+            ayahNumber: numInSurah,
+            surahNumber: surahNum,
+            verseKey,
+            arabic: arWord,
+            translit: trWord,
+            meaning: meWord,
+            relStart: wIdx / Math.max(1, actualWords.length),
+            relEnd: (wIdx + 1) / Math.max(1, actualWords.length)
+          };
+        });
+      }
+
+      if (words.length === 0) {
+        const splitTokens = cleanArabicText.split(/\s+/).filter(Boolean);
+        words = splitTokens.map((tok, wIdx) => ({
+          id: `${uid}-${wIdx + 1}`,
+          position: wIdx + 1,
+          ayahNumber: numInSurah,
+          surahNumber: surahNum,
+          verseKey,
+          arabic: tok,
+          translit: '',
+          meaning: lookupVerifiedTurkishMeaning(tok, null),
+          relStart: wIdx / Math.max(1, splitTokens.length),
+          relEnd: (wIdx + 1) / Math.max(1, splitTokens.length)
+        }));
+      }
+
+      const weights = words.map((w) => Math.max(2, w.arabic.replace(/[\u064B-\u065F\u0670]/g, '').length));
+      const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+      let acc = 0;
+      words.forEach((w, i) => {
+        w.relStart = acc / totalW;
+        acc += weights[i];
+        w.relEnd = acc / totalW;
+      });
+
+      return {
+        uid,
+        surahNumber: surahNum,
+        surahTurkishName: surahMeta.turkishName,
+        surahArabicName: surahMeta.name,
+        numberInSurah: numInSurah,
+        pageNumber,
+        juzNumber,
+        verseKey,
+        arabicText: cleanArabicText,
+        diyanetTranslation: trText || '',
+        words
+      };
+    }
+
+    function updateBannerForSurahMode(surahMeta) {
       dom.surahArabicHeader.textContent = surahMeta.name;
-      dom.surahTurkishHeader.textContent = `${surahMeta.number}. ${surahMeta.turkishName} Suresi (${surahMeta.numberOfAyahs} Ayet)`;
+      const juz = getJuzForPage(surahMeta.startPage);
+      dom.surahTurkishHeader.textContent = `${surahMeta.number}. ${surahMeta.turkishName} Suresi (${surahMeta.numberOfAyahs} Ayet • ${juz}. Cüz • ${surahMeta.startPage}. Sayfa)`;
 
-      if (state.currentSurahNumber === 9 || state.currentSurahNumber === 1) {
+      dom.istiazahDisplay.classList.remove('hidden');
+      if (surahMeta.number === 9 || surahMeta.number === 1) {
         dom.bismillahDisplay.classList.add('hidden');
       } else {
         dom.bismillahDisplay.classList.remove('hidden');
       }
 
+      dom.bannerPrevUnitBtn.disabled = surahMeta.number <= 1;
+      dom.bannerNextUnitBtn.disabled = surahMeta.number >= 114;
+      dom.bannerPrevUnitBtn.textContent = surahMeta.number > 1
+        ? `‹ ${surahMeta.number - 1}. ${state.surahs[surahMeta.number - 2].turkishName}`
+        : '‹ İlk Sure';
+      dom.bannerNextUnitBtn.textContent = surahMeta.number < 114
+        ? `${surahMeta.number + 1}. ${state.surahs[surahMeta.number].turkishName} ›`
+        : 'Son Sure ›';
+      dom.bannerQuickSwitchBtn.textContent = `Sayfa Görünümünde Aç (${surahMeta.startPage}. Sayfa)`;
+    }
+
+    function updateBannerForPageMode(pageNumber, verses) {
+      const juz = verses[0]?.juzNumber || getJuzForPage(pageNumber);
+      const distinctSurahNames = Array.from(new Set(verses.map((v) => v.surahTurkishName)));
+      const surahSummary = distinctSurahNames.join(', ');
+
+      dom.surahArabicHeader.textContent = `ٱلصَّفْحَةُ ${toArabicIndicDigits(pageNumber)} • ٱلْجُزْءُ ${toArabicIndicDigits(juz)}`;
+      dom.surahTurkishHeader.textContent = `${pageNumber}. Sayfa • ${juz}. Cüz • ${surahSummary} (${verses.length} Ayet)`;
+
+      // Sayfa modunda sure başlıkları ve Besmele ilgili ayetin üstünde satır içi gösterilir
+      dom.istiazahDisplay.classList.add('hidden');
+      dom.bismillahDisplay.classList.add('hidden');
+
+      dom.bannerPrevUnitBtn.disabled = pageNumber <= 1;
+      dom.bannerNextUnitBtn.disabled = pageNumber >= 604;
+      dom.bannerPrevUnitBtn.textContent = pageNumber > 1 ? `‹ ${pageNumber - 1}. Sayfa` : '‹ İlk Sayfa';
+      dom.bannerNextUnitBtn.textContent = pageNumber < 604 ? `${pageNumber + 1}. Sayfa ›` : 'Son Sayfa ›';
+
+      const firstSurahNum = verses[0]?.surahNumber || 1;
+      const firstSurahName = verses[0]?.surahTurkishName || 'Fatiha';
+      dom.bannerQuickSwitchBtn.textContent = `${firstSurahNum}. ${firstSurahName} Suresinin Tamamını Aç`;
+
+      dom.pageNumberInput.value = String(pageNumber);
+      dom.juzSelectHeader.value = String(juz);
+      dom.bottomPageLabel.textContent = `${pageNumber}. Sayfa / 604 (${juz}. Cüz)`;
+      dom.bottomPrevPageBtn.disabled = pageNumber <= 1;
+      dom.bottomNextPageBtn.disabled = pageNumber >= 604;
+    }
+
+    async function loadSurahData(surahNumber, autoPlayOnReady = false) {
+      const clampedSurah = Math.max(1, Math.min(114, Number(surahNumber) || 1));
+      const loadToken = ++state.activeLoadToken;
+      const reciterToken = ++state.reciterLoadToken;
+      stopPlayback();
+      state.currentSurahNumber = clampedSurah;
+      state.lastScrolledVerseUid = null;
+
+      const surahMeta = state.surahs.find((s) => s.number === clampedSurah) || FALLBACK_SURAHS[0];
+      updateSurahPickerButtonLabel();
+      updateBannerForSurahMode(surahMeta);
+
       dom.versesListContainer.innerHTML = '';
       dom.feedbackPanel.classList.remove('hidden');
       dom.loadingSpinner.classList.remove('hidden');
       dom.retryLoadBtn.classList.add('hidden');
-      dom.feedbackMessage.textContent = 'Sure metni, Diyanet meali ve kelime verileri yükleniyor...';
+      dom.feedbackMessage.textContent = `${surahMeta.turkishName} Suresi, Diyanet meali ve kelime verileri yükleniyor...`;
       setStatus('loading', 'Yükleniyor...');
 
       try {
         const [alquranRes, qcomWordsRes] = await Promise.all([
-          fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${surahNumber}/editions/quran-uthmani,tr.diyanet`, 10000),
-          fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_chapter/${surahNumber}?language=tr&words=true&word_fields=text_uthmani,transliteration&per_page=300`, 10000).catch(() => null)
+          fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${clampedSurah}/editions/quran-uthmani,tr.diyanet`, 11000),
+          fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_chapter/${clampedSurah}?language=tr&words=true&word_fields=text_uthmani,transliteration&per_page=300`, 11000).catch(() => null)
         ]);
 
-        if (loadToken !== state.activeLoadToken) return;
-
-        await loadReciterTimingData(surahNumber, state.reciterQcomId, () => loadToken === state.activeLoadToken && reciterToken === state.reciterLoadToken, state.chapterReciterId);
         if (loadToken !== state.activeLoadToken) return;
 
         if (!alquranRes || !Array.isArray(alquranRes.data) || alquranRes.data.length < 2) {
@@ -1375,82 +2077,31 @@
         const qcomVerseMap = new Map();
         if (qcomWordsRes && Array.isArray(qcomWordsRes.verses)) {
           qcomWordsRes.verses.forEach((v) => {
-            qcomVerseMap.set(v.verse_number, v);
+            if (v.verse_key) qcomVerseMap.set(v.verse_key, v);
           });
         }
 
         state.verses = arabicAyahs.map((arAyah, idx) => {
-          const numInSurah = arAyah.numberInSurah;
-          const verseKey = `${surahNumber}:${numInSurah}`;
-          const trText = (diyanetAyahs[idx] && diyanetAyahs[idx].text) ? diyanetAyahs[idx].text : '';
-
-          let cleanArabicText = arAyah.text || '';
-          if (surahNumber !== 1 && numInSurah === 1) {
-            cleanArabicText = cleanArabicText
-              .replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/u, '')
-              .replace(/^بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\s*/u, '')
-              .trim();
-          }
-
-          const qVerse = qcomVerseMap.get(numInSurah);
-          let words = [];
-
-          if (qVerse && Array.isArray(qVerse.words)) {
-            const actualWords = qVerse.words.filter((w) => w.char_type_name === 'word');
-            words = actualWords.map((w, wIdx) => {
-              const arWord = w.text_uthmani || '';
-              const rawTr = w.transliteration && w.transliteration.text ? w.transliteration.text : '';
-              const trWord = toTurkishTransliteration(rawTr, arWord);
-              const meWord = lookupVerifiedTurkishMeaning(arWord, w.translation);
-              return {
-                id: `${surahNumber}-${numInSurah}-${wIdx + 1}`,
-                position: w.position || (wIdx + 1),
-                ayahNumber: numInSurah,
-                verseKey,
-                arabic: arWord,
-                translit: trWord,
-                meaning: meWord,
-                relStart: wIdx / Math.max(1, actualWords.length),
-                relEnd: (wIdx + 1) / Math.max(1, actualWords.length)
-              };
-            });
-          }
-
-          if (words.length === 0) {
-            const splitTokens = cleanArabicText.split(/\s+/).filter(Boolean);
-            words = splitTokens.map((tok, wIdx) => ({
-              id: `${surahNumber}-${numInSurah}-${wIdx + 1}`,
-              position: wIdx + 1,
-              ayahNumber: numInSurah,
-              verseKey,
-              arabic: tok,
-              translit: '',
-              meaning: lookupVerifiedTurkishMeaning(tok, null),
-              relStart: wIdx / Math.max(1, splitTokens.length),
-              relEnd: (wIdx + 1) / Math.max(1, splitTokens.length)
-            }));
-          }
-
-          const weights = words.map((w) => Math.max(2, w.arabic.replace(/[\u064B-\u065F\u0670]/g, '').length));
-          const totalW = weights.reduce((a, b) => a + b, 0) || 1;
-          let acc = 0;
-          words.forEach((w, i) => {
-            w.relStart = acc / totalW;
-            acc += weights[i];
-            w.relEnd = acc / totalW;
+          const vKey = `${clampedSurah}:${arAyah.numberInSurah}`;
+          const trText = diyanetAyahs[idx] && diyanetAyahs[idx].text ? diyanetAyahs[idx].text : '';
+          return buildVerseObject({
+            arAyah,
+            trText,
+            qVerse: qcomVerseMap.get(vKey),
+            fallbackSurahNumber: clampedSurah,
+            fallbackPageNumber: surahMeta.startPage
           });
-
-          return {
-            numberInSurah: numInSurah,
-            verseKey,
-            arabicText: cleanArabicText,
-            diyanetTranslation: trText,
-            words
-          };
         });
 
-        populateRangeSelects(state.verses.length);
+        await loadReciterTimingDataForCurrentView(
+          () => loadToken === state.activeLoadToken && reciterToken === state.reciterLoadToken
+        );
+        if (loadToken !== state.activeLoadToken) return;
+
+        populateRangeSelects();
         state.currentVerseIdx = 0;
+        state.chainTargetIdx = 0;
+        state.chainPhase = 'drill';
         state.repeatCounter = 1;
         state.rangeTourCounter = 1;
 
@@ -1461,6 +2112,10 @@
 
         dom.feedbackPanel.classList.add('hidden');
         setStatus('ready', 'Hazır');
+
+        if (autoPlayOnReady && state.verses.length > 0) {
+          startPlaybackFromRangeStart();
+        }
       } catch (err) {
         if (loadToken !== state.activeLoadToken) return;
         dom.loadingSpinner.classList.add('hidden');
@@ -1471,27 +2126,164 @@
       }
     }
 
+    async function fetchSinglePageBundle(pageNumber) {
+      const p = Math.max(1, Math.min(604, Number(pageNumber) || 1));
+      if (pageBundleCache.has(p)) {
+        return pageBundleCache.get(p);
+      }
+
+      const [arPageRes, trPageRes, qcomPageRes] = await Promise.all([
+        fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`, 11000),
+        fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/tr.diyanet`, 11000),
+        fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_page/${p}?language=tr&words=true&word_fields=text_uthmani,transliteration&per_page=50`, 11000).catch(() => null)
+      ]);
+
+      const arabicAyahs = arPageRes?.data?.ayahs;
+      const diyanetAyahs = trPageRes?.data?.ayahs;
+      if (!Array.isArray(arabicAyahs) || !Array.isArray(diyanetAyahs) || arabicAyahs.length === 0) {
+        throw new Error(`${p}. sayfa verisi alınamadı`);
+      }
+
+      const qcomVerseMap = new Map();
+      if (qcomPageRes && Array.isArray(qcomPageRes.verses)) {
+        qcomPageRes.verses.forEach((v) => {
+          if (v.verse_key) qcomVerseMap.set(v.verse_key, v);
+        });
+      }
+
+      const verses = arabicAyahs.map((arAyah, idx) => {
+        const sNum = arAyah.surah?.number || 1;
+        const vKey = `${sNum}:${arAyah.numberInSurah}`;
+        const trText = diyanetAyahs[idx] && diyanetAyahs[idx].text ? diyanetAyahs[idx].text : '';
+        return buildVerseObject({
+          arAyah,
+          trText,
+          qVerse: qcomVerseMap.get(vKey),
+          fallbackSurahNumber: sNum,
+          fallbackPageNumber: p
+        });
+      });
+
+      pageBundleCache.set(p, verses);
+      return verses;
+    }
+
+    async function loadPageData(pageNumber, autoPlayOnReady = false) {
+      const clampedPage = Math.max(1, Math.min(604, Number(pageNumber) || 1));
+      const loadToken = ++state.activeLoadToken;
+      const reciterToken = ++state.reciterLoadToken;
+      stopPlayback();
+      state.currentPageNumber = clampedPage;
+      state.lastScrolledVerseUid = null;
+
+      dom.pageNumberInput.value = String(clampedPage);
+      dom.juzSelectHeader.value = String(getJuzForPage(clampedPage));
+      dom.versesListContainer.innerHTML = '';
+      dom.feedbackPanel.classList.remove('hidden');
+      dom.loadingSpinner.classList.remove('hidden');
+      dom.retryLoadBtn.classList.add('hidden');
+      dom.feedbackMessage.textContent = `Mushaf ${clampedPage}. sayfa verileri yükleniyor...`;
+      setStatus('loading', 'Sayfa Yükleniyor...');
+
+      try {
+        const pageVerses = await fetchSinglePageBundle(clampedPage);
+        if (loadToken !== state.activeLoadToken) return;
+
+        state.verses = pageVerses.map((v) => ({ ...v }));
+        if (state.verses[0]) {
+          state.currentSurahNumber = state.verses[0].surahNumber;
+          updateSurahPickerButtonLabel();
+        }
+
+        await loadReciterTimingDataForCurrentView(
+          () => loadToken === state.activeLoadToken && reciterToken === state.reciterLoadToken
+        );
+        if (loadToken !== state.activeLoadToken) return;
+
+        updateBannerForPageMode(clampedPage, state.verses);
+        populateRangeSelects();
+        state.currentVerseIdx = 0;
+        state.chainTargetIdx = 0;
+        state.chainPhase = 'drill';
+        state.repeatCounter = 1;
+        state.rangeTourCounter = 1;
+
+        renderVersesList();
+        updateFocusCardForVerse(state.verses[0], 0);
+        updateRepeatUI();
+        updateChainStatusText();
+
+        dom.feedbackPanel.classList.add('hidden');
+        setStatus('ready', 'Hazır');
+
+        if (autoPlayOnReady && state.verses.length > 0) {
+          startPlaybackFromRangeStart();
+        }
+      } catch (err) {
+        if (loadToken !== state.activeLoadToken) return;
+        dom.loadingSpinner.classList.add('hidden');
+        dom.retryLoadBtn.classList.remove('hidden');
+        const reason = err && err.message ? err.message : 'Bilinmeyen hata';
+        dom.feedbackMessage.textContent = `${clampedPage}. sayfa yüklenemedi (${reason}). İnternet bağlantınızı kontrol edip yeniden deneyin.`;
+        setStatus('error', 'Yükleme Hatası');
+      }
+    }
+
     /**
      * ============================================================================
-     * 6. AYET LİSTESİNİ EKRANA ÇİZME (RENDER)
+     * 7. AYET LİSTESİNİ VE SATIR İÇİ SURE BAŞLIKLARINI EKRANA ÇİZME
      * ============================================================================
      */
+    function createInlineSurahDivider(verse) {
+      const banner = document.createElement('div');
+      banner.className = 'rounded-2xl bg-gradient-to-r from-emerald-50/90 via-ivoryCard to-amber-50/80 dark:from-emerald-950/50 dark:via-nightCard dark:to-amber-950/30 border border-emeraldBrand/25 dark:border-emerald-500/25 p-4 text-center shadow-xs';
+      const showBismillah = verse.surahNumber !== 1 && verse.surahNumber !== 9;
+      banner.innerHTML = `
+        <div class="mushaf-arabic text-2xl sm:text-3xl text-emeraldBrand dark:text-emerald-300" dir="rtl">${verse.surahArabicName}</div>
+        <div class="text-xs font-bold text-slate-700 dark:text-slate-300 mt-0.5">${verse.surahNumber}. ${verse.surahTurkishName} Suresi</div>
+        ${showBismillah ? `<div class="mushaf-arabic text-xl sm:text-2xl text-goldBrand dark:text-amber-300 mt-2 pt-2 border-t border-ivoryBorder/70 dark:border-nightBorder/70" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>` : ''}
+      `;
+      return banner;
+    }
+
     function renderVersesList() {
       dom.versesListContainer.innerHTML = '';
 
       state.verses.forEach((verse, vIdx) => {
+        // Sayfa modunda yeni bir sure başlıyorsa veya sayfa bir surenin ortasından başlıyorsa bilgilendirici başlık ekle
+        if (state.viewMode !== 'surah') {
+          if (verse.numberInSurah === 1) {
+            dom.versesListContainer.appendChild(createInlineSurahDivider(verse));
+          } else if (vIdx === 0 || state.verses[vIdx - 1].surahNumber !== verse.surahNumber) {
+            const contNote = document.createElement('div');
+            contNote.className = 'px-3.5 py-2 rounded-xl bg-ivoryCard/80 dark:bg-nightCard/80 border border-ivoryBorder dark:border-nightBorder text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-between';
+            contNote.innerHTML = `
+              <span>${verse.surahNumber}. ${verse.surahTurkishName} Suresi (${verse.numberInSurah}. ayetten devam)</span>
+              <span class="mushaf-arabic text-base text-emeraldBrand dark:text-emerald-300" dir="rtl">${verse.surahArabicName}</span>
+            `;
+            dom.versesListContainer.appendChild(contNote);
+          }
+        }
+
         const card = document.createElement('article');
-        card.id = `verse-card-${verse.numberInSurah}`;
+        card.id = `verse-card-${verse.uid}`;
         card.className = 'verse-card rounded-2xl bg-ivoryCard dark:bg-nightCard border border-ivoryBorder dark:border-nightBorder p-4 sm:p-5 shadow-xs transition-all duration-200';
+
+        const badgeLabel = state.viewMode === 'surah'
+          ? verse.verseKey
+          : `${verse.surahTurkishName} • ${verse.verseKey}`;
 
         const topRow = document.createElement('div');
         topRow.className = 'flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-ivoryBorder/70 dark:border-nightBorder/70';
         topRow.innerHTML = `
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emeraldBrand dark:text-emerald-300 font-mono text-xs font-bold border border-emeraldBrand/20">
-              ${verse.verseKey}
+              ${badgeLabel}
             </span>
-            <span id="verse-repeat-pill-${verse.numberInSurah}" class="verse-repeat-pill hidden px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 font-mono text-[11px] font-semibold">
+            <span class="px-2 py-0.5 rounded-md bg-ivoryBg dark:bg-nightBg text-slate-500 dark:text-slate-400 text-[11px] font-medium border border-ivoryBorder/70 dark:border-nightBorder/70">
+              S.${verse.pageNumber} • Cüz ${verse.juzNumber}
+            </span>
+            <span id="verse-repeat-pill-${verse.uid}" class="verse-repeat-pill hidden px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 font-mono text-[11px] font-semibold">
               Tekrar: 1 / 1
             </span>
           </div>
@@ -1500,7 +2292,7 @@
               <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               <span>Dinle</span>
             </button>
-            <button type="button" data-loop-num="${verse.numberInSurah}" class="verse-loop-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder hover:border-amber-500 transition flex items-center gap-1" title="Bu ayeti tekrar döngüsüne al">
+            <button type="button" data-loop-idx="${vIdx}" class="verse-loop-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 bg-ivoryBg dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder hover:border-amber-500 transition flex items-center gap-1" title="Bu ayeti tekrar döngüsüne al">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
@@ -1543,14 +2335,19 @@
 
           btn.addEventListener('click', () => {
             clearPauseTimer();
+            state.pausedPendingAction = null;
+            state.isPausedMidSession = false;
             state.isPlayingIntro = false;
             dom.surahHeaderBanner.classList.remove('ring-2', 'ring-amber-400/70', 'border-amber-400');
-            if (verse.numberInSurah < state.rangeStart || verse.numberInSurah > state.rangeEnd) {
-              state.rangeStart = verse.numberInSurah;
-              state.rangeEnd = Math.max(verse.numberInSurah, state.rangeEnd);
-              dom.startVerseSelect.value = String(state.rangeStart);
-              dom.endVerseSelect.value = String(state.rangeEnd);
+
+            if (vIdx < state.rangeStartIdx || vIdx > state.rangeEndIdx) {
+              state.rangeStartIdx = vIdx;
+              state.rangeEndIdx = Math.max(vIdx, state.rangeEndIdx);
+              dom.startVerseSelect.value = String(state.rangeStartIdx);
+              dom.endVerseSelect.value = String(state.rangeEndIdx);
             }
+            state.chainTargetIdx = vIdx;
+            state.chainPhase = 'drill';
             state.repeatCounter = 1;
             state.rangeTourCounter = 1;
             updateRepeatUI();
@@ -1562,7 +2359,7 @@
 
         const endBadgeWrap = document.createElement('div');
         endBadgeWrap.className = 'flex items-center self-center px-1';
-        endBadgeWrap.innerHTML = `<span class="verse-end-badge" title="${verse.numberInSurah}. Ayet Sonu">﴿${verse.numberInSurah}﴾</span>`;
+        endBadgeWrap.innerHTML = `<span class="verse-end-badge" title="${verse.numberInSurah}. Ayet Sonu">﴿${toArabicIndicDigits(verse.numberInSurah)}﴾</span>`;
         wordsWrap.appendChild(endBadgeWrap);
 
         card.appendChild(wordsWrap);
@@ -1586,14 +2383,19 @@
           const v = state.verses[idx];
           if (!v) return;
           clearPauseTimer();
+          state.pausedPendingAction = null;
+          state.isPausedMidSession = false;
           state.isPlayingIntro = false;
           dom.surahHeaderBanner.classList.remove('ring-2', 'ring-amber-400/70', 'border-amber-400');
-          if (v.numberInSurah < state.rangeStart || v.numberInSurah > state.rangeEnd) {
-            state.rangeStart = v.numberInSurah;
-            state.rangeEnd = Math.max(v.numberInSurah, state.rangeEnd);
-            dom.startVerseSelect.value = String(state.rangeStart);
-            dom.endVerseSelect.value = String(state.rangeEnd);
+
+          if (idx < state.rangeStartIdx || idx > state.rangeEndIdx) {
+            state.rangeStartIdx = idx;
+            state.rangeEndIdx = Math.max(idx, state.rangeEndIdx);
+            dom.startVerseSelect.value = String(state.rangeStartIdx);
+            dom.endVerseSelect.value = String(state.rangeEndIdx);
           }
+          state.chainTargetIdx = idx;
+          state.chainPhase = 'drill';
           state.repeatCounter = 1;
           state.rangeTourCounter = 1;
           updateRepeatUI();
@@ -1603,36 +2405,54 @@
 
       document.querySelectorAll('.verse-loop-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const num = Number(btn.dataset.loopNum);
+          const idx = Number(btn.dataset.loopIdx);
+          if (!state.verses[idx]) return;
           clearPauseTimer();
+          state.pausedPendingAction = null;
+          state.isPausedMidSession = false;
           state.isPlayingIntro = false;
           dom.surahHeaderBanner.classList.remove('ring-2', 'ring-amber-400/70', 'border-amber-400');
-          state.rangeStart = num;
-          state.rangeEnd = num;
-          dom.startVerseSelect.value = String(num);
-          dom.endVerseSelect.value = String(num);
+
+          state.rangeStartIdx = idx;
+          state.rangeEndIdx = idx;
+          dom.startVerseSelect.value = String(idx);
+          dom.endVerseSelect.value = String(idx);
           if (state.repeatTarget === 1) {
             setRepeatTarget(5);
           }
+          state.chainTargetIdx = idx;
+          state.chainPhase = 'drill';
           state.repeatCounter = 1;
           state.rangeTourCounter = 1;
           updateRepeatUI();
           updateChainStatusText();
-          const idx = state.verses.findIndex((v) => v.numberInSurah === num);
-          if (idx !== -1) playVerse(idx, 0);
+          playVerse(idx, 0);
         });
       });
     }
 
     /**
      * ============================================================================
-     * 7. SES OYNATMA, BESMELE GİRİŞİ & SENKRONİZASYON MOTORU
+     * 8. SES OYNATMA, BESMELE GİRİŞİ & SENKRONİZASYON MOTORU
      * ============================================================================
      */
-    function buildSurahIntroQueue(surahNum) {
-      if (!state.playIntroBasmalah) return [];
-      if (surahNum === 9 || surahNum === 1) return [];
-      return ['basmalah'];
+    function shouldPlayBasmalahBeforeVerse(verse) {
+      if (!verse || !state.playIntroBasmalah) return false;
+      if (verse.numberInSurah !== 1) return false;
+      if (verse.surahNumber === 1 || verse.surahNumber === 9) return false;
+      return true;
+    }
+
+    function startVerseOrBasmalah(verseIdx, checkBasmalah = false) {
+      const targetVerse = state.verses[verseIdx];
+      if (!targetVerse) return;
+      if (checkBasmalah && shouldPlayBasmalahBeforeVerse(targetVerse)) {
+        state.introQueue = ['basmalah'];
+        state.pendingStartIdx = verseIdx;
+        playNextIntroStage();
+        return;
+      }
+      playVerse(verseIdx, 0);
     }
 
     function playNextIntroStage() {
@@ -1651,9 +2471,11 @@
         return;
       }
 
+      const playbackToken = ++state.playbackRequestToken;
       state.isPlayingIntro = true;
       state.introStage = stage;
       state.isTransitioningVerse = true;
+      state.isPausedMidSession = false;
       clearAllActiveWordHighlights();
 
       dom.focusArabic.textContent = meta.arabic;
@@ -1667,23 +2489,31 @@
 
       const urls = meta.buildUrls(state.reciterFolder);
       const audio = dom.audio;
+      audio.dataset.activeChapterUrl = '';
       audio.dataset.fallbackUrls = JSON.stringify(urls.slice(1));
       audio.dataset.fallbackIdx = '0';
       audio.playbackRate = state.playbackRate;
 
       audio.addEventListener('loadedmetadata', () => {
+        if (playbackToken !== state.playbackRequestToken) return;
         state.isTransitioningVerse = false;
         dom.timeDuration.textContent = formatTime(audio.duration);
       }, { once: true });
 
       audio.src = urls[0];
-      audio.currentTime = 0;
 
       const p = audio.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
+          if (playbackToken !== state.playbackRequestToken) return;
           state.isTransitioningVerse = false;
-        }).catch(() => {});
+        }).catch(() => {
+          if (playbackToken !== state.playbackRequestToken) return;
+          state.isTransitioningVerse = false;
+          if (!audio.error) {
+            updatePlayPauseButtonsUI(false);
+          }
+        });
       }
     }
 
@@ -1703,7 +2533,7 @@
       document.querySelectorAll('.verse-card').forEach((c) => {
         c.classList.remove('ring-2', 'ring-emeraldBrand/45');
       });
-      const activeCard = document.getElementById(`verse-card-${verse.numberInSurah}`);
+      const activeCard = document.getElementById(`verse-card-${verse.uid}`);
       if (activeCard) {
         activeCard.classList.add('ring-2', 'ring-emeraldBrand/45');
       }
@@ -1733,7 +2563,9 @@
       const nextVerse = state.verses[nextIdx];
       if (!nextVerse) return;
       const qRec = state.reciterAudioMap.get(nextVerse.verseKey);
-      const url = qRec ? qRec.audioUrl : buildEveryAyahUrl(state.reciterFolder, state.currentSurahNumber, nextVerse.numberInSurah);
+      const url = qRec && qRec.audioUrl
+        ? qRec.audioUrl
+        : buildEveryAyahUrl(state.reciterFolder, nextVerse.surahNumber, nextVerse.numberInSurah);
       if (!state.preloadAudioObj) {
         state.preloadAudioObj = new Audio();
         state.preloadAudioObj.preload = 'auto';
@@ -1748,22 +2580,22 @@
       if (!verse) return;
 
       clearPauseTimer();
+      state.pausedPendingAction = null;
+      state.isPausedMidSession = false;
       clearAllActiveWordHighlights();
       state.currentVerseIdx = verseIdx;
       const playbackToken = ++state.playbackRequestToken;
       state.isTransitioningVerse = true;
-      state.watchdogStallTicks = 0;
-      state.lastWatchdogTime = -1;
 
       updateFocusCardForVerse(verse, initialWordIdx);
       updateRepeatUI();
       updateChainStatusText();
 
-      if (state.autoScroll && state.lastScrolledVerseNumber !== verse.numberInSurah) {
-        state.lastScrolledVerseNumber = verse.numberInSurah;
+      if (state.autoScroll && state.lastScrolledVerseUid !== verse.uid) {
+        state.lastScrolledVerseUid = verse.uid;
         const firstWord = verse.words[initialWordIdx] || verse.words[0];
         const targetEl = (firstWord && document.getElementById(`word-chip-${firstWord.id}`)) ||
-          document.getElementById(`verse-card-${verse.numberInSurah}`);
+          document.getElementById(`verse-card-${verse.uid}`);
         ensureElementInSafeViewport(targetEl, true);
       }
 
@@ -1771,10 +2603,12 @@
       audio.playbackRate = state.playbackRate;
 
       const qRec = state.reciterAudioMap.get(verse.verseKey);
-      const everyAyahUrl = buildEveryAyahUrl(state.reciterFolder, state.currentSurahNumber, verse.numberInSurah);
+      const chapRec = state.chapterRecitationMap.get(verse.surahNumber);
+      const everyAyahUrl = buildEveryAyahUrl(state.reciterFolder, verse.surahNumber, verse.numberInSurah);
 
       if (qRec && qRec.audioUrl) {
         state.playbackSourceMode = 'ayah-qcom';
+        audio.dataset.activeChapterUrl = '';
         audio.dataset.fallbackUrls = JSON.stringify([everyAyahUrl]);
         audio.dataset.fallbackIdx = '0';
 
@@ -1788,10 +2622,9 @@
         };
         audio.addEventListener('loadedmetadata', onMeta, { once: true });
         audio.src = qRec.audioUrl;
-        audio.currentTime = 0;
-      } else if (state.chapterRecitationData && state.chapterRecitationData.timestampsMap.has(verse.verseKey)) {
+      } else if (chapRec && chapRec.timestampsMap.has(verse.verseKey)) {
         state.playbackSourceMode = 'chapter-qcom';
-        const ts = state.chapterRecitationData.timestampsMap.get(verse.verseKey);
+        const ts = chapRec.timestampsMap.get(verse.verseKey);
         state.activeVerseStartMs = ts.fromMs;
         state.activeVerseEndMs = ts.toMs;
         audio.dataset.fallbackUrls = JSON.stringify([everyAyahUrl]);
@@ -1805,14 +2638,18 @@
           dom.timeDuration.textContent = formatTime((ts.toMs - ts.fromMs) / 1000);
         };
 
-        if (audio.src === state.chapterRecitationData.audioUrl && audio.readyState >= 1) {
+        if (audio.dataset.activeChapterUrl === chapRec.audioUrl && audio.readyState >= 1) {
           applyChapterSeek();
         } else {
           audio.addEventListener('loadedmetadata', applyChapterSeek, { once: true });
-          audio.src = state.chapterRecitationData.audioUrl;
+          if (audio.dataset.activeChapterUrl !== chapRec.audioUrl) {
+            audio.dataset.activeChapterUrl = chapRec.audioUrl;
+            audio.src = chapRec.audioUrl;
+          }
         }
       } else {
         state.playbackSourceMode = 'everyayah-fallback';
+        audio.dataset.activeChapterUrl = '';
         audio.dataset.fallbackUrls = '[]';
         audio.dataset.fallbackIdx = '0';
 
@@ -1826,7 +2663,6 @@
         };
         audio.addEventListener('loadedmetadata', onMeta, { once: true });
         audio.src = everyAyahUrl;
-        audio.currentTime = 0;
       }
 
       const playPromise = audio.play();
@@ -1838,7 +2674,6 @@
         }).catch(() => {
           if (playbackToken !== state.playbackRequestToken) return;
           state.isTransitioningVerse = false;
-          // Let the media 'error' event try the configured fallback source first.
           if (!audio.error) {
             updatePlayPauseButtonsUI(false);
             setStatus('error', 'Ses Başlatılamadı');
@@ -1850,6 +2685,8 @@
     function stopPlayback() {
       state.playbackRequestToken += 1;
       clearPauseTimer();
+      state.pausedPendingAction = null;
+      state.isPausedMidSession = false;
       state.isPlayingIntro = false;
       state.introStage = null;
       state.introQueue = [];
@@ -1866,6 +2703,7 @@
         return;
       }
       clearPauseTimer();
+      state.pendingScheduledCallback = callback;
       let remaining = pauseSec;
       dom.pauseCountdownBadge.textContent = `İçten Tekrar Molası: ${remaining} sn`;
       dom.pauseCountdownBadge.classList.remove('hidden');
@@ -1873,12 +2711,47 @@
       state.pauseTimerId = setInterval(() => {
         remaining -= 1;
         if (remaining <= 0) {
+          const fn = state.pendingScheduledCallback;
           clearPauseTimer();
-          callback();
+          if (fn) fn();
         } else {
           dom.pauseCountdownBadge.textContent = `İçten Tekrar Molası: ${remaining} sn`;
         }
       }, 1000);
+    }
+
+    function handleRangeOrSurahCompleted() {
+      // Aralık turu kontrolü
+      if (state.rangeLoopCount === 0 || state.rangeTourCounter < state.rangeLoopCount) {
+        state.rangeTourCounter += 1;
+        state.chainTargetIdx = state.rangeStartIdx;
+        state.chainPhase = 'drill';
+        state.repeatCounter = 1;
+        updateRepeatUI();
+        updateChainStatusText();
+        scheduleNextAction(() => startVerseOrBasmalah(state.rangeStartIdx, true));
+        return;
+      }
+
+      // Tüm turlar tamamlandığında "Bitince" ayarına göre hareket et
+      if (state.endAction === 'restart') {
+        state.rangeTourCounter = 1;
+        state.chainTargetIdx = state.rangeStartIdx;
+        state.chainPhase = 'drill';
+        state.repeatCounter = 1;
+        updateRepeatUI();
+        updateChainStatusText();
+        scheduleNextAction(() => startVerseOrBasmalah(state.rangeStartIdx, true));
+        return;
+      }
+
+      if (state.viewMode === 'page' && state.endAction === 'next-page' && state.currentPageNumber < 604) {
+        loadPageData(state.currentPageNumber + 1, true);
+        return;
+      }
+
+      stopPlayback();
+      setStatus('ready', state.viewMode === 'page' ? 'Sayfa Tamamlandı' : 'Sure Tamamlandı');
     }
 
     function handleVersePlaybackFinished() {
@@ -1897,8 +2770,6 @@
         return;
       }
 
-      const currentNum = currentVerse.numberInSurah;
-
       if (state.chainMode) {
         if (state.chainPhase === 'drill') {
           if (state.repeatTarget === 0 || state.repeatCounter < state.repeatTarget) {
@@ -1907,61 +2778,45 @@
             scheduleNextAction(() => playVerse(state.currentVerseIdx, 0));
             return;
           }
-          if (state.chainTargetVerse > state.rangeStart) {
+          if (state.chainTargetIdx > state.rangeStartIdx) {
             state.chainPhase = 'link';
-            state.chainLinkCursor = state.rangeStart;
+            state.chainLinkCursorIdx = state.rangeStartIdx;
             state.repeatCounter = 1;
             updateRepeatUI();
             updateChainStatusText();
-            const startIdx = state.verses.findIndex((v) => v.numberInSurah === state.rangeStart);
-            scheduleNextAction(() => playVerse(startIdx !== -1 ? startIdx : 0, 0));
+            scheduleNextAction(() => playVerse(state.rangeStartIdx, 0));
             return;
           }
-          if (state.chainTargetVerse < state.rangeEnd) {
-            state.chainTargetVerse += 1;
+          if (state.chainTargetIdx < state.rangeEndIdx) {
+            state.chainTargetIdx += 1;
             state.repeatCounter = 1;
             updateRepeatUI();
             updateChainStatusText();
-            const nextIdx = state.verses.findIndex((v) => v.numberInSurah === state.chainTargetVerse);
-            scheduleNextAction(() => playVerse(nextIdx, 0));
+            scheduleNextAction(() => startVerseOrBasmalah(state.chainTargetIdx, true));
             return;
           }
         } else if (state.chainPhase === 'link') {
-          if (state.chainLinkCursor < state.chainTargetVerse) {
-            state.chainLinkCursor += 1;
-            const nextIdx = state.verses.findIndex((v) => v.numberInSurah === state.chainLinkCursor);
-            playVerse(nextIdx, 0);
+          if (state.chainLinkCursorIdx < state.chainTargetIdx) {
+            state.chainLinkCursorIdx += 1;
+            startVerseOrBasmalah(state.chainLinkCursorIdx, true);
             return;
           }
-          if (state.chainTargetVerse < state.rangeEnd) {
-            state.chainTargetVerse += 1;
+          if (state.chainTargetIdx < state.rangeEndIdx) {
+            state.chainTargetIdx += 1;
             state.chainPhase = 'drill';
             state.repeatCounter = 1;
             updateRepeatUI();
             updateChainStatusText();
-            const nextIdx = state.verses.findIndex((v) => v.numberInSurah === state.chainTargetVerse);
-            scheduleNextAction(() => playVerse(nextIdx, 0));
+            scheduleNextAction(() => startVerseOrBasmalah(state.chainTargetIdx, true));
             return;
           }
         }
 
-        if (state.rangeLoopCount === 0 || state.rangeTourCounter < state.rangeLoopCount) {
-          state.rangeTourCounter += 1;
-          state.chainTargetVerse = state.rangeStart;
-          state.chainPhase = 'drill';
-          state.repeatCounter = 1;
-          updateRepeatUI();
-          updateChainStatusText();
-          const startIdx = state.verses.findIndex((v) => v.numberInSurah === state.rangeStart);
-          scheduleNextAction(() => playVerse(startIdx !== -1 ? startIdx : 0, 0));
-          return;
-        }
-
-        stopPlayback();
-        setStatus('ready', 'Ezber Tamamlandı');
+        handleRangeOrSurahCompleted();
         return;
       }
 
+      // Normal akış veya ayet tekrarı
       if (state.repeatTarget === 0 || state.repeatCounter < state.repeatTarget) {
         state.repeatCounter += 1;
         updateRepeatUI();
@@ -1972,42 +2827,97 @@
       state.repeatCounter = 1;
       updateRepeatUI();
 
-      if (currentNum < state.rangeEnd) {
-        const nextIdx = state.verses.findIndex((v) => v.numberInSurah === currentNum + 1);
-        if (nextIdx !== -1) {
-          scheduleNextAction(() => playVerse(nextIdx, 0));
+      if (state.currentVerseIdx < state.rangeEndIdx) {
+        const nextIdx = state.currentVerseIdx + 1;
+        if (state.verses[nextIdx]) {
+          scheduleNextAction(() => startVerseOrBasmalah(nextIdx, true));
           return;
         }
       }
 
-      if (state.rangeLoopCount === 0 || state.rangeTourCounter < state.rangeLoopCount) {
-        state.rangeTourCounter += 1;
-        state.repeatCounter = 1;
-        updateRepeatUI();
-        const startIdx = state.verses.findIndex((v) => v.numberInSurah === state.rangeStart);
-        scheduleNextAction(() => playVerse(startIdx !== -1 ? startIdx : 0, 0));
-        return;
-      }
-
-      stopPlayback();
-      setStatus('ready', 'Tamamlandı');
+      handleRangeOrSurahCompleted();
     }
 
     /**
      * ============================================================================
-     * 8. REAL-TIME KELİME TAKİP DÖNGÜSÜ (REQUESTANIMATIONFRAME)
+     * 9. REAL-TIME KELİME TAKİP DÖNGÜSÜ (4-ELEMANLI & 3-ELEMANLI SEGMENT DESTEKLİ)
      * ============================================================================
      */
+    function findWordBySegments(verse, segments, curMs) {
+      if (!verse || !Array.isArray(segments) || segments.length === 0) return null;
+      for (const seg of segments) {
+        if (!Array.isArray(seg) || seg.length < 3) continue;
+        let wordPos1;
+        let startMs;
+        let endMs;
+        if (seg.length >= 4) {
+          // Quran.com recitations/{id}/by_* formatı: [wordIdx0, wordPos1, startMs, endMs]
+          wordPos1 = Number(seg[1]);
+          startMs = Number(seg[2]);
+          endMs = Number(seg[3]);
+        } else {
+          // Quran.com chapter_recitations/{id}/{chapter} formatı: [wordPos1, startMs, endMs]
+          wordPos1 = Number(seg[0]);
+          startMs = Number(seg[1]);
+          endMs = Number(seg[2]);
+        }
+        if (!isFinite(startMs) || !isFinite(endMs) || endMs <= startMs) continue;
+        if (curMs >= startMs && curMs <= endMs) {
+          return (
+            verse.words.find((w) => w.position === wordPos1) ||
+            verse.words[wordPos1 - 1] ||
+            null
+          );
+        }
+      }
+      return null;
+    }
+
+    function syncWordAtCurrentAudioTime(verse, curSec) {
+      if (!verse) return;
+      const audio = dom.audio;
+      if (state.playbackSourceMode === 'chapter-qcom') {
+        const startSec = state.activeVerseStartMs / 1000;
+        const endSec = state.activeVerseEndMs / 1000;
+        const vDur = Math.max(0.2, endSec - startSec);
+        const relElapsed = Math.max(0, curSec - startSec);
+
+        dom.timeElapsed.textContent = formatTime(relElapsed);
+        dom.audioScrubber.value = Math.min(100, (relElapsed / vDur) * 100).toFixed(1);
+
+        const chapRec = state.chapterRecitationMap.get(verse.surahNumber);
+        const ts = chapRec && chapRec.timestampsMap.get(verse.verseKey);
+        const curMs = (curSec + state.syncOffsetSec) * 1000;
+        let matchedWord = findWordBySegments(verse, ts && ts.segments, curMs);
+
+        if (!matchedWord) {
+          const ratio = Math.min(0.999, Math.max(0, (relElapsed + state.syncOffsetSec) / vDur));
+          matchedWord = verse.words.find((w) => ratio >= w.relStart && ratio <= w.relEnd) || verse.words[verse.words.length - 1];
+        }
+        if (matchedWord) highlightWord(matchedWord, verse);
+      } else {
+        const dur = audio.duration || 0;
+        dom.timeElapsed.textContent = formatTime(curSec);
+        if (isFinite(dur) && dur > 0) {
+          dom.audioScrubber.value = ((curSec / dur) * 100).toFixed(1);
+          const curMs = (curSec + state.syncOffsetSec) * 1000;
+          const qRec = state.reciterAudioMap.get(verse.verseKey);
+          let matchedWord = findWordBySegments(verse, qRec && qRec.segments, curMs);
+
+          if (!matchedWord) {
+            const ratio = Math.min(0.999, Math.max(0, (curSec + state.syncOffsetSec) / dur));
+            matchedWord = verse.words.find((w) => ratio >= w.relStart && ratio <= w.relEnd) || verse.words[verse.words.length - 1];
+          }
+          if (matchedWord) highlightWord(matchedWord, verse);
+        }
+      }
+    }
+
     function startSyncEngine() {
       const tick = () => {
         const audio = dom.audio;
         if (state.isPlaying && !audio.paused && !state.isTransitioningVerse) {
           const curSec = audio.currentTime || 0;
-
-          // Do not treat a stalled/buffering audio stream as an ended verse.
-          // HTMLMediaElement 'ended' and chapter timestamp boundaries handle completion.
-          state.lastWatchdogTime = curSec;
-          state.watchdogStallTicks = 0;
 
           if (state.isPlayingIntro) {
             const dur = audio.duration || 0;
@@ -2019,61 +2929,15 @@
             const verse = state.verses[state.currentVerseIdx];
             if (verse) {
               if (state.playbackSourceMode === 'chapter-qcom') {
-                const startSec = state.activeVerseStartMs / 1000;
                 const endSec = state.activeVerseEndMs / 1000;
-                const vDur = Math.max(0.2, endSec - startSec);
-                const relElapsed = Math.max(0, curSec - startSec);
-
-                dom.timeElapsed.textContent = formatTime(relElapsed);
-                dom.audioScrubber.value = Math.min(100, (relElapsed / vDur) * 100).toFixed(1);
-
                 if (curSec >= endSec - 0.04) {
                   audio.pause();
                   handleVersePlaybackFinished();
                 } else {
-                  const ts = state.chapterRecitationData && state.chapterRecitationData.timestampsMap.get(verse.verseKey);
-                  const curMs = (curSec + state.syncOffsetSec) * 1000;
-                  let matchedWord = null;
-
-                  if (ts && ts.segments && ts.segments.length > 0) {
-                    for (const seg of ts.segments) {
-                      if (seg.length >= 3 && curMs >= seg[1] && curMs <= seg[2]) {
-                        matchedWord = verse.words[seg[0] - 1] || null;
-                        break;
-                      }
-                    }
-                  }
-                  if (!matchedWord) {
-                    const ratio = Math.min(0.999, Math.max(0, (relElapsed + state.syncOffsetSec) / vDur));
-                    matchedWord = verse.words.find((w) => ratio >= w.relStart && ratio <= w.relEnd) || verse.words[verse.words.length - 1];
-                  }
-                  if (matchedWord) highlightWord(matchedWord, verse);
+                  syncWordAtCurrentAudioTime(verse, curSec);
                 }
               } else {
-                const dur = audio.duration || 0;
-                dom.timeElapsed.textContent = formatTime(curSec);
-                if (isFinite(dur) && dur > 0) {
-                  dom.audioScrubber.value = ((curSec / dur) * 100).toFixed(1);
-                  const curMs = (curSec + state.syncOffsetSec) * 1000;
-                  const qRec = state.reciterAudioMap.get(verse.verseKey);
-                  let matchedWord = null;
-
-                  if (qRec && qRec.segments && qRec.segments.length > 0) {
-                    for (const seg of qRec.segments) {
-                      if (seg.length >= 3 && curMs >= seg[1] && curMs <= seg[2]) {
-                        matchedWord = verse.words[seg[0] - 1] || null;
-                        break;
-                      }
-                    }
-                  }
-
-                  if (!matchedWord) {
-                    const ratio = Math.min(0.999, Math.max(0, (curSec + state.syncOffsetSec) / dur));
-                    matchedWord = verse.words.find((w) => ratio >= w.relStart && ratio <= w.relEnd) || verse.words[verse.words.length - 1];
-                  }
-
-                  if (matchedWord) highlightWord(matchedWord, verse);
-                }
+                syncWordAtCurrentAudioTime(verse, curSec);
               }
             }
           }
@@ -2086,7 +2950,7 @@
 
     /**
      * ============================================================================
-     * 9. OLAY DİNLEYİCİLERİ (EVENT LISTENERS)
+     * 10. OLAY DİNLEYİCİLERİ (EVENT LISTENERS)
      * ============================================================================
      */
     function setRepeatTarget(val) {
@@ -2109,56 +2973,73 @@
       updateRepeatUI();
     }
 
+    function startPlaybackFromRangeStart() {
+      if (!state.verses.length) return;
+      const targetIdx = Math.max(0, Math.min(state.verses.length - 1, state.rangeStartIdx));
+
+      state.isPausedMidSession = false;
+      state.pausedPendingAction = null;
+      state.repeatCounter = 1;
+      state.rangeTourCounter = 1;
+      state.chainTargetIdx = targetIdx;
+      state.chainPhase = 'drill';
+      updateRepeatUI();
+      updateChainStatusText();
+
+      startVerseOrBasmalah(targetIdx, true);
+    }
+
     function togglePlayPause() {
       if (!state.verses.length) return;
 
       if (state.isPlaying) {
+        if (state.pauseTimerId && state.pendingScheduledCallback) {
+          state.pausedPendingAction = state.pendingScheduledCallback;
+        }
         clearPauseTimer();
+        state.isPausedMidSession = true;
+        state.isTransitioningVerse = false;
         dom.audio.pause();
         updatePlayPauseButtonsUI(false);
         return;
       }
 
-      if (dom.audio.src && !dom.audio.ended && dom.audio.currentTime > 0 && !state.isTransitioningVerse) {
-        dom.audio.play().catch(() => {});
-        return;
-      }
-
-      const startIdx = state.verses.findIndex((v) => v.numberInSurah === state.rangeStart);
-      const targetIdx = startIdx !== -1 ? startIdx : 0;
-
-      state.repeatCounter = 1;
-      state.rangeTourCounter = 1;
-      state.chainTargetVerse = state.rangeStart;
-      state.chainPhase = 'drill';
-      updateRepeatUI();
-      updateChainStatusText();
-
-      if (state.rangeStart === 1) {
-        const introQ = buildSurahIntroQueue(state.currentSurahNumber);
-        if (introQ.length > 0) {
-          state.introQueue = introQ;
-          state.pendingStartIdx = targetIdx;
-          playNextIntroStage();
+      if (state.isPausedMidSession) {
+        state.isPausedMidSession = false;
+        if (state.pausedPendingAction) {
+          const resumeFn = state.pausedPendingAction;
+          state.pausedPendingAction = null;
+          resumeFn();
           return;
+        }
+        if (dom.audio.src && !dom.audio.ended) {
+          const inChapterBounds = state.playbackSourceMode !== 'chapter-qcom' ||
+            dom.audio.currentTime < (state.activeVerseEndMs / 1000) - 0.05;
+          if (inChapterBounds) {
+            dom.audio.play().catch(() => {});
+            return;
+          }
         }
       }
 
-      playVerse(targetIdx, 0);
+      startPlaybackFromRangeStart();
     }
 
     function goPreviousVerse() {
       if (!state.verses.length) return;
       clearPauseTimer();
+      state.pausedPendingAction = null;
+      state.isPausedMidSession = false;
       state.isPlayingIntro = false;
       dom.surahHeaderBanner.classList.remove('ring-2', 'ring-amber-400/70', 'border-amber-400');
 
       const prevIdx = Math.max(0, state.currentVerseIdx - 1);
-      const v = state.verses[prevIdx];
-      if (v && (v.numberInSurah < state.rangeStart || v.numberInSurah > state.rangeEnd)) {
-        state.rangeStart = v.numberInSurah;
-        dom.startVerseSelect.value = String(state.rangeStart);
+      if (prevIdx < state.rangeStartIdx) {
+        state.rangeStartIdx = prevIdx;
+        dom.startVerseSelect.value = String(prevIdx);
       }
+      state.chainTargetIdx = prevIdx;
+      state.chainPhase = 'drill';
       state.repeatCounter = 1;
       state.rangeTourCounter = 1;
       updateRepeatUI();
@@ -2169,15 +3050,18 @@
     function goNextVerse() {
       if (!state.verses.length) return;
       clearPauseTimer();
+      state.pausedPendingAction = null;
+      state.isPausedMidSession = false;
       state.isPlayingIntro = false;
       dom.surahHeaderBanner.classList.remove('ring-2', 'ring-amber-400/70', 'border-amber-400');
 
       const nextIdx = Math.min(state.verses.length - 1, state.currentVerseIdx + 1);
-      const v = state.verses[nextIdx];
-      if (v && (v.numberInSurah < state.rangeStart || v.numberInSurah > state.rangeEnd)) {
-        state.rangeEnd = v.numberInSurah;
-        dom.endVerseSelect.value = String(state.rangeEnd);
+      if (nextIdx > state.rangeEndIdx) {
+        state.rangeEndIdx = nextIdx;
+        dom.endVerseSelect.value = String(nextIdx);
       }
+      state.chainTargetIdx = nextIdx;
+      state.chainPhase = 'drill';
       state.repeatCounter = 1;
       state.rangeTourCounter = 1;
       updateRepeatUI();
@@ -2185,6 +3069,7 @@
       playVerse(nextIdx, 0);
     }
 
+    // Audio Events
     dom.audio.addEventListener('play', () => updatePlayPauseButtonsUI(true));
     dom.audio.addEventListener('pause', () => {
       if (!state.isTransitioningVerse && !state.pauseTimerId) {
@@ -2200,18 +3085,18 @@
         const idx = Number(dom.audio.dataset.fallbackIdx || '0');
         if (idx < fallbacks.length) {
           dom.audio.dataset.fallbackIdx = String(idx + 1);
+          dom.audio.dataset.activeChapterUrl = '';
           state.playbackSourceMode = 'everyayah-fallback';
           state.activeVerseStartMs = 0;
           state.activeVerseEndMs = 0;
           dom.audio.src = fallbacks[idx];
-          dom.audio.currentTime = 0;
           dom.audio.play().catch(() => {
             stopPlayback();
             setStatus('error', 'Ses Başlatılamadı');
           });
           return;
         }
-      } catch (e) {}
+      } catch (_) {}
 
       if (state.isPlayingIntro) {
         playNextIntroStage();
@@ -2223,12 +3108,17 @@
 
     dom.audioScrubber.addEventListener('input', (e) => {
       const pct = parseFloat(e.target.value) / 100;
+      const verse = state.verses[state.currentVerseIdx];
       if (state.playbackSourceMode === 'chapter-qcom' && !state.isPlayingIntro) {
         const startSec = state.activeVerseStartMs / 1000;
         const endSec = state.activeVerseEndMs / 1000;
-        dom.audio.currentTime = startSec + pct * (endSec - startSec);
+        const targetSec = startSec + pct * (endSec - startSec);
+        dom.audio.currentTime = targetSec;
+        if (verse) syncWordAtCurrentAudioTime(verse, targetSec);
       } else if (isFinite(dom.audio.duration) && dom.audio.duration > 0) {
-        dom.audio.currentTime = pct * dom.audio.duration;
+        const targetSec = pct * dom.audio.duration;
+        dom.audio.currentTime = targetSec;
+        if (verse && !state.isPlayingIntro) syncWordAtCurrentAudioTime(verse, targetSec);
       }
     });
 
@@ -2239,10 +3129,146 @@
     dom.nextVerseBtn.addEventListener('click', goNextVerse);
     dom.mobileNextBtn.addEventListener('click', goNextVerse);
 
-    dom.surahSelect.addEventListener('change', (e) => {
-      loadSurahData(Number(e.target.value));
+    // Mod Seçici Olayları
+    dom.modeSurahBtn.addEventListener('click', () => {
+      if (state.viewMode !== 'surah') switchViewMode('surah', true);
+    });
+    dom.modePageBtn.addEventListener('click', () => {
+      if (state.viewMode !== 'page') switchViewMode('page', true);
     });
 
+    // Sure Seçici Açılır Panel Olayları
+    dom.surahPickerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (dom.surahPickerPanel.classList.contains('hidden')) {
+        openSurahPickerPanel();
+      } else {
+        closeSurahPickerPanel();
+      }
+    });
+
+    dom.surahPickerPanel.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    document.addEventListener('click', () => {
+      if (!dom.surahPickerPanel.classList.contains('hidden')) {
+        closeSurahPickerPanel();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !dom.surahPickerPanel.classList.contains('hidden')) {
+        closeSurahPickerPanel();
+      }
+    });
+
+    dom.surahSearchInput.addEventListener('input', (e) => {
+      state.surahSearchQuery = e.target.value;
+      dom.clearSurahSearchBtn.classList.toggle('hidden', !state.surahSearchQuery);
+      renderSurahPickerList();
+    });
+
+    dom.surahSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const firstMatch = getFilteredSortedSurahs()[0];
+        if (firstMatch) {
+          closeSurahPickerPanel();
+          switchViewMode('surah', false);
+          loadSurahData(firstMatch.number);
+        }
+      }
+    });
+
+    dom.clearSurahSearchBtn.addEventListener('click', () => {
+      state.surahSearchQuery = '';
+      dom.surahSearchInput.value = '';
+      dom.clearSurahSearchBtn.classList.add('hidden');
+      renderSurahPickerList();
+      dom.surahSearchInput.focus();
+    });
+
+    dom.sortMushafBtn.addEventListener('click', () => {
+      state.surahSortMode = 'mushaf';
+      updateSortButtonsUI();
+      renderSurahPickerList();
+    });
+
+    dom.sortAlphaBtn.addEventListener('click', () => {
+      state.surahSortMode = 'alpha';
+      updateSortButtonsUI();
+      renderSurahPickerList();
+    });
+
+    // Sayfa & Cüz Navigasyon Olayları
+    dom.juzSelectHeader.addEventListener('change', (e) => {
+      const juzNum = Number(e.target.value);
+      const found = JUZ_PAGE_RANGES.find(([j]) => j === juzNum);
+      if (found) loadPageData(found[1]);
+    });
+
+    dom.prevPageHeaderBtn.addEventListener('click', () => {
+      if (state.currentPageNumber > 1) loadPageData(state.currentPageNumber - 1);
+    });
+    dom.nextPageHeaderBtn.addEventListener('click', () => {
+      if (state.currentPageNumber < 604) loadPageData(state.currentPageNumber + 1);
+    });
+    dom.bottomPrevPageBtn.addEventListener('click', () => {
+      if (state.currentPageNumber > 1) {
+        loadPageData(state.currentPageNumber - 1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+    dom.bottomNextPageBtn.addEventListener('click', () => {
+      if (state.currentPageNumber < 604) {
+        loadPageData(state.currentPageNumber + 1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+    dom.pageNumberInput.addEventListener('change', (e) => {
+      const val = Math.max(1, Math.min(604, parseInt(e.target.value, 10) || 1));
+      loadPageData(val);
+    });
+
+    // Üst Başlık Bandı Hızlı Geçiş Butonları
+    dom.bannerPrevUnitBtn.addEventListener('click', () => {
+      if (state.viewMode === 'surah') {
+        if (state.currentSurahNumber > 1) loadSurahData(state.currentSurahNumber - 1);
+      } else if (state.currentPageNumber > 1) {
+        loadPageData(state.currentPageNumber - 1);
+      }
+    });
+
+    dom.bannerNextUnitBtn.addEventListener('click', () => {
+      if (state.viewMode === 'surah') {
+        if (state.currentSurahNumber < 114) loadSurahData(state.currentSurahNumber + 1);
+      } else if (state.currentPageNumber < 604) {
+        loadPageData(state.currentPageNumber + 1);
+      }
+    });
+
+    dom.bannerQuickSwitchBtn.addEventListener('click', () => {
+      if (state.viewMode === 'surah') {
+        switchViewMode('page', true);
+      } else {
+        switchViewMode('surah', true);
+      }
+    });
+
+    // Sure / Sayfa Bitince Ne Olsun Seçenekleri
+    document.querySelectorAll('.end-action-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.endAction = btn.dataset.endAction || 'stop';
+        try {
+          if (state.endAction === 'stop' || state.endAction === 'restart') {
+            localStorage.setItem('kuranEzber_endAction', state.endAction);
+          }
+        } catch (_) {}
+        updateEndActionUI();
+      });
+    });
+
+    // Hafız Değişimi
     dom.reciterSelect.addEventListener('change', async (e) => {
       const selectedOpt = e.target.options[e.target.selectedIndex];
       state.reciterFolder = selectedOpt.value;
@@ -2253,7 +3279,7 @@
       const reciterToken = ++state.reciterLoadToken;
       stopPlayback();
       setStatus('loading', 'Hafız Yükleniyor...');
-      await loadReciterTimingData(state.currentSurahNumber, state.reciterQcomId, () => reciterToken === state.reciterLoadToken, state.chapterReciterId);
+      await loadReciterTimingDataForCurrentView(() => reciterToken === state.reciterLoadToken);
       if (reciterToken !== state.reciterLoadToken) return;
       setStatus('ready', 'Hazır');
       if (wasPlaying) {
@@ -2262,7 +3288,11 @@
     });
 
     dom.retryLoadBtn.addEventListener('click', () => {
-      loadSurahData(state.currentSurahNumber);
+      if (state.viewMode === 'page') {
+        loadPageData(state.currentPageNumber);
+      } else {
+        loadSurahData(state.currentSurahNumber);
+      }
     });
 
     document.querySelectorAll('.speed-btn').forEach((btn) => {
@@ -2293,14 +3323,16 @@
 
     dom.startVerseSelect.addEventListener('change', (e) => {
       const val = Number(e.target.value);
-      state.rangeStart = val;
-      if (state.rangeEnd < val) {
-        state.rangeEnd = val;
+      state.rangeStartIdx = val;
+      if (state.rangeEndIdx < val) {
+        state.rangeEndIdx = val;
         dom.endVerseSelect.value = String(val);
       }
+      state.isPausedMidSession = false;
+      state.pausedPendingAction = null;
       state.repeatCounter = 1;
       state.rangeTourCounter = 1;
-      state.chainTargetVerse = state.rangeStart;
+      state.chainTargetIdx = state.rangeStartIdx;
       state.chainPhase = 'drill';
       updateRepeatUI();
       updateChainStatusText();
@@ -2308,11 +3340,13 @@
 
     dom.endVerseSelect.addEventListener('change', (e) => {
       const val = Number(e.target.value);
-      state.rangeEnd = val;
-      if (state.rangeStart > val) {
-        state.rangeStart = val;
+      state.rangeEndIdx = val;
+      if (state.rangeStartIdx > val) {
+        state.rangeStartIdx = val;
         dom.startVerseSelect.value = String(val);
       }
+      state.isPausedMidSession = false;
+      state.pausedPendingAction = null;
       state.repeatCounter = 1;
       state.rangeTourCounter = 1;
       updateRepeatUI();
@@ -2326,7 +3360,9 @@
     });
 
     dom.customRepeatInput.addEventListener('change', (e) => {
-      const raw = parseInt(e.target.value, 10);
+      const rawStr = e.target.value.trim();
+      if (rawStr === '' && state.repeatTarget === 0) return;
+      const raw = parseInt(rawStr, 10);
       if (isNaN(raw) || raw < 1) {
         setRepeatTarget(1);
       } else {
@@ -2346,7 +3382,7 @@
 
     dom.chainModeToggleBtn.addEventListener('click', () => {
       state.chainMode = !state.chainMode;
-      state.chainTargetVerse = state.rangeStart;
+      state.chainTargetIdx = state.rangeStartIdx;
       state.chainPhase = 'drill';
       state.repeatCounter = 1;
       if (state.chainMode) {
@@ -2376,7 +3412,7 @@
       dom.mobileAutoScrollBtn.classList.toggle('opacity-50', !state.autoScroll);
       if (state.autoScroll) {
         const activeChip = document.querySelector('.word-chip.active-word') ||
-          document.getElementById(`verse-card-${state.verses[state.currentVerseIdx]?.numberInSurah}`);
+          document.getElementById(`verse-card-${state.verses[state.currentVerseIdx]?.uid}`);
         ensureElementInSafeViewport(activeChip, true);
       }
     }
@@ -2402,11 +3438,18 @@
     });
 
     dom.themeToggleBtn.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('kuranEzber_theme', isDark ? 'dark' : 'light');
+      } catch (_) {}
     });
 
-    populateSurahDropdown();
-    loadSurahData(62);
+    // Başlangıç: İlk açılışta 1. Fatiha Suresi
+    buildAlphaFilterBar();
+    populateJuzSelect();
+    updateEndActionUI();
+    updateSurahPickerButtonLabel();
+    loadSurahData(1);
     startSyncEngine();
   </script>
 </body>
