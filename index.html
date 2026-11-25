@@ -1699,6 +1699,7 @@
         item.addEventListener('click', () => {
           closeSurahPickerPanel();
           switchViewMode('surah', false);
+          trackGoatEvent(`sure-${s.number}`, `${s.number}. ${s.turkishName} Suresi`);
           loadSurahData(s.number);
         });
 
@@ -1885,6 +1886,7 @@
       updateEndActionUI();
 
       if (triggerLoad) {
+        trackGoatEvent(`mod-${mode}`, `Mod: ${mode}`);
         if (isPage) {
           const curSurah = state.surahs.find((s) => s.number === state.currentSurahNumber);
           const targetPage = state.verses[state.currentVerseIdx]?.pageNumber || curSurah?.startPage || state.currentPageNumber || 1;
@@ -3719,6 +3721,14 @@
       } catch (_) {}
     });
 
+    function trackGoatEvent(code, title) {
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count({ path: code, title: title || code, event: true });
+        }
+      } catch (_) {}
+    }
+
     const copyEmailBtn = document.getElementById('copyContactEmailBtn');
     if (copyEmailBtn) {
       copyEmailBtn.addEventListener('click', () => {
@@ -3739,5 +3749,12 @@
     loadSurahData(1);
     startSyncEngine();
   </script>
+
+  <!-- Çerezsiz & Gizlilik Dostu Ziyaretçi Sayacı (GoatCounter) -->
+  <script
+    data-goatcounter="https://kuran-ezber.goatcounter.com/count"
+    async
+    src="https://gc.zgo.at/count.js"
+  ></script>
 </body>
 </html>
