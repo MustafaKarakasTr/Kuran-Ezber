@@ -433,6 +433,10 @@
                 <span id="dotAutoScroll" class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span>Oto-Kaydır</span>
               </button>
+              <button id="toggleWakeLockBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg flex items-center gap-1.5" title="Okuma sırasında telefon ekranının kapanmasını önler (ekranı elle kilitlerseniz ses arka planda devam eder)">
+                <span id="dotWakeLock" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Ekran Açık</span>
+              </button>
               <button id="toggleTranslitBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg flex items-center gap-1.5">
                 <span id="dotTranslit" class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span>Okunuş</span>
@@ -629,7 +633,7 @@
   </footer>
 
   <!-- Ana HTML5 Audio Elementi -->
-  <audio id="mainAudioPlayer" preload="auto"></audio>
+  <audio id="mainAudioPlayer" preload="auto" playsinline></audio>
 
   <script>
     /**
@@ -1245,6 +1249,19 @@
       introQueue: [],
       pendingStartIdx: 0,
       autoScroll: true,
+      keepScreenAwake: true,
+      wakeLockSentinel: null,
+      pauseEndTimestamp: 0,
+      playRetryCount: 0,
+      playRetryTimerId: null,
+      stallWatchdogId: null,
+      lastAudioTimeSample: -1,
+      lastAudioProgressAt: 0,
+      resumeOnVisible: false,
+      bgKeepAliveAudio: null,
+      bgKeepAliveUrl: null,
+      bgKeepAliveUnlocked: false,
+      mediaSessionArtworkUrl: null,
       lastScrolledVerseUid: null,
       lastScrollTimestamp: 0,
       showTranslit: true,
@@ -1261,6 +1278,10 @@
       const savedEndAction = localStorage.getItem('kuranEzber_endAction');
       if (savedEndAction === 'stop' || savedEndAction === 'restart') {
         state.endAction = savedEndAction;
+      }
+      const savedKeepAwake = localStorage.getItem('kuranEzber_keepScreenAwake');
+      if (savedKeepAwake === '0') {
+        state.keepScreenAwake = false;
       }
       const savedOttCfg = JSON.parse(localStorage.getItem('kuranEzber_ottomanConfig') || 'null');
       if (savedOttCfg && typeof savedOttCfg === 'object') {
@@ -1341,6 +1362,8 @@
       dotIntroBasmalah: document.getElementById('dotIntroBasmalah'),
       toggleAutoScrollBtn: document.getElementById('toggleAutoScrollBtn'),
       dotAutoScroll: document.getElementById('dotAutoScroll'),
+      toggleWakeLockBtn: document.getElementById('toggleWakeLockBtn'),
+      dotWakeLock: document.getElementById('dotWakeLock'),
       toggleTranslitBtn: document.getElementById('toggleTranslitBtn'),
       dotTranslit: document.getElementById('dotTranslit'),
       toggleWordMeaningBtn: document.getElementById('toggleWordMeaningBtn'),
@@ -1405,7 +1428,7 @@
         rect.bottom > safeBottomLimit ||
         (forceCenter && (rect.top < topSafe + 20 || rect.bottom > safeBottomLimit - 30));
 
-      if (isOutOfSafeZone && (forceCenter || now - state.lastScrollTimestamp > 320)) {
+      if (!document.hidden && isOutOfSafeZone && (forceCenter || now - state.lastScrollTimestamp > 320)) {
         state.lastScrollTimestamp = now;
         el.scrollIntoView({
           behavior: 'smooth',
@@ -1480,8 +1503,26 @@
         clearInterval(state.pauseTimerId);
         state.pauseTimerId = null;
       }
+      state.pauseEndTimestamp = 0;
       state.pendingScheduledCallback = null;
       dom.pauseCountdownBadge.classList.add('hidden');
+      stopBgKeepAlive();
+    }
+
+    function clearPlayRetryTimer() {
+      if (state.playRetryTimerId) {
+        clearTimeout(state.playRetryTimerId);
+        state.playRetryTimerId = null;
+      }
+    }
+
+    function clearStallWatchdog() {
+      if (state.stallWatchdogId) {
+        clearInterval(state.stallWatchdogId);
+        state.stallWatchdogId = null;
+      }
+      state.lastAudioTimeSample = -1;
+      state.lastAudioProgressAt = 0;
     }
 
     function clearAllActiveWordHighlights() {
@@ -1514,6 +1555,8 @@
           setStatus('ready', state.isPausedMidSession ? 'Duraklatıldı' : 'Hazır');
         }
       }
+      syncScreenWakeLock();
+      updateMediaSessionPlaybackState();
     }
 
     function updateEndActionUI() {
@@ -2624,6 +2667,7 @@
           const idx = Number(btn.dataset.playIdx);
           const v = state.verses[idx];
           if (!v) return;
+          unlockBackgroundKeepAlive();
           clearPauseTimer();
           state.pausedPendingAction = null;
           state.isPausedMidSession = false;
@@ -2648,6 +2692,7 @@
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.loopIdx);
           if (!state.verses[idx]) return;
+          unlockBackgroundKeepAlive();
           clearPauseTimer();
           state.pausedPendingAction = null;
           state.isPausedMidSession = false;
@@ -2674,6 +2719,7 @@
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.ottPageStartIdx);
           if (!state.verses[idx]) return;
+          unlockBackgroundKeepAlive();
           clearPauseTimer();
           state.pausedPendingAction = null;
           state.isPausedMidSession = false;
@@ -2694,9 +2740,351 @@
 
     /**
      * ============================================================================
-     * 8. SES OYNATMA, BESMELE GİRİŞİ & SENKRONİZASYON MOTORU
+     * 8. EKRAN UYANIK TUTMA (WAKE LOCK), ARKA PLAN MEDYA OTURUMU & OYNATMA MOTORU
      * ============================================================================
      */
+    function buildSilentWavBlobUrl() {
+      if (state.bgKeepAliveUrl) return state.bgKeepAliveUrl;
+      try {
+        const sampleRate = 8000;
+        const numSamples = sampleRate; // 1 saniye sessizlik
+        const buffer = new ArrayBuffer(44 + numSamples);
+        const view = new DataView(buffer);
+        const writeStr = (offset, str) => {
+          for (let i = 0; i < str.length; i++) {
+            view.setUint8(offset + i, str.charCodeAt(i));
+          }
+        };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + numSamples, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM
+        view.setUint16(22, 1, true); // mono
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate, true);
+        view.setUint16(32, 1, true);
+        view.setUint16(34, 8, true); // 8-bit unsigned
+        writeStr(36, 'data');
+        view.setUint32(40, numSamples, true);
+        const pcm = new Uint8Array(buffer, 44);
+        pcm.fill(128); // 8-bit PCM tam sessizlik
+        state.bgKeepAliveUrl = URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+      } catch (_) {}
+      return state.bgKeepAliveUrl;
+    }
+
+    function ensureBgKeepAliveAudio() {
+      if (state.bgKeepAliveAudio) return state.bgKeepAliveAudio;
+      const url = buildSilentWavBlobUrl();
+      if (!url) return null;
+      const a = new Audio(url);
+      a.loop = true;
+      a.preload = 'auto';
+      a.volume = 0.01;
+      a.setAttribute('playsinline', '');
+      state.bgKeepAliveAudio = a;
+      return a;
+    }
+
+    function unlockBackgroundKeepAlive() {
+      if (state.bgKeepAliveUnlocked) return;
+      const a = ensureBgKeepAliveAudio();
+      if (!a) return;
+      try {
+        const p = a.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            state.bgKeepAliveUnlocked = true;
+            if (!state.pauseTimerId) {
+              a.pause();
+              a.currentTime = 0;
+            }
+          }).catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function startBgKeepAlive() {
+      const a = ensureBgKeepAliveAudio();
+      if (!a) return;
+      try {
+        if (a.paused) {
+          const p = a.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function stopBgKeepAlive() {
+      const a = state.bgKeepAliveAudio;
+      if (!a) return;
+      try {
+        if (!a.paused) {
+          a.pause();
+          a.currentTime = 0;
+        }
+      } catch (_) {}
+    }
+
+    function updateWakeLockToggleUI() {
+      if (!dom.dotWakeLock || !dom.toggleWakeLockBtn) return;
+      const supported = typeof navigator !== 'undefined' && 'wakeLock' in navigator;
+      dom.dotWakeLock.classList.toggle('bg-emerald-500', state.keepScreenAwake && supported);
+      dom.dotWakeLock.classList.toggle('bg-slate-400', !state.keepScreenAwake || !supported);
+      if (!supported) {
+        dom.toggleWakeLockBtn.title = 'Bu tarayıcı Ekran Açık (Wake Lock) özelliğini desteklemiyor; arka planda ses devam eder.';
+        dom.toggleWakeLockBtn.classList.add('opacity-60');
+      } else {
+        dom.toggleWakeLockBtn.classList.remove('opacity-60');
+        dom.toggleWakeLockBtn.title = state.keepScreenAwake
+          ? 'Açık: Okuma sırasında telefon ekranı kendiliğinden kapanmaz (ekranı elle kilitlerseniz ses arka planda devam eder)'
+          : 'Kapalı: Telefon ekranı normal süresinde kapanır, ses arka planda devam eder';
+      }
+    }
+
+    async function requestScreenWakeLock() {
+      if (!state.keepScreenAwake) return;
+      if (typeof navigator === 'undefined' || !('wakeLock' in navigator)) return;
+      if (document.visibilityState !== 'visible') return;
+      if (state.wakeLockSentinel && !state.wakeLockSentinel.released) return;
+      try {
+        const sentinel = await navigator.wakeLock.request('screen');
+        state.wakeLockSentinel = sentinel;
+        sentinel.addEventListener('release', () => {
+          if (state.wakeLockSentinel === sentinel) {
+            state.wakeLockSentinel = null;
+          }
+        });
+      } catch (_) {}
+    }
+
+    async function releaseScreenWakeLock() {
+      const sentinel = state.wakeLockSentinel;
+      if (!sentinel) return;
+      state.wakeLockSentinel = null;
+      try {
+        if (!sentinel.released) {
+          await sentinel.release();
+        }
+      } catch (_) {}
+    }
+
+    function syncScreenWakeLock() {
+      const shouldHold = state.keepScreenAwake &&
+        (state.isPlaying || Boolean(state.pauseTimerId)) &&
+        document.visibilityState === 'visible';
+      if (shouldHold) {
+        requestScreenWakeLock();
+      } else {
+        releaseScreenWakeLock();
+      }
+    }
+
+    function getMediaSessionArtworkUrl() {
+      if (state.mediaSessionArtworkUrl) return state.mediaSessionArtworkUrl;
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 256;
+        canvas.height = 256;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          const grad = ctx.createLinearGradient(0, 0, 256, 256);
+          grad.addColorStop(0, '#065f46');
+          grad.addColorStop(1, '#064e3b');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 256, 256);
+
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(16, 16, 224, 224);
+
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = 'bold 92px serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('ق', 128, 114);
+
+          ctx.fillStyle = '#a7f3d0';
+          ctx.font = 'bold 26px sans-serif';
+          ctx.fillText("KUR'AN EZBER", 128, 200);
+
+          state.mediaSessionArtworkUrl = canvas.toDataURL('image/png');
+        }
+      } catch (_) {}
+      return state.mediaSessionArtworkUrl;
+    }
+
+    function getActiveReciterLabel() {
+      const opt = dom.reciterSelect && dom.reciterSelect.options[dom.reciterSelect.selectedIndex];
+      return opt ? opt.textContent.trim() : 'Hafız';
+    }
+
+    function updateMediaSessionMetadata() {
+      if (typeof navigator === 'undefined' || !('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') {
+        return;
+      }
+      try {
+        const verse = state.verses[state.currentVerseIdx];
+        let title = "Kur'an Ezber";
+        let album = "Kur'an Ezber & Kelime Takip";
+
+        if (state.isPlayingIntro) {
+          const targetVerse = state.verses[state.pendingStartIdx] || verse;
+          title = targetVerse
+            ? `Besmele • ${targetVerse.surahTurkishName} Suresi`
+            : 'Besmele';
+        } else if (verse) {
+          title = `${verse.surahNumber}. ${verse.surahTurkishName} Suresi • ${verse.numberInSurah}. Ayet`;
+          if (state.viewMode === 'page') {
+            album = `Mushaf ${verse.pageNumber}. Sayfa • Kur'an Ezber`;
+          } else if (state.viewMode === 'ottoman') {
+            album = `${state.ottomanJuz}. Cüz • ${state.ottomanTur}. Tur • Sayfa ${verse.pageNumber}`;
+          } else {
+            album = `${verse.surahTurkishName} Suresi (${verse.verseKey})`;
+          }
+        }
+
+        const artUrl = getMediaSessionArtworkUrl();
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title,
+          artist: getActiveReciterLabel(),
+          album,
+          artwork: artUrl ? [{ src: artUrl, sizes: '256x256', type: 'image/png' }] : []
+        });
+      } catch (_) {}
+    }
+
+    function updateMediaSessionPlaybackState() {
+      if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+      try {
+        if (state.isPlaying || state.isTransitioningVerse || state.pauseTimerId) {
+          navigator.mediaSession.playbackState = 'playing';
+        } else if (state.isPausedMidSession) {
+          navigator.mediaSession.playbackState = 'paused';
+        } else {
+          navigator.mediaSession.playbackState = 'none';
+        }
+      } catch (_) {}
+    }
+
+    function updateMediaSessionPositionState() {
+      if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+      if (typeof navigator.mediaSession.setPositionState !== 'function') return;
+      const audio = dom.audio;
+      if (!audio) return;
+      try {
+        if (state.playbackSourceMode === 'chapter-qcom' && !state.isPlayingIntro) {
+          const startSec = state.activeVerseStartMs / 1000;
+          const endSec = state.activeVerseEndMs / 1000;
+          const duration = Math.max(0.2, endSec - startSec);
+          const position = Math.max(0, Math.min(duration, (audio.currentTime || startSec) - startSec));
+          if (isFinite(duration) && duration > 0 && isFinite(position)) {
+            navigator.mediaSession.setPositionState({
+              duration,
+              playbackRate: state.playbackRate || 1,
+              position
+            });
+          }
+        } else {
+          const duration = audio.duration;
+          const position = audio.currentTime || 0;
+          if (isFinite(duration) && duration > 0 && isFinite(position)) {
+            navigator.mediaSession.setPositionState({
+              duration,
+              playbackRate: state.playbackRate || 1,
+              position: Math.max(0, Math.min(duration, position))
+            });
+          }
+        }
+      } catch (_) {}
+    }
+
+    function initMediaSession() {
+      if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+      const safeSetHandler = (action, handler) => {
+        try {
+          navigator.mediaSession.setActionHandler(action, handler);
+        } catch (_) {}
+      };
+
+      safeSetHandler('play', () => {
+        if (!state.isPlaying) {
+          togglePlayPause();
+        } else if (dom.audio.paused && !state.pauseTimerId) {
+          dom.audio.play().catch(() => {});
+        }
+      });
+      safeSetHandler('pause', () => {
+        if (state.isPlaying) {
+          togglePlayPause();
+        }
+      });
+      safeSetHandler('previoustrack', () => {
+        goPreviousVerse();
+      });
+      safeSetHandler('nexttrack', () => {
+        goNextVerse();
+      });
+      safeSetHandler('stop', () => {
+        stopPlayback();
+      });
+      safeSetHandler('seekto', (details) => {
+        if (!details || typeof details.seekTime !== 'number' || !isFinite(details.seekTime)) return;
+        const audio = dom.audio;
+        if (state.playbackSourceMode === 'chapter-qcom' && !state.isPlayingIntro) {
+          const startSec = state.activeVerseStartMs / 1000;
+          const endSec = state.activeVerseEndMs / 1000;
+          audio.currentTime = Math.max(startSec, Math.min(endSec - 0.05, startSec + details.seekTime));
+        } else if (isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = Math.max(0, Math.min(audio.duration - 0.05, details.seekTime));
+        }
+        updateMediaSessionPositionState();
+      });
+    }
+
+    function armStallWatchdog() {
+      clearStallWatchdog();
+      const audio = dom.audio;
+      state.lastAudioTimeSample = audio ? (audio.currentTime || 0) : 0;
+      state.lastAudioProgressAt = Date.now();
+
+      state.stallWatchdogId = setInterval(() => {
+        if (!state.isPlaying || state.isTransitioningVerse || state.pauseTimerId || state.isPausedMidSession) {
+          return;
+        }
+        if (!audio || audio.paused || audio.ended) return;
+
+        const cur = audio.currentTime || 0;
+        if (Math.abs(cur - state.lastAudioTimeSample) > 0.05) {
+          state.lastAudioTimeSample = cur;
+          state.lastAudioProgressAt = Date.now();
+          return;
+        }
+
+        // 9 saniyeden uzun süredir ses ilerlemiyorsa (arka planda ağ takılması vb.) kurtarmayı dene
+        if (Date.now() - state.lastAudioProgressAt > 9000) {
+          state.lastAudioProgressAt = Date.now();
+          if (state.playRetryCount < 2) {
+            state.playRetryCount += 1;
+            const resumeSec = cur;
+            try {
+              audio.load();
+              if (resumeSec > 0.2) {
+                audio.addEventListener('loadedmetadata', () => {
+                  if (isFinite(audio.duration) && resumeSec < audio.duration - 0.1) {
+                    audio.currentTime = resumeSec;
+                  }
+                }, { once: true });
+              }
+              audio.play().catch(() => {});
+            } catch (_) {}
+          }
+        }
+      }, 3000);
+    }
+
     function shouldPlayBasmalahBeforeVerse(verse) {
       if (!verse || !state.playIntroBasmalah) return false;
       if (verse.numberInSurah !== 1) return false;
@@ -2738,11 +3126,16 @@
       }
 
       const playbackToken = ++state.playbackRequestToken;
+      clearPlayRetryTimer();
+      state.playRetryCount = 0;
+      state.resumeOnVisible = false;
       state.isPlayingIntro = true;
       state.introStage = stage;
       state.isTransitioningVerse = true;
       state.isPausedMidSession = false;
       clearAllActiveWordHighlights();
+      updateMediaSessionMetadata();
+      updateMediaSessionPlaybackState();
 
       dom.focusArabic.textContent = meta.arabic;
       dom.focusTranslit.textContent = meta.translit;
@@ -2774,12 +3167,22 @@
         p.then(() => {
           if (playbackToken !== state.playbackRequestToken) return;
           state.isTransitioningVerse = false;
-        }).catch(() => {
+          stopBgKeepAlive();
+          updateMediaSessionMetadata();
+          updateMediaSessionPositionState();
+          preloadNextVerseAudio(state.pendingStartIdx);
+        }).catch((err) => {
           if (playbackToken !== state.playbackRequestToken) return;
           state.isTransitioningVerse = false;
-          if (!audio.error) {
+          if (audio.error) return;
+          if (err && err.name === 'NotAllowedError' && document.hidden) {
+            state.isPausedMidSession = true;
+            state.resumeOnVisible = true;
             updatePlayPauseButtonsUI(false);
+            return;
           }
+          state.isPausedMidSession = true;
+          updatePlayPauseButtonsUI(false);
         });
       }
     }
@@ -2839,14 +3242,22 @@
       }
       if (state.preloadAudioObj.src !== url) {
         state.preloadAudioObj.src = url;
+        try {
+          state.preloadAudioObj.load();
+        } catch (_) {}
       }
     }
 
-    function playVerse(verseIdx, relSeek = 0, initialWordIdx = 0) {
+    function playVerse(verseIdx, relSeek = 0, initialWordIdx = 0, isRetry = false) {
       const verse = state.verses[verseIdx];
       if (!verse) return;
 
       clearPauseTimer();
+      clearPlayRetryTimer();
+      if (!isRetry) {
+        state.playRetryCount = 0;
+      }
+      state.resumeOnVisible = false;
       state.pausedPendingAction = null;
       state.isPausedMidSession = false;
       clearAllActiveWordHighlights();
@@ -2857,6 +3268,8 @@
       updateFocusCardForVerse(verse, initialWordIdx);
       updateRepeatUI();
       updateChainStatusText();
+      updateMediaSessionMetadata();
+      updateMediaSessionPlaybackState();
 
       if (state.autoScroll && state.lastScrolledVerseUid !== verse.uid) {
         state.lastScrolledVerseUid = verse.uid;
@@ -2941,14 +3354,40 @@
         playPromise.then(() => {
           if (playbackToken !== state.playbackRequestToken) return;
           state.isTransitioningVerse = false;
+          state.playRetryCount = 0;
+          stopBgKeepAlive();
+          updateMediaSessionMetadata();
+          updateMediaSessionPositionState();
           preloadNextVerseAudio(verseIdx + 1);
-        }).catch(() => {
+        }).catch((err) => {
           if (playbackToken !== state.playbackRequestToken) return;
-          state.isTransitioningVerse = false;
-          if (!audio.error) {
-            updatePlayPauseButtonsUI(false);
-            setStatus('error', 'Ses Başlatılamadı');
+          if (audio.error) {
+            state.isTransitioningVerse = false;
+            return;
           }
+          // Arka planda tarayıcı oynatmayı engellediyse ekran açılınca kaldığı yerden devam etsin
+          if (err && err.name === 'NotAllowedError' && document.hidden) {
+            state.isTransitioningVerse = false;
+            state.isPausedMidSession = true;
+            state.resumeOnVisible = true;
+            updatePlayPauseButtonsUI(false);
+            return;
+          }
+          // Geçici ağ/yükleme takılmasında (örn. ekran kilitliyken) 2 kez yeniden dene
+          if (state.playRetryCount < 2) {
+            state.playRetryCount += 1;
+            const retryDelay = state.playRetryCount === 1 ? 450 : 1200;
+            state.playRetryTimerId = setTimeout(() => {
+              state.playRetryTimerId = null;
+              if (playbackToken !== state.playbackRequestToken) return;
+              playVerse(verseIdx, relSeek, initialWordIdx, true);
+            }, retryDelay);
+            return;
+          }
+          state.isTransitioningVerse = false;
+          state.isPausedMidSession = true;
+          updatePlayPauseButtonsUI(false);
+          setStatus('error', 'Ses Başlatılamadı');
         });
       }
     }
@@ -2956,6 +3395,10 @@
     function stopPlayback() {
       state.playbackRequestToken += 1;
       clearPauseTimer();
+      clearPlayRetryTimer();
+      clearStallWatchdog();
+      state.playRetryCount = 0;
+      state.resumeOnVisible = false;
       state.pausedPendingAction = null;
       state.isPausedMidSession = false;
       state.isPlayingIntro = false;
@@ -2975,20 +3418,28 @@
       }
       clearPauseTimer();
       state.pendingScheduledCallback = callback;
-      let remaining = pauseSec;
-      dom.pauseCountdownBadge.textContent = `İçten Tekrar Molası: ${remaining} sn`;
+      state.pauseEndTimestamp = Date.now() + pauseSec * 1000;
+      dom.pauseCountdownBadge.textContent = `İçten Tekrar Molası: ${pauseSec} sn`;
       dom.pauseCountdownBadge.classList.remove('hidden');
 
-      state.pauseTimerId = setInterval(() => {
-        remaining -= 1;
-        if (remaining <= 0) {
+      // Ekran kapalıyken tarayıcının mola sırasında sekmeyi uyutmasını önlemek için sessiz oturumu canlı tut
+      startBgKeepAlive();
+      updateMediaSessionPlaybackState();
+      syncScreenWakeLock();
+
+      const checkPauseDone = () => {
+        const msLeft = state.pauseEndTimestamp - Date.now();
+        if (msLeft <= 0) {
           const fn = state.pendingScheduledCallback;
           clearPauseTimer();
           if (fn) fn();
-        } else {
-          dom.pauseCountdownBadge.textContent = `İçten Tekrar Molası: ${remaining} sn`;
+          return;
         }
-      }, 1000);
+        const remaining = Math.ceil(msLeft / 1000);
+        dom.pauseCountdownBadge.textContent = `İçten Tekrar Molası: ${remaining} sn`;
+      };
+
+      state.pauseTimerId = setInterval(checkPauseDone, 250);
     }
 
     function handleRangeOrSurahCompleted() {
@@ -3180,36 +3631,48 @@
       }
     }
 
-    function startSyncEngine() {
-      const tick = () => {
-        const audio = dom.audio;
-        if (state.isPlaying && !audio.paused && !state.isTransitioningVerse) {
-          const curSec = audio.currentTime || 0;
+    function checkPlaybackProgress(fromTimeUpdate = false) {
+      const audio = dom.audio;
+      if (!state.isPlaying || audio.paused || state.isTransitioningVerse) return;
+      const curSec = audio.currentTime || 0;
 
-          if (state.isPlayingIntro) {
-            const dur = audio.duration || 0;
-            dom.timeElapsed.textContent = formatTime(curSec);
-            if (isFinite(dur) && dur > 0) {
-              dom.audioScrubber.value = ((curSec / dur) * 100).toFixed(1);
-            }
-          } else {
-            const verse = state.verses[state.currentVerseIdx];
-            if (verse) {
-              if (state.playbackSourceMode === 'chapter-qcom') {
-                const endSec = state.activeVerseEndMs / 1000;
-                if (curSec >= endSec - 0.04) {
-                  audio.pause();
-                  handleVersePlaybackFinished();
-                } else {
-                  syncWordAtCurrentAudioTime(verse, curSec);
-                }
-              } else {
-                syncWordAtCurrentAudioTime(verse, curSec);
-              }
-            }
+      if (state.isPlayingIntro) {
+        if (!document.hidden) {
+          const dur = audio.duration || 0;
+          dom.timeElapsed.textContent = formatTime(curSec);
+          if (isFinite(dur) && dur > 0) {
+            dom.audioScrubber.value = ((curSec / dur) * 100).toFixed(1);
           }
         }
+        return;
+      }
 
+      const verse = state.verses[state.currentVerseIdx];
+      if (!verse) return;
+
+      if (state.playbackSourceMode === 'chapter-qcom') {
+        const endSec = state.activeVerseEndMs / 1000;
+        if (curSec >= endSec - 0.04) {
+          audio.pause();
+          handleVersePlaybackFinished();
+          return;
+        }
+      }
+
+      if (!document.hidden) {
+        syncWordAtCurrentAudioTime(verse, curSec);
+      }
+
+      if (fromTimeUpdate) {
+        updateMediaSessionPositionState();
+      }
+    }
+
+    function startSyncEngine() {
+      const tick = () => {
+        if (!document.hidden) {
+          checkPlaybackProgress(false);
+        }
         state.rafId = requestAnimationFrame(tick);
       };
       state.rafId = requestAnimationFrame(tick);
@@ -3262,12 +3725,18 @@
           state.pausedPendingAction = state.pendingScheduledCallback;
         }
         clearPauseTimer();
+        clearPlayRetryTimer();
+        clearStallWatchdog();
+        state.resumeOnVisible = false;
         state.isPausedMidSession = true;
         state.isTransitioningVerse = false;
         dom.audio.pause();
         updatePlayPauseButtonsUI(false);
         return;
       }
+
+      unlockBackgroundKeepAlive();
+      state.resumeOnVisible = false;
 
       if (state.isPausedMidSession) {
         state.isPausedMidSession = false;
@@ -3281,7 +3750,9 @@
           const inChapterBounds = state.playbackSourceMode !== 'chapter-qcom' ||
             dom.audio.currentTime < (state.activeVerseEndMs / 1000) - 0.05;
           if (inChapterBounds) {
-            dom.audio.play().catch(() => {});
+            dom.audio.play().catch(() => {
+              playVerse(state.currentVerseIdx, 0);
+            });
             return;
           }
         }
@@ -3335,31 +3806,62 @@
     // Audio Events
     dom.audio.addEventListener('play', () => {
       applyPlaybackRate();
+      stopBgKeepAlive();
+      state.resumeOnVisible = false;
       updatePlayPauseButtonsUI(true);
+      updateMediaSessionMetadata();
+      updateMediaSessionPositionState();
+      armStallWatchdog();
     });
     dom.audio.addEventListener('pause', () => {
+      clearStallWatchdog();
       if (!state.isTransitioningVerse && !state.pauseTimerId) {
+        if (!dom.audio.ended && state.isPlaying) {
+          // Sistem/kulaklık/bildirim kaynaklı duraklatmada kaldığı ayeti koru
+          state.isPausedMidSession = true;
+        }
         updatePlayPauseButtonsUI(false);
       }
     });
+    dom.audio.addEventListener('timeupdate', () => {
+      checkPlaybackProgress(true);
+    });
+    dom.audio.addEventListener('loadedmetadata', () => {
+      updateMediaSessionPositionState();
+    });
     dom.audio.addEventListener('ended', () => {
+      clearStallWatchdog();
       handleVersePlaybackFinished();
     });
     dom.audio.addEventListener('error', () => {
+      clearStallWatchdog();
       try {
         const fallbacks = JSON.parse(dom.audio.dataset.fallbackUrls || '[]');
         const idx = Number(dom.audio.dataset.fallbackIdx || '0');
         if (idx < fallbacks.length) {
+          const fallbackToken = state.playbackRequestToken;
           dom.audio.dataset.fallbackIdx = String(idx + 1);
           dom.audio.dataset.activeChapterUrl = '';
           state.playbackSourceMode = 'everyayah-fallback';
           state.activeVerseStartMs = 0;
           state.activeVerseEndMs = 0;
+          state.isTransitioningVerse = true;
           dom.audio.src = fallbacks[idx];
-          dom.audio.play().catch(() => {
-            stopPlayback();
-            setStatus('error', 'Ses Başlatılamadı');
-          });
+          const fp = dom.audio.play();
+          if (fp && typeof fp.then === 'function') {
+            fp.then(() => {
+              if (fallbackToken === state.playbackRequestToken) {
+                state.isTransitioningVerse = false;
+              }
+            }).catch(() => {
+              if (fallbackToken !== state.playbackRequestToken) return;
+              state.isTransitioningVerse = false;
+              stopPlayback();
+              setStatus('error', 'Ses Başlatılamadı');
+            });
+          } else {
+            state.isTransitioningVerse = false;
+          }
           return;
         }
       } catch (_) {}
@@ -3696,6 +4198,51 @@
     dom.toggleAutoScrollBtn.addEventListener('click', toggleAutoScroll);
     dom.mobileAutoScrollBtn.addEventListener('click', toggleAutoScroll);
 
+    if (dom.toggleWakeLockBtn) {
+      dom.toggleWakeLockBtn.addEventListener('click', () => {
+        state.keepScreenAwake = !state.keepScreenAwake;
+        try {
+          localStorage.setItem('kuranEzber_keepScreenAwake', state.keepScreenAwake ? '1' : '0');
+        } catch (_) {}
+        updateWakeLockToggleUI();
+        syncScreenWakeLock();
+      });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        syncScreenWakeLock();
+
+        // Arka planda mola süresi dolduysa hemen sıradaki ayete geç
+        if (state.pauseTimerId && state.pauseEndTimestamp && Date.now() >= state.pauseEndTimestamp) {
+          const fn = state.pendingScheduledCallback;
+          clearPauseTimer();
+          if (fn) fn();
+          return;
+        }
+
+        // Arka planda tarayıcı kısıtı nedeniyle durduysa ekran açılınca kaldığı yerden devam et
+        if (state.resumeOnVisible && !state.isPlaying && state.verses.length > 0) {
+          state.resumeOnVisible = false;
+          playVerse(state.currentVerseIdx, 0);
+          return;
+        }
+
+        // Ekran geri geldiğinde aktif kelime vurgusunu ve kaydırmayı anlık eşitle
+        if (state.isPlaying && !dom.audio.paused && !state.isTransitioningVerse) {
+          checkPlaybackProgress(false);
+        }
+      }
+    });
+
+    window.addEventListener('online', () => {
+      if (state.isPlaying && dom.audio.paused && !state.pauseTimerId && !state.isPausedMidSession && !state.isTransitioningVerse) {
+        dom.audio.play().catch(() => {
+          playVerse(state.currentVerseIdx, 0, 0, true);
+        });
+      }
+    });
+
     dom.toggleTranslitBtn.addEventListener('click', () => {
       state.showTranslit = !state.showTranslit;
       document.querySelectorAll('.translit-word-text').forEach((el) => {
@@ -3745,6 +4292,8 @@
     populateJuzSelect();
     populateOttomanSelects();
     updateEndActionUI();
+    updateWakeLockToggleUI();
+    initMediaSession();
     updateSurahPickerButtonLabel();
     loadSurahData(1);
     startSyncEngine();
