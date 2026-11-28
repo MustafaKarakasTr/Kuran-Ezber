@@ -119,6 +119,76 @@
       background: rgba(251, 191, 36, 0.1);
       color: #fbbf24;
     }
+
+    /* Aktif Hatırlama (Active Recall) Maskeleme Stilleri */
+    .word-chip.recall-masked {
+      border-style: dashed;
+      border-color: rgba(180, 83, 9, 0.45);
+      background-color: rgba(245, 238, 224, 0.85);
+      position: relative;
+    }
+    .dark .word-chip.recall-masked {
+      border-color: rgba(251, 191, 36, 0.35);
+      background-color: rgba(15, 33, 28, 0.9);
+    }
+    .word-chip.recall-masked .arabic-word-text,
+    .word-chip.recall-masked .translit-word-text,
+    .word-chip.recall-masked .meaning-word-text {
+      filter: blur(7px);
+      opacity: 0.16;
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+    .word-chip.recall-masked::after {
+      content: '•••';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: rgba(180, 83, 9, 0.65);
+      pointer-events: none;
+    }
+    .dark .word-chip.recall-masked::after {
+      color: rgba(251, 191, 36, 0.6);
+    }
+    .word-chip.recall-masked.active-word::after {
+      color: #fde68a;
+    }
+    .word-chip.recall-peeked {
+      border-color: rgba(217, 119, 6, 0.55);
+    }
+
+    /* Hatırlayamadığım (Takıldım) Kelime İşaret Stili */
+    .word-chip.weak-word {
+      position: relative;
+      border-color: rgba(225, 29, 72, 0.55) !important;
+      background-color: rgba(255, 241, 242, 0.72);
+    }
+    .dark .word-chip.weak-word {
+      border-color: rgba(251, 113, 133, 0.55) !important;
+      background-color: rgba(136, 19, 55, 0.26);
+    }
+    .word-chip.weak-word::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #e11d48;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .dark .word-chip.weak-word::before {
+      background-color: #fb7185;
+      box-shadow: 0 0 0 2px rgba(15, 33, 28, 0.9);
+    }
   </style>
 </head>
 <body class="bg-ivoryBg text-slate-800 dark:bg-nightBg dark:text-slate-100 min-h-screen flex flex-col pb-24 lg:pb-0 transition-colors duration-200 selection:bg-emerald-200 selection:text-emerald-950">
@@ -290,6 +360,12 @@
             <div id="focusMeaning" class="mt-2 inline-block px-3.5 py-1 rounded-xl bg-black/30 text-white font-semibold text-sm border border-white/10">
               Adıyla
             </div>
+            <div class="mt-2.5 flex justify-center">
+              <button id="focusWeakWordBtn" type="button" class="px-3 py-1 rounded-full text-xs font-semibold border border-white/20 bg-black/25 hover:bg-rose-600/80 hover:border-rose-300/60 text-emerald-100 transition inline-flex items-center gap-1.5" title="Bu kelimeyi hatırlayamadıklarım arasına ekle veya kaldır">
+                <span id="focusWeakWordDot" class="w-2 h-2 rounded-full bg-rose-400 hidden"></span>
+                <span id="focusWeakWordText">Hatırlayamadım</span>
+              </button>
+            </div>
           </div>
 
           <!-- Ses İlerleme Çubuğu -->
@@ -420,6 +496,47 @@
               Kapalı
             </span>
           </button>
+
+          <!-- Aktif Hatırlama (Ezber Testi — Sadece İlk Kelime) -->
+          <div class="space-y-1.5">
+            <button id="recallModeToggleBtn" type="button" class="w-full p-2.5 rounded-xl border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg hover:border-goldBrand transition text-left flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
+                  <span>Aktif Hatırlama (Ezber Testi)</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  Sadece ilk kelimeyi gösterir; dokununca veya okundukça açılır
+                </p>
+              </div>
+              <span id="recallModeBadge" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 shrink-0">
+                Kapalı
+              </span>
+            </button>
+            <div id="recallResetRow" class="hidden flex items-center justify-between gap-2 px-1">
+              <span class="text-[11px] text-amber-700 dark:text-amber-300 font-medium">Açılan ipuçları görünüyor</span>
+              <button id="recallResetMaskBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-amber-400/50 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">
+                Tekrar Gizle
+              </button>
+            </div>
+          </div>
+
+          <!-- Takıldığım Ayetlere Ekstra Tekrar -->
+          <div id="weakBoostBlock" class="hidden space-y-1.5">
+            <button id="weakBoostToggleBtn" type="button" class="w-full p-2.5 rounded-xl border border-rose-400/45 dark:border-rose-500/35 bg-rose-50/60 dark:bg-rose-950/25 hover:border-rose-500 transition text-left flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+                  <span id="weakBoostTitle">Takıldığım Ayetlere Ekstra Tekrar (0)</span>
+                </div>
+                <p id="weakBoostHint" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  İşaretli ayetler 1x yerine 3x okunur; diğer ayetler normal akışında kalır
+                </p>
+              </div>
+              <span id="weakBoostBadge" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 shrink-0">
+                Kapalı
+              </span>
+            </button>
+          </div>
 
           <!-- Görünüm & Oto-Kaydırma Seçenekleri -->
           <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-ivoryBorder/70 dark:border-nightBorder/70">
@@ -1266,6 +1383,13 @@
       lastScrollTimestamp: 0,
       showTranslit: true,
       showWordMeaning: true,
+      recallEnabled: false,
+      recallRevealedWordIds: new Set(),
+      recallRevealedVerseUids: new Set(),
+      weakWordsMap: {}, // { "1:6": [2, 3], ... } (verseKey -> sorted 1-based word.position[])
+      weakExtraRepeat: false,
+      focusedWordInfo: null, // { verseIdx, verseUid, verseKey, wordIdx, wordId, position }
+      inlineActionWord: null, // { verseIdx, verseUid, verseKey, wordIdx, wordId, position }
       isTransitioningVerse: false,
       activeLoadToken: 0,
       reciterLoadToken: 0,
@@ -1282,6 +1406,26 @@
       const savedKeepAwake = localStorage.getItem('kuranEzber_keepScreenAwake');
       if (savedKeepAwake === '0') {
         state.keepScreenAwake = false;
+      }
+      const savedRecallEnabled = localStorage.getItem('kuranEzber_recallEnabled');
+      if (savedRecallEnabled === '1') {
+        state.recallEnabled = true;
+      }
+      const savedWeakWords = JSON.parse(localStorage.getItem('kuranEzber_weakWords') || 'null');
+      if (savedWeakWords && typeof savedWeakWords === 'object' && !Array.isArray(savedWeakWords)) {
+        const cleaned = {};
+        Object.keys(savedWeakWords).forEach((vKey) => {
+          const arr = savedWeakWords[vKey];
+          if (Array.isArray(arr)) {
+            const nums = Array.from(new Set(arr.map((n) => Number(n)).filter((n) => Number.isInteger(n) && n > 0))).sort((a, b) => a - b);
+            if (nums.length > 0) cleaned[vKey] = nums;
+          }
+        });
+        state.weakWordsMap = cleaned;
+      }
+      const savedWeakExtraRepeat = localStorage.getItem('kuranEzber_weakExtraRepeat');
+      if (savedWeakExtraRepeat === '1') {
+        state.weakExtraRepeat = true;
       }
       const savedOttCfg = JSON.parse(localStorage.getItem('kuranEzber_ottomanConfig') || 'null');
       if (savedOttCfg && typeof savedOttCfg === 'object') {
@@ -1336,6 +1480,9 @@
       focusArabic: document.getElementById('focusArabic'),
       focusTranslit: document.getElementById('focusTranslit'),
       focusMeaning: document.getElementById('focusMeaning'),
+      focusWeakWordBtn: document.getElementById('focusWeakWordBtn'),
+      focusWeakWordDot: document.getElementById('focusWeakWordDot'),
+      focusWeakWordText: document.getElementById('focusWeakWordText'),
       audioScrubber: document.getElementById('audioScrubber'),
       timeElapsed: document.getElementById('timeElapsed'),
       chainStatusLabel: document.getElementById('chainStatusLabel'),
@@ -1358,6 +1505,15 @@
       pauseCountdownBadge: document.getElementById('pauseCountdownBadge'),
       chainModeToggleBtn: document.getElementById('chainModeToggleBtn'),
       chainModeBadge: document.getElementById('chainModeBadge'),
+      recallModeToggleBtn: document.getElementById('recallModeToggleBtn'),
+      recallModeBadge: document.getElementById('recallModeBadge'),
+      recallResetRow: document.getElementById('recallResetRow'),
+      recallResetMaskBtn: document.getElementById('recallResetMaskBtn'),
+      weakBoostBlock: document.getElementById('weakBoostBlock'),
+      weakBoostToggleBtn: document.getElementById('weakBoostToggleBtn'),
+      weakBoostTitle: document.getElementById('weakBoostTitle'),
+      weakBoostHint: document.getElementById('weakBoostHint'),
+      weakBoostBadge: document.getElementById('weakBoostBadge'),
       toggleIntroBasmalahBtn: document.getElementById('toggleIntroBasmalahBtn'),
       dotIntroBasmalah: document.getElementById('dotIntroBasmalah'),
       toggleAutoScrollBtn: document.getElementById('toggleAutoScrollBtn'),
@@ -1599,20 +1755,369 @@
     }
 
     function updateRepeatUI() {
-      const targetText = state.repeatTarget === 0 ? '∞' : String(state.repeatTarget);
+      const currentVerse = state.verses[state.currentVerseIdx];
+      const effectiveTarget = getEffectiveRepeatTargetForVerse(currentVerse);
+      const targetText = effectiveTarget === 0 ? '∞' : String(effectiveTarget);
+      const isBoosted = state.weakExtraRepeat && state.repeatTarget > 0 && verseHasWeakWords(currentVerse);
 
-      dom.repeatCounterBadge.textContent = `Ayet: ${state.repeatCounter} / ${targetText}`;
+      dom.repeatCounterBadge.textContent = isBoosted
+        ? `Ayet: ${state.repeatCounter} / ${targetText} (Ekstra)`
+        : `Ayet: ${state.repeatCounter} / ${targetText}`;
       dom.mobileRepeatBadge.textContent = `${state.repeatCounter}/${targetText}`;
 
-      const currentVerse = state.verses[state.currentVerseIdx];
       document.querySelectorAll('.verse-repeat-pill').forEach((el) => el.classList.add('hidden'));
       if (currentVerse) {
         const pill = document.getElementById(`verse-repeat-pill-${currentVerse.uid}`);
         if (pill) {
-          pill.textContent = `Tekrar: ${state.repeatCounter} / ${targetText}`;
+          pill.textContent = isBoosted
+            ? `Tekrar: ${state.repeatCounter} / ${targetText} (Ekstra)`
+            : `Tekrar: ${state.repeatCounter} / ${targetText}`;
           pill.classList.remove('hidden');
         }
       }
+    }
+
+    function saveRecallConfig() {
+      try {
+        localStorage.setItem('kuranEzber_recallEnabled', state.recallEnabled ? '1' : '0');
+      } catch (_) {}
+    }
+
+    function isWordMaskedByRecall(verse, word, wIdx) {
+      if (!state.recallEnabled || !verse || !word) return false;
+      if (wIdx === 0) return false; // İlk kelime her zaman açık
+      if (state.recallRevealedVerseUids.has(verse.uid)) return false;
+      if (state.recallRevealedWordIds.has(word.id)) return false;
+      return true;
+    }
+
+    function isVerseFullyRevealedInRecall(verse) {
+      if (!verse || verse.words.length <= 1) return true;
+      if (state.recallRevealedVerseUids.has(verse.uid)) return true;
+      for (let i = 1; i < verse.words.length; i++) {
+        if (!state.recallRevealedWordIds.has(verse.words[i].id)) return false;
+      }
+      return true;
+    }
+
+    function updateRecallResetRowUI() {
+      if (!dom.recallResetRow) return;
+      const hasRevealed = state.recallEnabled &&
+        (state.recallRevealedWordIds.size > 0 || state.recallRevealedVerseUids.size > 0);
+      dom.recallResetRow.classList.toggle('hidden', !hasRevealed);
+    }
+
+    function updateRecallToggleUI() {
+      if (!dom.recallModeBadge) return;
+      if (state.recallEnabled) {
+        dom.recallModeBadge.textContent = 'Açık';
+        dom.recallModeBadge.classList.remove('bg-slate-200', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-400');
+        dom.recallModeBadge.classList.add('bg-emeraldBrand', 'text-white');
+      } else {
+        dom.recallModeBadge.textContent = 'Kapalı';
+        dom.recallModeBadge.classList.add('bg-slate-200', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-400');
+        dom.recallModeBadge.classList.remove('bg-emeraldBrand', 'text-white');
+      }
+      updateRecallResetRowUI();
+    }
+
+    function resetRecallReveals() {
+      state.recallRevealedWordIds.clear();
+      state.recallRevealedVerseUids.clear();
+      updateRecallResetRowUI();
+    }
+
+    function syncWordChipRecallState(chip, verse, word, wIdx) {
+      if (!chip || !verse || !word) return;
+      const masked = isWordMaskedByRecall(verse, word, wIdx);
+      const peeked = state.recallEnabled && wIdx > 0 && !masked;
+      chip.classList.toggle('recall-masked', masked);
+      chip.classList.toggle('recall-peeked', peeked);
+      if (masked) {
+        chip.setAttribute('aria-label', 'Gizli kelime, görmek için dokunun');
+        chip.title = 'İpucu için dokunun';
+      } else {
+        chip.setAttribute('aria-label', word.arabic);
+        chip.title = 'Ayeti baştan dinle';
+      }
+    }
+
+    function syncVerseRecallToggleButton(verse) {
+      if (!verse) return;
+      const btn = document.getElementById(`verse-recall-btn-${verse.uid}`);
+      if (!btn) return;
+      const showBtn = state.recallEnabled && verse.words.length > 1;
+      btn.classList.toggle('hidden', !showBtn);
+      if (!showBtn) return;
+
+      const revealed = isVerseFullyRevealedInRecall(verse);
+      const labelEl = btn.querySelector('.verse-recall-btn-label');
+      if (labelEl) {
+        labelEl.textContent = revealed ? 'Gizle' : 'Göster';
+      }
+      btn.title = revealed ? 'Ayetin devamını tekrar gizle' : 'Ayetin tamamını göster';
+    }
+
+    function revealWordForRecall(wordId, verse) {
+      if (!state.recallEnabled || !wordId) return;
+      const wasRevealed = state.recallRevealedWordIds.has(wordId);
+      state.recallRevealedWordIds.add(wordId);
+      if (verse) {
+        const wIdx = verse.words.findIndex((w) => w.id === wordId);
+        const word = wIdx >= 0 ? verse.words[wIdx] : null;
+        const chip = document.getElementById(`word-chip-${wordId}`);
+        if (chip && word) {
+          syncWordChipRecallState(chip, verse, word, wIdx);
+        }
+        syncVerseRecallToggleButton(verse);
+      }
+      if (!wasRevealed) {
+        updateRecallResetRowUI();
+      }
+    }
+
+    function toggleVerseRecallVisibility(verse) {
+      if (!state.recallEnabled || !verse || verse.words.length <= 1) return;
+      const fullyRevealed = isVerseFullyRevealedInRecall(verse);
+      if (fullyRevealed) {
+        state.recallRevealedVerseUids.delete(verse.uid);
+        for (let i = 1; i < verse.words.length; i++) {
+          state.recallRevealedWordIds.delete(verse.words[i].id);
+        }
+      } else {
+        state.recallRevealedVerseUids.add(verse.uid);
+      }
+      verse.words.forEach((word, wIdx) => {
+        const chip = document.getElementById(`word-chip-${word.id}`);
+        syncWordChipRecallState(chip, verse, word, wIdx);
+      });
+      syncVerseRecallToggleButton(verse);
+      updateRecallResetRowUI();
+
+      const activeVerse = state.verses[state.currentVerseIdx];
+      if (!state.isPlayingIntro && activeVerse && activeVerse.uid === verse.uid) {
+        const activeWordIdx = state.activeWordId
+          ? Math.max(0, verse.words.findIndex((w) => w.id === state.activeWordId))
+          : 0;
+        updateFocusCardForVerse(verse, activeWordIdx);
+      }
+    }
+
+    function applyRecallStateToDOM() {
+      state.verses.forEach((verse) => {
+        verse.words.forEach((word, wIdx) => {
+          const chip = document.getElementById(`word-chip-${word.id}`);
+          syncWordChipRecallState(chip, verse, word, wIdx);
+        });
+        syncVerseRecallToggleButton(verse);
+      });
+      updateRecallResetRowUI();
+
+      if (!state.isPlayingIntro && state.verses[state.currentVerseIdx]) {
+        const activeVerse = state.verses[state.currentVerseIdx];
+        const activeWordIdx = state.activeWordId
+          ? Math.max(0, activeVerse.words.findIndex((w) => w.id === state.activeWordId))
+          : 0;
+        updateFocusCardForVerse(activeVerse, activeWordIdx);
+      }
+      syncInlineVerseWordActionBar();
+    }
+
+    function saveWeakWordsMap() {
+      try {
+        localStorage.setItem('kuranEzber_weakWords', JSON.stringify(state.weakWordsMap));
+      } catch (_) {}
+    }
+
+    function saveWeakExtraRepeatPreference() {
+      try {
+        localStorage.setItem('kuranEzber_weakExtraRepeat', state.weakExtraRepeat ? '1' : '0');
+      } catch (_) {}
+    }
+
+    function getWeakPositionsForVerse(verseKey) {
+      if (!verseKey || !state.weakWordsMap) return [];
+      const arr = state.weakWordsMap[verseKey];
+      return Array.isArray(arr) ? arr : [];
+    }
+
+    function isWordWeak(verseKey, position) {
+      return getWeakPositionsForVerse(verseKey).includes(Number(position));
+    }
+
+    function verseHasWeakWords(verse) {
+      return Boolean(verse && getWeakPositionsForVerse(verse.verseKey).length > 0);
+    }
+
+    function getWeakVerseIndicesInCurrentView() {
+      const indices = [];
+      for (let i = 0; i < state.verses.length; i++) {
+        if (verseHasWeakWords(state.verses[i])) indices.push(i);
+      }
+      return indices;
+    }
+
+    function getBoostedRepeatCount(baseTarget) {
+      if (baseTarget === 0) return 0; // Sonsuz (∞)
+      return baseTarget === 1 ? 3 : Math.min(100, baseTarget * 2);
+    }
+
+    function getEffectiveRepeatTargetForVerse(verse) {
+      if (state.repeatTarget === 0) return 0;
+      if (state.weakExtraRepeat && verseHasWeakWords(verse)) {
+        return getBoostedRepeatCount(state.repeatTarget);
+      }
+      return state.repeatTarget;
+    }
+
+    function updateFocusWeakWordButtonUI() {
+      if (!dom.focusWeakWordBtn) return;
+      const info = state.focusedWordInfo;
+      const verse = info ? state.verses[info.verseIdx] : null;
+      const word = verse ? verse.words[info.wordIdx] : null;
+      const canMark = !state.isPlayingIntro &&
+        Boolean(verse && word) &&
+        !isWordMaskedByRecall(verse, word, info.wordIdx);
+
+      dom.focusWeakWordBtn.classList.toggle('hidden', !canMark);
+      if (!canMark) return;
+
+      const marked = isWordWeak(verse.verseKey, word.position);
+      if (dom.focusWeakWordDot) {
+        dom.focusWeakWordDot.classList.toggle('hidden', !marked);
+      }
+      if (dom.focusWeakWordText) {
+        dom.focusWeakWordText.textContent = marked ? 'İşaretlendi • Kaldır' : 'Hatırlayamadım';
+      }
+      dom.focusWeakWordBtn.classList.toggle('bg-rose-600/90', marked);
+      dom.focusWeakWordBtn.classList.toggle('border-rose-300/70', marked);
+      dom.focusWeakWordBtn.classList.toggle('text-white', marked);
+      dom.focusWeakWordBtn.classList.toggle('bg-black/25', !marked);
+      dom.focusWeakWordBtn.classList.toggle('border-white/20', !marked);
+      dom.focusWeakWordBtn.classList.toggle('text-emerald-100', !marked);
+    }
+
+    function syncInlineVerseWordActionBar() {
+      document.querySelectorAll('.verse-word-action-bar').forEach((el) => {
+        el.classList.add('hidden');
+      });
+      const sel = state.inlineActionWord;
+      if (!sel) return;
+      const verse = state.verses[sel.verseIdx];
+      const word = verse && verse.words[sel.wordIdx];
+      if (!verse || !word) return;
+      if (isWordMaskedByRecall(verse, word, sel.wordIdx)) return;
+
+      const bar = document.getElementById(`verse-word-action-${verse.uid}`);
+      if (!bar) return;
+
+      const arEl = bar.querySelector('.verse-action-arabic');
+      const meaningEl = bar.querySelector('.verse-action-meaning');
+      const btn = bar.querySelector('.verse-mark-weak-btn');
+      if (arEl) arEl.textContent = word.arabic;
+      if (meaningEl) meaningEl.textContent = word.meaning || word.translit || '';
+
+      const marked = isWordWeak(verse.verseKey, word.position);
+      if (btn) {
+        btn.textContent = marked ? '✓ İşaretlendi (Kaldır)' : 'Hatırlayamadım';
+        btn.className = marked
+          ? 'verse-mark-weak-btn px-3 py-1 rounded-lg text-xs font-semibold border border-rose-500 bg-rose-600 hover:bg-rose-700 text-white transition inline-flex items-center gap-1.5'
+          : 'verse-mark-weak-btn px-3 py-1 rounded-lg text-xs font-semibold border border-rose-400/60 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-200 transition inline-flex items-center gap-1.5';
+      }
+      bar.classList.remove('hidden');
+    }
+
+    function setInlineWordAction(verse, word, vIdx, wIdx) {
+      if (!verse || !word) {
+        state.inlineActionWord = null;
+      } else {
+        state.inlineActionWord = {
+          verseIdx: vIdx,
+          verseUid: verse.uid,
+          verseKey: verse.verseKey,
+          wordIdx: wIdx,
+          wordId: word.id,
+          position: word.position
+        };
+      }
+      syncInlineVerseWordActionBar();
+    }
+
+    function toggleWeakWord(verseKey, position) {
+      const pos = Number(position);
+      if (!verseKey || !Number.isInteger(pos) || pos <= 0) return;
+      const existing = getWeakPositionsForVerse(verseKey);
+      const next = existing.includes(pos)
+        ? existing.filter((p) => p !== pos)
+        : [...existing, pos].sort((a, b) => a - b);
+
+      if (next.length > 0) {
+        state.weakWordsMap[verseKey] = next;
+      } else {
+        delete state.weakWordsMap[verseKey];
+      }
+      saveWeakWordsMap();
+      applyWeakWordsAndBoostToDOM();
+    }
+
+    function clearWeakWordsForVerse(verseKey) {
+      if (!verseKey || !state.weakWordsMap[verseKey]) return;
+      delete state.weakWordsMap[verseKey];
+      saveWeakWordsMap();
+      applyWeakWordsAndBoostToDOM();
+    }
+
+    function applyWeakWordsAndBoostToDOM() {
+      const weakCount = getWeakVerseIndicesInCurrentView().length;
+
+      if (dom.weakBoostBlock) {
+        dom.weakBoostBlock.classList.toggle('hidden', weakCount === 0);
+      }
+      if (dom.weakBoostTitle) {
+        dom.weakBoostTitle.textContent = `Takıldığım Ayetlere Ekstra Tekrar (${weakCount})`;
+      }
+      if (dom.weakBoostHint) {
+        if (state.repeatTarget === 0) {
+          dom.weakBoostHint.textContent = 'Sonsuz tekrar (∞) açıkken tüm ayetler durmadan tekrarlanır';
+        } else {
+          const boosted = getBoostedRepeatCount(state.repeatTarget);
+          dom.weakBoostHint.textContent = `İşaretli ayetler ${state.repeatTarget}x yerine ${boosted}x okunur; tüm ayetler sırayla kalır`;
+        }
+      }
+      if (dom.weakBoostBadge) {
+        if (state.weakExtraRepeat) {
+          dom.weakBoostBadge.textContent = 'Açık';
+          dom.weakBoostBadge.classList.remove('bg-slate-200', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-400');
+          dom.weakBoostBadge.classList.add('bg-rose-600', 'text-white');
+        } else {
+          dom.weakBoostBadge.textContent = 'Kapalı';
+          dom.weakBoostBadge.classList.add('bg-slate-200', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-400');
+          dom.weakBoostBadge.classList.remove('bg-rose-600', 'text-white');
+        }
+      }
+
+      state.verses.forEach((verse) => {
+        const weakPositions = getWeakPositionsForVerse(verse.verseKey);
+        const verseWeakCount = weakPositions.length;
+
+        verse.words.forEach((word) => {
+          const chip = document.getElementById(`word-chip-${word.id}`);
+          if (chip) {
+            chip.classList.toggle('weak-word', weakPositions.includes(Number(word.position)));
+          }
+        });
+
+        const badge = document.getElementById(`verse-weak-badge-${verse.uid}`);
+        if (badge) {
+          badge.classList.toggle('hidden', verseWeakCount === 0);
+          const countEl = badge.querySelector('.verse-weak-count');
+          if (countEl) countEl.textContent = `Takıldım: ${verseWeakCount}`;
+        }
+      });
+
+      updateRepeatUI();
+      syncInlineVerseWordActionBar();
+      updateFocusWeakWordButtonUI();
     }
 
     function formatVerseShortLabel(verse) {
@@ -2230,7 +2735,7 @@
         state.repeatCounter = 1;
 
         renderVersesList();
-        updateFocusCardForVerse(state.verses[0], 0);
+        updateFocusCardForVerse(state.verses[state.currentVerseIdx] || state.verses[0], 0);
         updateRepeatUI();
         updateChainStatusText();
 
@@ -2384,7 +2889,7 @@
         state.repeatCounter = 1;
 
         renderVersesList();
-        updateFocusCardForVerse(state.verses[0], 0);
+        updateFocusCardForVerse(state.verses[state.currentVerseIdx] || state.verses[0], 0);
         updateRepeatUI();
         updateChainStatusText();
 
@@ -2466,7 +2971,7 @@
         state.repeatCounter = 1;
 
         renderVersesList();
-        updateFocusCardForVerse(state.verses[0], 0);
+        updateFocusCardForVerse(state.verses[state.currentVerseIdx] || state.verses[0], 0);
         updateRepeatUI();
         updateChainStatusText();
 
@@ -2504,6 +3009,8 @@
     }
 
     function renderVersesList() {
+      resetRecallReveals();
+      state.inlineActionWord = null;
       dom.versesListContainer.innerHTML = '';
 
       state.verses.forEach((verse, vIdx) => {
@@ -2572,8 +3079,19 @@
             <span id="verse-repeat-pill-${verse.uid}" class="verse-repeat-pill hidden px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 font-mono text-[11px] font-semibold">
               Tekrar: 1 / 1
             </span>
+            <button id="verse-weak-badge-${verse.uid}" type="button" data-clear-weak-verse="${verse.verseKey}" class="verse-weak-badge hidden px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-200 border border-rose-300/60 dark:border-rose-700/60 text-[11px] font-semibold hover:bg-rose-200 dark:hover:bg-rose-900/70 transition inline-flex items-center gap-1" title="Bu ayetteki takıldım işaretlerini temizle">
+              <span class="verse-weak-count">Takıldım: 0</span>
+              <span aria-hidden="true">×</span>
+            </button>
           </div>
           <div class="flex items-center gap-1.5">
+            <button id="verse-recall-btn-${verse.uid}" type="button" data-recall-verse-idx="${vIdx}" class="verse-recall-toggle-btn hidden px-2.5 py-1 rounded-lg text-xs font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-400/40 hover:border-amber-500 transition flex items-center gap-1" title="Ayetin tamamını göster">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span class="verse-recall-btn-label">Göster</span>
+            </button>
             <button type="button" data-play-idx="${vIdx}" class="verse-play-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-emeraldBrand dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition flex items-center gap-1">
               <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               <span>Dinle</span>
@@ -2620,6 +3138,16 @@
           }
 
           btn.addEventListener('click', () => {
+            // Aktif Hatırlama modunda gizli kelimeye ilk dokunuş: sesi başlatmadan ipucu aç
+            if (isWordMaskedByRecall(verse, word, wIdx)) {
+              revealWordForRecall(word.id, verse);
+              updateFocusCardForVerse(verse, wIdx);
+              setInlineWordAction(verse, word, vIdx, wIdx);
+              return;
+            }
+
+            setInlineWordAction(verse, word, vIdx, wIdx);
+            unlockBackgroundKeepAlive();
             clearPauseTimer();
             state.pausedPendingAction = null;
             state.isPausedMidSession = false;
@@ -2636,7 +3164,7 @@
             state.chainPhase = 'drill';
             state.repeatCounter = 1;
             updateRepeatUI();
-            playVerse(vIdx, word.relStart, wIdx);
+            playVerse(vIdx, 0, 0);
           });
 
           wordsWrap.appendChild(btn);
@@ -2648,6 +3176,19 @@
         wordsWrap.appendChild(endBadgeWrap);
 
         card.appendChild(wordsWrap);
+
+        const wordActionBar = document.createElement('div');
+        wordActionBar.id = `verse-word-action-${verse.uid}`;
+        wordActionBar.className = 'verse-word-action-bar hidden mt-3 pt-2.5 border-t border-dashed border-ivoryBorder dark:border-nightBorder flex flex-wrap items-center justify-between gap-2';
+        wordActionBar.innerHTML = `
+          <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 min-w-0">
+            <span class="text-[11px] text-slate-400 shrink-0">Seçili kelime:</span>
+            <span class="verse-action-arabic mushaf-arabic text-lg text-slate-900 dark:text-white leading-none" dir="rtl"></span>
+            <span class="verse-action-meaning text-[11px] text-slate-500 dark:text-slate-400 truncate"></span>
+          </div>
+          <button type="button" class="verse-mark-weak-btn px-3 py-1 rounded-lg text-xs font-semibold border transition inline-flex items-center gap-1.5">Hatırlayamadım</button>
+        `;
+        card.appendChild(wordActionBar);
 
         const mealBox = document.createElement('div');
         mealBox.className = 'mt-4 pt-3 border-t border-ivoryBorder/70 dark:border-nightBorder/70 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex items-start gap-2';
@@ -2736,6 +3277,33 @@
           startVerseOrBasmalah(idx, true);
         });
       });
+
+      document.querySelectorAll('.verse-recall-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.recallVerseIdx);
+          const v = state.verses[idx];
+          if (!v) return;
+          toggleVerseRecallVisibility(v);
+        });
+      });
+
+      document.querySelectorAll('.verse-weak-badge').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const vKey = btn.dataset.clearWeakVerse;
+          if (vKey) clearWeakWordsForVerse(vKey);
+        });
+      });
+
+      document.querySelectorAll('.verse-mark-weak-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sel = state.inlineActionWord;
+          if (!sel) return;
+          toggleWeakWord(sel.verseKey, sel.position);
+        });
+      });
+
+      applyRecallStateToDOM();
+      applyWeakWordsAndBoostToDOM();
     }
 
     /**
@@ -3143,6 +3711,7 @@
       dom.activeAyahPill.textContent = meta.pill;
       dom.mobileAyahBadge.textContent = meta.pill;
       dom.mobileFocusWord.textContent = 'Bismillâhirrahmânirrahîm';
+      updateFocusWeakWordButtonUI();
       updateChainStatusText();
       dom.surahHeaderBanner.classList.add('ring-2', 'ring-amber-400/70', 'border-amber-400');
 
@@ -3189,16 +3758,37 @@
 
     function updateFocusCardForVerse(verse, wordIdx = 0) {
       if (!verse) return;
-      const word = verse.words[wordIdx] || verse.words[0];
+      const verseIdx = state.verses.indexOf(verse);
+      const effectiveWordIdx = verse.words[wordIdx] ? wordIdx : 0;
+      const word = verse.words[effectiveWordIdx];
       dom.activeAyahPill.textContent = verse.verseKey;
       dom.mobileAyahBadge.textContent = verse.verseKey;
 
       if (word) {
-        dom.focusArabic.textContent = word.arabic;
-        dom.focusTranslit.textContent = word.translit || '';
-        dom.focusMeaning.textContent = word.meaning || 'Tam anlamı aşağıda Diyanet Mealinde';
-        dom.mobileFocusWord.textContent = word.meaning || word.translit || word.arabic;
+        state.focusedWordInfo = verseIdx >= 0 ? {
+          verseIdx,
+          verseUid: verse.uid,
+          verseKey: verse.verseKey,
+          wordIdx: effectiveWordIdx,
+          wordId: word.id,
+          position: word.position
+        } : null;
+
+        if (isWordMaskedByRecall(verse, word, effectiveWordIdx)) {
+          dom.focusArabic.textContent = '• • •';
+          dom.focusTranslit.textContent = 'Aktif Hatırlama — Gizli Kelime';
+          dom.focusMeaning.textContent = 'Okununca veya dokununca açılır';
+          dom.mobileFocusWord.textContent = 'Ezber Testi (Gizli)';
+        } else {
+          dom.focusArabic.textContent = word.arabic;
+          dom.focusTranslit.textContent = word.translit || '';
+          dom.focusMeaning.textContent = word.meaning || 'Tam anlamı aşağıda Diyanet Mealinde';
+          dom.mobileFocusWord.textContent = word.meaning || word.translit || word.arabic;
+        }
+      } else {
+        state.focusedWordInfo = null;
       }
+      updateFocusWeakWordButtonUI();
 
       document.querySelectorAll('.verse-card').forEach((c) => {
         c.classList.remove('ring-2', 'ring-emeraldBrand/45');
@@ -3215,6 +3805,26 @@
       clearAllActiveWordHighlights();
       state.activeWordId = word.id;
 
+      const verseIdx = verse ? state.verses.indexOf(verse) : -1;
+      const wIdx = verse ? verse.words.findIndex((w) => w.id === word.id) : -1;
+
+      if (state.recallEnabled && verse) {
+        if (wIdx > 0 && isWordMaskedByRecall(verse, word, wIdx)) {
+          revealWordForRecall(word.id, verse);
+        }
+      }
+
+      if (verse && verseIdx >= 0 && wIdx >= 0) {
+        state.focusedWordInfo = {
+          verseIdx,
+          verseUid: verse.uid,
+          verseKey: verse.verseKey,
+          wordIdx: wIdx,
+          wordId: word.id,
+          position: word.position
+        };
+      }
+
       const chip = document.getElementById(`word-chip-${word.id}`);
       if (chip) {
         chip.classList.add('active-word');
@@ -3227,6 +3837,7 @@
       dom.focusTranslit.textContent = word.translit || '';
       dom.focusMeaning.textContent = word.meaning || 'Tam anlamı aşağıda Diyanet Mealinde';
       dom.mobileFocusWord.textContent = word.meaning || word.translit || word.arabic;
+      updateFocusWeakWordButtonUI();
     }
 
     function preloadNextVerseAudio(nextIdx) {
@@ -3488,9 +4099,11 @@
         return;
       }
 
+      const effectiveRepeatTarget = getEffectiveRepeatTargetForVerse(currentVerse);
+
       if (state.chainMode) {
         if (state.chainPhase === 'drill') {
-          if (state.repeatTarget === 0 || state.repeatCounter < state.repeatTarget) {
+          if (effectiveRepeatTarget === 0 || state.repeatCounter < effectiveRepeatTarget) {
             state.repeatCounter += 1;
             updateRepeatUI();
             scheduleNextAction(() => playVerse(state.currentVerseIdx, 0));
@@ -3534,8 +4147,8 @@
         return;
       }
 
-      // Normal akış veya ayet tekrarı
-      if (state.repeatTarget === 0 || state.repeatCounter < state.repeatTarget) {
+      // Normal akış veya ayet tekrarı (işaretli ayette ekstra tekrar dahil)
+      if (effectiveRepeatTarget === 0 || state.repeatCounter < effectiveRepeatTarget) {
         state.repeatCounter += 1;
         updateRepeatUI();
         scheduleNextAction(() => playVerse(state.currentVerseIdx, 0));
@@ -3700,6 +4313,7 @@
       });
 
       updateRepeatUI();
+      applyWeakWordsAndBoostToDOM();
     }
 
     function startPlaybackFromRangeStart() {
@@ -4178,6 +4792,40 @@
       updateChainStatusText();
     });
 
+    if (dom.recallModeToggleBtn) {
+      dom.recallModeToggleBtn.addEventListener('click', () => {
+        state.recallEnabled = !state.recallEnabled;
+        resetRecallReveals();
+        saveRecallConfig();
+        updateRecallToggleUI();
+        applyRecallStateToDOM();
+      });
+    }
+
+    if (dom.recallResetMaskBtn) {
+      dom.recallResetMaskBtn.addEventListener('click', () => {
+        state.inlineActionWord = null;
+        resetRecallReveals();
+        applyRecallStateToDOM();
+      });
+    }
+
+    if (dom.focusWeakWordBtn) {
+      dom.focusWeakWordBtn.addEventListener('click', () => {
+        const info = state.focusedWordInfo;
+        if (!info) return;
+        toggleWeakWord(info.verseKey, info.position);
+      });
+    }
+
+    if (dom.weakBoostToggleBtn) {
+      dom.weakBoostToggleBtn.addEventListener('click', () => {
+        state.weakExtraRepeat = !state.weakExtraRepeat;
+        saveWeakExtraRepeatPreference();
+        applyWeakWordsAndBoostToDOM();
+      });
+    }
+
     dom.toggleIntroBasmalahBtn.addEventListener('click', () => {
       state.playIntroBasmalah = !state.playIntroBasmalah;
       dom.dotIntroBasmalah.classList.toggle('bg-emerald-500', state.playIntroBasmalah);
@@ -4293,6 +4941,7 @@
     populateOttomanSelects();
     updateEndActionUI();
     updateWakeLockToggleUI();
+    updateRecallToggleUI();
     initMediaSession();
     updateSurahPickerButtonLabel();
     loadSurahData(1);
