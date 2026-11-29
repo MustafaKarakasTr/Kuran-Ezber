@@ -1197,6 +1197,75 @@
       return cleaned;
     }
 
+    function tokenizeSimpleArabicPreservingMarks(arabicText) {
+      if (!arabicText) return [];
+      const rawToks = arabicText.trim().split(/\s+/).filter(Boolean);
+      const out = [];
+      let pendingPrefix = '';
+      for (const tok of rawToks) {
+        if (tok === '۞') {
+          pendingPrefix = pendingPrefix ? `${pendingPrefix} ${tok}` : tok;
+          continue;
+        }
+        if (!normalizeArabicKey(tok)) {
+          // Vakıf / secde gibi tek başına duran işaretleri önceki kelimeye bağla
+          if (out.length > 0) {
+            out[out.length - 1] = `${out[out.length - 1]} ${tok}`;
+          }
+          continue;
+        }
+        if (pendingPrefix) {
+          out.push(`${pendingPrefix} ${tok}`);
+          pendingPrefix = '';
+        } else {
+          out.push(tok);
+        }
+      }
+      return out;
+    }
+
+    function alignSimpleTokensToQcomWords(simpleTokens, actualWords) {
+      const n = actualWords.length;
+      const m = simpleTokens.length;
+      if (!n || !m) return null;
+      if (m === n) return simpleTokens;
+
+      const stripAlif = (s) => s.replace(/ا/g, '');
+      const aligned = [];
+      let j = 0;
+
+      for (let i = 0; i < n; i++) {
+        if (j >= m) return null;
+        const qNorm = normalizeArabicKey(actualWords[i].text_uthmani || '');
+        const sNorm = normalizeArabicKey(simpleTokens[j]);
+
+        if (sNorm === qNorm) {
+          aligned.push(simpleTokens[j]);
+          j += 1;
+        } else if (
+          j + 1 < m &&
+          (
+            normalizeArabicKey(simpleTokens[j] + simpleTokens[j + 1]) === qNorm ||
+            stripAlif(normalizeArabicKey(simpleTokens[j] + simpleTokens[j + 1])) === stripAlif(qNorm)
+          )
+        ) {
+          // Örn. İmlâî'de "يَا أَيُّهَا" (2 parça) -> Quran.com'da "يَـٰٓأَيُّهَا" (1 parça)
+          aligned.push(`${simpleTokens[j]} ${simpleTokens[j + 1]}`);
+          j += 2;
+        } else if ((m - j) === (n - i)) {
+          aligned.push(simpleTokens[j]);
+          j += 1;
+        } else if (j + 1 < m && (m - (j + 2)) === (n - (i + 1))) {
+          aligned.push(`${simpleTokens[j]} ${simpleTokens[j + 1]}`);
+          j += 2;
+        } else {
+          return null;
+        }
+      }
+
+      return j === m ? aligned : null;
+    }
+
     function lookupVerifiedTurkishMeaning(arabicWord, apiTranslationObj) {
       if (
         apiTranslationObj &&
@@ -2775,11 +2844,15 @@
       const cleanArabicText = stripLeadingBasmalahIfNeeded(arAyah.text || '', surahNum, numInSurah);
 
       let words = [];
+      const simpleTokens = tokenizeSimpleArabicPreservingMarks(cleanArabicText);
       if (qVerse && Array.isArray(qVerse.words)) {
         const actualWords = qVerse.words.filter((w) => w.char_type_name === 'word');
         const resolvedMeanings = resolveTurkishWordMeanings(actualWords);
+        const alignedSimpleTokens = alignSimpleTokensToQcomWords(simpleTokens, actualWords);
         words = actualWords.map((w, wIdx) => {
-          const arWord = w.text_uthmani || '';
+          const arWord = (alignedSimpleTokens && alignedSimpleTokens[wIdx])
+            ? alignedSimpleTokens[wIdx]
+            : (w.text_uthmani || '');
           const rawTr = w.transliteration && w.transliteration.text ? w.transliteration.text : '';
           const trWord = toTurkishTransliteration(rawTr, arWord);
           const meWord = resolvedMeanings[wIdx] || '';
@@ -2799,7 +2872,9 @@
       }
 
       if (words.length === 0) {
-        const splitTokens = cleanArabicText.split(/\s+/).filter(Boolean);
+        const splitTokens = simpleTokens.length > 0
+          ? simpleTokens
+          : cleanArabicText.split(/\s+/).filter(Boolean);
         words = splitTokens.map((tok, wIdx) => ({
           id: `${uid}-${wIdx + 1}`,
           position: wIdx + 1,
@@ -2939,7 +3014,7 @@
 
       try {
         const [alquranRes, qcomWordsRes] = await Promise.all([
-          fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${clampedSurah}/editions/quran-uthmani,tr.diyanet`, 11000).catch(() => null),
+          fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${clampedSurah}/editions/quran-simple,tr.diyanet`, 11000).catch(() => null),
           fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_chapter/${clampedSurah}?language=tr&words=true&translations=77&fields=text_uthmani,page_number,juz_number&word_fields=text_uthmani,transliteration&per_page=300`, 11000).catch(() => null)
         ]);
 
@@ -3020,7 +3095,7 @@
       }
 
       const [arPageRes, trPageRes, qcomPageRes] = await Promise.all([
-        fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`, 11000).catch(() => null),
+        fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/quran-simple`, 11000).catch(() => null),
         fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/tr.diyanet`, 11000).catch(() => null),
         fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_page/${p}?language=tr&words=true&translations=77&fields=text_uthmani,page_number,juz_number&word_fields=text_uthmani,transliteration&per_page=50`, 11000).catch(() => null)
       ]);
