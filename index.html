@@ -7,40 +7,19 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Kur'an Ezber & Kelime Takip Motoru</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Amiri Quran, Scheherazade New & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            arabic: ['"Amiri Quran"', '"Scheherazade New"', '"Amiri"', 'serif'],
-          },
-          colors: {
-            ivoryBg: '#faf7f0',
-            ivoryCard: '#ffffff',
-            ivoryBorder: '#e6dfd1',
-            emeraldBrand: '#065f46',
-            goldBrand: '#b45309',
-            nightBg: '#091512',
-            nightCard: '#0f211c',
-            nightBorder: '#1b3830',
-          }
-        }
-      }
-    };
     try {
       if (localStorage.getItem('kuranEzber_theme') === 'dark') {
         document.documentElement.classList.add('dark');
       }
     } catch (_) {}
   </script>
+  <!-- Gömülü Derlenmiş Tailwind CSS (Harici CDN bağımlılığı olmadan tüm tarayıcılarda çalışır) -->
+  <style id="tailwind-compiled">*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Plus Jakarta Sans", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-x-0{left:0px;right:0px}.bottom-0{bottom:0px}.left-0{left:0px}.left-3{left:0.75rem}.right-2\.5{right:0.625rem}.top-0{top:0px}.top-1\/2{top:50%}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-8{height:2rem}.max-h-72{max-height:18rem}.min-h-\[4\.2rem\]{min-height:4.2rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-2{width:0.5rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-\[min\(94vw\2c 410px\)\]{width:min(94vw,410px)}.w-full{width:100%}.min-w-0{min-width:0px}.min-w-\[195px\]{min-width:195px}.min-w-\[220px\]{min-width:220px}.min-w-\[4\.6rem\]{min-width:4.6rem}.max-w-7xl{max-width:80rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.scroll-mt-24{scroll-margin-top:6rem}.appearance-none{-webkit-appearance:none;appearance:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-10{grid-template-columns:repeat(10, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-6{gap:1.5rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-ivoryBorder\/60 > :not([hidden]) ~ :not([hidden]){border-color:rgb(230 223 209 / 0.6)}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-amber-400\/25{border-color:rgb(251 191 36 / 0.25)}.border-amber-400\/40{border-color:rgb(251 191 36 / 0.4)}.border-amber-400\/50{border-color:rgb(251 191 36 / 0.5)}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-amber-500\/35{border-color:rgb(245 158 11 / 0.35)}.border-amber-500\/50{border-color:rgb(245 158 11 / 0.5)}.border-amber-600{--tw-border-opacity:1;border-color:rgb(217 119 6 / var(--tw-border-opacity, 1))}.border-emeraldBrand{--tw-border-opacity:1;border-color:rgb(6 95 70 / var(--tw-border-opacity, 1))}.border-emeraldBrand\/20{border-color:rgb(6 95 70 / 0.2)}.border-emeraldBrand\/25{border-color:rgb(6 95 70 / 0.25)}.border-emeraldBrand\/30{border-color:rgb(6 95 70 / 0.3)}.border-emeraldBrand\/35{border-color:rgb(6 95 70 / 0.35)}.border-ivoryBorder{--tw-border-opacity:1;border-color:rgb(230 223 209 / var(--tw-border-opacity, 1))}.border-ivoryBorder\/60{border-color:rgb(230 223 209 / 0.6)}.border-ivoryBorder\/70{border-color:rgb(230 223 209 / 0.7)}.border-ivoryBorder\/80{border-color:rgb(230 223 209 / 0.8)}.border-ivoryBorder\/90{border-color:rgb(230 223 209 / 0.9)}.border-rose-300\/60{border-color:rgb(253 164 175 / 0.6)}.border-rose-300\/70{border-color:rgb(253 164 175 / 0.7)}.border-rose-400\/45{border-color:rgb(251 113 133 / 0.45)}.border-rose-400\/60{border-color:rgb(251 113 133 / 0.6)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-t-transparent{border-top-color:transparent}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-black\/25{background-color:rgb(0 0 0 / 0.25)}.bg-black\/30{background-color:rgb(0 0 0 / 0.3)}.bg-emerald-100\/80{background-color:rgb(209 250 229 / 0.8)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/70{background-color:rgb(236 253 245 / 0.7)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emeraldBrand{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.bg-ivoryBg{--tw-bg-opacity:1;background-color:rgb(250 247 240 / var(--tw-bg-opacity, 1))}.bg-ivoryBg\/50{background-color:rgb(250 247 240 / 0.5)}.bg-ivoryBg\/70{background-color:rgb(250 247 240 / 0.7)}.bg-ivoryBg\/90{background-color:rgb(250 247 240 / 0.9)}.bg-ivoryCard{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-ivoryCard\/80{background-color:rgb(255 255 255 / 0.8)}.bg-ivoryCard\/95{background-color:rgb(255 255 255 / 0.95)}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-400{--tw-bg-opacity:1;background-color:rgb(251 113 133 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-50\/60{background-color:rgb(255 241 242 / 0.6)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-rose-600\/90{background-color:rgb(225 29 72 / 0.9)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-amber-50\/90{--tw-gradient-from:rgb(255 251 235 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 251 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-500\/15{--tw-gradient-from:rgb(245 158 11 / 0.15) var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-50\/90{--tw-gradient-from:rgb(236 253 245 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-500\/10{--tw-gradient-from:rgb(16 185 129 / 0.1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emeraldBrand{--tw-gradient-from:#065f46 var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 95 70 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-amber-50\/90{--tw-gradient-to:rgb(255 251 235 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(255 251 235 / 0.9) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-emerald-50\/70{--tw-gradient-to:rgb(236 253 245 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(236 253 245 / 0.7) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-emerald-900{--tw-gradient-to:rgb(6 78 59 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #064e3b var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-ivoryCard{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #ffffff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-50\/80{--tw-gradient-to:rgb(255 251 235 / 0.8) var(--tw-gradient-to-position)}.to-emerald-50\/60{--tw-gradient-to:rgb(236 253 245 / 0.6) var(--tw-gradient-to-position)}.to-emerald-900{--tw-gradient-to:#064e3b var(--tw-gradient-to-position)}.to-ivoryCard{--tw-gradient-to:#ffffff var(--tw-gradient-to-position)}.to-teal-950{--tw-gradient-to:#042f2e var(--tw-gradient-to-position)}.p-0\.5{padding:0.125rem}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-8{padding:2rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-24{padding-bottom:6rem}.pb-3{padding-bottom:0.75rem}.pl-9{padding-left:2.25rem}.pr-8{padding-right:2rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-2\.5{padding-top:0.625rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-arabic{font-family:"Amiri Quran", "Scheherazade New", "Amiri", serif}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-sans{font-family:"Plus Jakarta Sans", sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-200\/80{color:rgb(167 243 208 / 0.8)}.text-emeraldBrand{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emeraldBrand\/90{color:rgb(6 95 70 / 0.9)}.text-goldBrand{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.accent-amber-400{accent-color:#fbbf24}.opacity-50{opacity:0.5}.opacity-60{opacity:0.6}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-6px_20px_-6px_rgba\(0\2c 0\2c 0\2c 0\.12\)\]{--tw-shadow:0 -6px 20px -6px rgba(0,0,0,0.12);--tw-shadow-colored:0 -6px 20px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-amber-400\/60{--tw-ring-color:rgb(251 191 36 / 0.6)}.ring-amber-400\/70{--tw-ring-color:rgb(251 191 36 / 0.7)}.ring-emeraldBrand\/45{--tw-ring-color:rgb(6 95 70 / 0.45)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.selection\:bg-emerald-200 *::selection{--tw-bg-opacity:1;background-color:rgb(167 243 208 / var(--tw-bg-opacity, 1))}.selection\:text-emerald-950 *::selection{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.selection\:bg-emerald-200::selection{--tw-bg-opacity:1;background-color:rgb(167 243 208 / var(--tw-bg-opacity, 1))}.selection\:text-emerald-950::selection{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.hover\:border-amber-500:hover{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.hover\:border-emeraldBrand:hover{--tw-border-opacity:1;border-color:rgb(6 95 70 / var(--tw-border-opacity, 1))}.hover\:border-emeraldBrand\/60:hover{border-color:rgb(6 95 70 / 0.6)}.hover\:border-goldBrand:hover{--tw-border-opacity:1;border-color:rgb(180 83 9 / var(--tw-border-opacity, 1))}.hover\:border-rose-300\/60:hover{border-color:rgb(253 164 175 / 0.6)}.hover\:border-rose-500:hover{--tw-border-opacity:1;border-color:rgb(244 63 94 / var(--tw-border-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-800:hover{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.hover\:bg-ivoryCard:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-200:hover{--tw-bg-opacity:1;background-color:rgb(254 205 211 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-600\/80:hover{background-color:rgb(225 29 72 / 0.8)}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:text-amber-950:hover{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.focus\:border-emeraldBrand:focus{--tw-border-opacity:1;border-color:rgb(6 95 70 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-40:disabled{opacity:0.4}.dark\:block:is(.dark *){display:block}.dark\:hidden:is(.dark *){display:none}.dark\:divide-nightBorder\/60:is(.dark *) > :not([hidden]) ~ :not([hidden]){border-color:rgb(27 56 48 / 0.6)}.dark\:border-amber-400\/25:is(.dark *){border-color:rgb(251 191 36 / 0.25)}.dark\:border-emerald-500\/25:is(.dark *){border-color:rgb(16 185 129 / 0.25)}.dark\:border-nightBorder:is(.dark *){--tw-border-opacity:1;border-color:rgb(27 56 48 / var(--tw-border-opacity, 1))}.dark\:border-nightBorder\/60:is(.dark *){border-color:rgb(27 56 48 / 0.6)}.dark\:border-nightBorder\/70:is(.dark *){border-color:rgb(27 56 48 / 0.7)}.dark\:border-nightBorder\/80:is(.dark *){border-color:rgb(27 56 48 / 0.8)}.dark\:border-rose-500\/35:is(.dark *){border-color:rgb(244 63 94 / 0.35)}.dark\:border-rose-700\/60:is(.dark *){border-color:rgb(190 18 60 / 0.6)}.dark\:bg-amber-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(69 26 3 / var(--tw-bg-opacity, 1))}.dark\:bg-amber-950\/50:is(.dark *){background-color:rgb(69 26 3 / 0.5)}.dark\:bg-amber-950\/60:is(.dark *){background-color:rgb(69 26 3 / 0.6)}.dark\:bg-emerald-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(2 44 34 / var(--tw-bg-opacity, 1))}.dark\:bg-emerald-950\/60:is(.dark *){background-color:rgb(2 44 34 / 0.6)}.dark\:bg-emerald-950\/80:is(.dark *){background-color:rgb(2 44 34 / 0.8)}.dark\:bg-nightBg:is(.dark *){--tw-bg-opacity:1;background-color:rgb(9 21 18 / var(--tw-bg-opacity, 1))}.dark\:bg-nightBg\/50:is(.dark *){background-color:rgb(9 21 18 / 0.5)}.dark\:bg-nightBg\/70:is(.dark *){background-color:rgb(9 21 18 / 0.7)}.dark\:bg-nightBg\/90:is(.dark *){background-color:rgb(9 21 18 / 0.9)}.dark\:bg-nightCard:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 33 28 / var(--tw-bg-opacity, 1))}.dark\:bg-nightCard\/80:is(.dark *){background-color:rgb(15 33 28 / 0.8)}.dark\:bg-nightCard\/95:is(.dark *){background-color:rgb(15 33 28 / 0.95)}.dark\:bg-rose-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(76 5 25 / var(--tw-bg-opacity, 1))}.dark\:bg-rose-950\/25:is(.dark *){background-color:rgb(76 5 25 / 0.25)}.dark\:bg-rose-950\/50:is(.dark *){background-color:rgb(76 5 25 / 0.5)}.dark\:bg-slate-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\:from-amber-500\/20:is(.dark *){--tw-gradient-from:rgb(245 158 11 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.dark\:from-amber-950\/30:is(.dark *){--tw-gradient-from:rgb(69 26 3 / 0.3) var(--tw-gradient-from-position);--tw-gradient-to:rgb(69 26 3 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.dark\:from-emerald-900\/30:is(.dark *){--tw-gradient-from:rgb(6 78 59 / 0.3) var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 78 59 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.dark\:from-emerald-950\/50:is(.dark *){--tw-gradient-from:rgb(2 44 34 / 0.5) var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 44 34 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.dark\:via-nightCard:is(.dark *){--tw-gradient-to:rgb(15 33 28 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f211c var(--tw-gradient-via-position), var(--tw-gradient-to)}.dark\:to-amber-950\/30:is(.dark *){--tw-gradient-to:rgb(69 26 3 / 0.3) var(--tw-gradient-to-position)}.dark\:to-emerald-950\/30:is(.dark *){--tw-gradient-to:rgb(2 44 34 / 0.3) var(--tw-gradient-to-position)}.dark\:to-nightCard:is(.dark *){--tw-gradient-to:#0f211c var(--tw-gradient-to-position)}.dark\:text-amber-200:is(.dark *){--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.dark\:text-amber-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.dark\:text-emerald-300:is(.dark *){--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.dark\:text-emerald-300\/90:is(.dark *){color:rgb(110 231 183 / 0.9)}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.dark\:text-rose-200:is(.dark *){--tw-text-opacity:1;color:rgb(254 205 211 / var(--tw-text-opacity, 1))}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-slate-200:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:hover\:bg-amber-900\/60:hover:is(.dark *){background-color:rgb(120 53 15 / 0.6)}.dark\:hover\:bg-emerald-900\/60:hover:is(.dark *){background-color:rgb(6 78 59 / 0.6)}.dark\:hover\:bg-emerald-950:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(2 44 34 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-nightCard:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 33 28 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-rose-900\/60:hover:is(.dark *){background-color:rgb(136 19 55 / 0.6)}.dark\:hover\:bg-rose-900\/70:hover:is(.dark *){background-color:rgb(136 19 55 / 0.7)}.dark\:hover\:text-amber-200:hover:is(.dark *){--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.dark\:hover\:text-white:hover:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:left-auto{left:auto}.sm\:right-0{right:0px}.sm\:min-w-\[5\.5rem\]{min-width:5.5rem}.sm\:flex-initial{flex:0 1 auto}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:gap-3{gap:0.75rem}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-\[1\.8rem\]{font-size:1.8rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-20{top:5rem}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:hidden{display:none}.lg\:max-h-\[calc\(100vh-6rem\)\]{max-height:calc(100vh - 6rem)}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:overflow-y-auto{overflow-y:auto}.lg\:pb-0{padding-bottom:0px}.lg\:pr-1{padding-right:0.25rem}}@media (min-width: 1280px){.xl\:col-span-4{grid-column:span 4 / span 4}.xl\:col-span-8{grid-column:span 8 / span 8}.xl\:w-auto{width:auto}}@media (min-width: 640px){.sm\:grid-cols-15{grid-template-columns:repeat(15, minmax(0, 1fr))}}</style>
   <style>
     ::-webkit-scrollbar {
       width: 7px;
@@ -58,11 +37,14 @@
     }
 
     .mushaf-arabic {
-      font-family: 'Amiri Quran', 'Scheherazade New', 'Amiri', serif;
+      font-family: 'Scheherazade New', 'Amiri Quran', 'Amiri', 'Noto Naskh Arabic', serif;
       font-weight: 400 !important;
-      line-height: 2.35;
-      letter-spacing: 0.01em;
-      font-feature-settings: "liga" 1, "calt" 1;
+      line-height: 2.25 !important;
+      letter-spacing: 0 !important;
+      word-spacing: normal;
+      font-feature-settings: "ccmp" 1, "liga" 1, "calt" 1, "mark" 1, "mkmk" 1;
+      font-variant-ligatures: common-ligatures contextual;
+      text-rendering: optimizeLegibility;
     }
 
     .word-chip {
@@ -351,7 +333,7 @@
           </div>
 
           <div class="text-center py-2">
-            <div id="focusArabic" class="mushaf-arabic text-3xl sm:text-4xl font-normal text-amber-200 min-h-[4.2rem] py-1 flex items-center justify-center leading-relaxed" dir="rtl">
+            <div id="focusArabic" class="mushaf-arabic text-3xl sm:text-4xl font-normal text-amber-200 min-h-[4.2rem] py-1 flex items-center justify-center" dir="rtl" lang="ar">
               بِسْمِ
             </div>
             <div id="focusTranslit" class="text-sm italic font-medium text-emerald-100 mt-2">
@@ -497,7 +479,7 @@
             </span>
           </button>
 
-          <!-- Aktif Hatırlama (Ezber Testi — Sadece İlk Kelime) -->
+          <!-- Aktif Hatırlama (Ezber Testi — Tüm Kelimeler Gizli) -->
           <div class="space-y-1.5">
             <button id="recallModeToggleBtn" type="button" class="w-full p-2.5 rounded-xl border border-ivoryBorder dark:border-nightBorder bg-ivoryBg dark:bg-nightBg hover:border-goldBrand transition text-left flex items-center justify-between gap-2">
               <div>
@@ -505,7 +487,7 @@
                   <span>Aktif Hatırlama (Ezber Testi)</span>
                 </div>
                 <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                  Sadece ilk kelimeyi gösterir; dokununca veya okundukça açılır
+                  Tüm kelimeleri gizler; dokununca veya okundukça sırayla açılır
                 </p>
               </div>
               <span id="recallModeBadge" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 shrink-0">
@@ -649,10 +631,10 @@
             </button>
           </div>
 
-          <div id="surahArabicHeader" class="mushaf-arabic text-3xl sm:text-4xl font-normal text-emeraldBrand dark:text-emerald-300" dir="rtl">
+          <div id="surahArabicHeader" class="mushaf-arabic text-3xl sm:text-4xl font-normal text-emeraldBrand dark:text-emerald-300" dir="rtl" lang="ar">
             سُورَةُ ٱلْفَاتِحَةِ
           </div>
-          <div id="bismillahDisplay" class="hidden mushaf-arabic text-2xl sm:text-3xl font-normal text-goldBrand dark:text-amber-300 mt-2 pt-2 border-t border-ivoryBorder/70 dark:border-nightBorder/70" dir="rtl">
+          <div id="bismillahDisplay" class="hidden mushaf-arabic text-2xl sm:text-3xl font-normal text-goldBrand dark:text-amber-300 mt-2 pt-2 border-t border-ivoryBorder/70 dark:border-nightBorder/70" dir="rtl" lang="ar">
             بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
           </div>
         </div>
@@ -1262,6 +1244,230 @@
       return '';
     }
 
+    const SHIFTED_PARTICLE_MEANINGS = {
+      // Olumsuzluk ve soru edatları
+      'لا': 'Değil / Yok',
+      'ولا': 'Ve değil',
+      'فلا': 'Öyleyse değil',
+      'افلا': 'Hâlâ değil mi?',
+      'لم': 'Değil',
+      'ولم': 'Ve değil',
+      'فلم': 'Artık değil',
+      'الم': 'Değil mi?',
+      'اولم': 'Peki değil mi?',
+      'افلم': 'Hâlâ değil mi?',
+      'لن': 'Asla',
+      'ولن': 'Ve asla',
+      'فلن': 'Artık asla',
+      'الن': 'Asla mı?',
+      'غير': 'Değil / Başka',
+      'هل': 'Mı / Mi?',
+      'فهل': 'Peki mı / mi?',
+      'اين': 'Nerede?',
+      'كيف': 'Nasıl?',
+      'متي': 'Ne zaman?',
+      // Harf-i cer ve yer/zaman zarfları
+      'من': '-den / -dan',
+      'ومن': 'Ve -den',
+      'فمن': 'Artık -den / kim',
+      'لمن': 'Kimse için / -den',
+      'ممن': 'Kimseden',
+      'مما': 'Şeyden',
+      'بما': 'Şeyle / Sebebiyle',
+      'لما': 'Şeyi / -dığı zaman',
+      'كما': 'Gibi',
+      'في': 'İçinde / -de',
+      'وفي': 'Ve içinde / -de',
+      'الي': '-e / Yönüne',
+      'والي': 'Ve -e / Yönüne',
+      'علي': 'Üzerinde / -e',
+      'وعلي': 'Ve üzerinde / -e',
+      'عن': 'Hakkında / -den',
+      'وعن': 'Ve -den',
+      'مع': 'İle / Beraber',
+      'عند': 'Katında / Yanında',
+      'بين': 'Arasında',
+      'قبل': 'Önce',
+      'بعد': 'Sonra',
+      'دون': 'Dışında / Başka',
+      'حتي': 'Kadar',
+      // Bağlaçlar, zamirler ve yardımcı fiiller
+      'اذ': 'Hani / O vakit',
+      'واذ': 'Ve hani / O vakit',
+      'اذا': 'Zaman / Vakit',
+      'واذا': 'Ve zaman / Vakit',
+      'فاذا': 'Artık zaman',
+      'الذي': 'O ki',
+      'التي': 'O ki',
+      'الذين': 'O kimseler ki',
+      'اللاتي': 'O kadınlar ki',
+      'اللائي': 'O kadınlar ki',
+      'للذين': 'O kimseler için',
+      'بالذي': 'O kimse ile',
+      'والذي': 'Ve o ki',
+      'والذين': 'Ve o kimseler ki',
+      'كان': 'İdi / -dir',
+      'كانت': 'İdi / -dir',
+      'وكان': 'Ve idi / -dir',
+      'وكانت': 'Ve idi / -dir',
+      'كانوا': 'İdiler',
+      'يكون': 'Olur',
+      'تكون': 'Olur',
+      'قد': 'Gerçekten',
+      'وقد': 'Ve gerçekten',
+      'فقد': 'Artık gerçekten',
+      'لقد': 'Andolsun',
+      'ذو': 'Sahibi',
+      'ذات': 'Sahibi',
+      'ذي': 'Sahibi',
+      'ذا': 'Sahibi',
+      'اولوا': 'Sahipleri',
+      'اولي': 'Sahipleri',
+      'به': 'Onunla / Ona',
+      'بها': 'Onunla / Ona',
+      'بهم': 'Onlarla',
+      'بهن': 'Onlarla',
+      'بك': 'Seninle',
+      'بكم': 'Sizinle',
+      'بنا': 'Bizimle',
+      'له': 'Ona / Onun',
+      'لها': 'Ona / Onun',
+      'لهم': 'Onlara / Onların',
+      'لهن': 'Onlara / Onların',
+      'لك': 'Sana / Senin',
+      'لكم': 'Size / Sizin',
+      'لنا': 'Bize / Bizim',
+      'لي': 'Bana / Benim',
+      'كل': 'Her / Bütün',
+      'او': 'Veya',
+      'ام': 'Yoksa',
+      'بل': 'Bilakis',
+      'ثم': 'Sonra',
+      'لكن': 'Fakat',
+      'ولكن': 'Ve fakat',
+      'فان': 'Artık eğer / Şüphesiz'
+    };
+
+    function isTurkishNegativePhrase(text) {
+      if (!text) return false;
+      const lower = text.toLocaleLowerCase('tr-TR');
+      return /(değil|yok|asla|hayır|maz\b|mez\b|mazlar|mezler|mazsın|mezsin|mıyor|miyor|muyor|müyor|madı|medi|mamış|memiş|mayın|meyin|mayız|meyiz|mam\b|mem\b|meyeyim|mayayım|mayan|meyen|mayacağ|meyeceğ)/.test(lower);
+    }
+
+    function lookupShiftedParticleMeaning(arabicWord, mergedTurkishText = '') {
+      if (!arabicWord) return '';
+      const raw = arabicWord.trim();
+      const norm = normalizeArabicKey(raw);
+      if (!norm) return '';
+
+      if (raw.startsWith('أَئ') || raw.startsWith('أئ')) {
+        return 'Gerçekten mi?';
+      }
+
+      if (norm === 'لا') {
+        const lower = (mergedTurkishText || '').toLocaleLowerCase('tr-TR');
+        if (/(mayın|meyin|mayınız|meyiniz)/.test(lower)) {
+          return 'Yapma / Olmasın';
+        }
+        return 'Değil / Yok';
+      }
+
+      if (norm === 'ما' || norm === 'وما' || norm === 'فما') {
+        const neg = isTurkishNegativePhrase(mergedTurkishText);
+        if (norm === 'ما') return neg ? 'Değil' : 'Şey / O ki';
+        if (norm === 'وما') return neg ? 'Ve değil' : 'Ve şey';
+        return neg ? 'Artık değil' : 'Artık şey';
+      }
+
+      if (norm === 'الا') {
+        if (raw.startsWith('إ')) return 'Ancak / Hariç';
+        return 'Değil mi? / Olmasın';
+      }
+
+      if (norm === 'ان') {
+        if (raw.startsWith('أ')) return '-mesi / Ki';
+        if (/إِنّ/.test(raw)) return 'Şüphesiz';
+        return isTurkishNegativePhrase(mergedTurkishText) ? 'Değil' : 'Eğer';
+      }
+
+      if (norm === 'وان') {
+        if (/وَأ/.test(raw)) return 'Ve -mesi / Ki';
+        return 'Ve eğer / Şüphesiz';
+      }
+
+      if (SHIFTED_PARTICLE_MEANINGS[norm]) {
+        return SHIFTED_PARTICLE_MEANINGS[norm];
+      }
+
+      return lookupVerifiedTurkishMeaning(arabicWord, null);
+    }
+
+    function resolveTurkishWordMeanings(actualWords) {
+      const len = actualWords.length;
+      const meanings = new Array(len).fill('');
+      const hasApiTurkish = (w) => Boolean(
+        w &&
+        w.translation &&
+        w.translation.language_name === 'turkish' &&
+        w.translation.text &&
+        w.translation.text.trim() !== ''
+      );
+
+      let i = 0;
+      while (i < len) {
+        const w = actualWords[i];
+        if (!hasApiTurkish(w)) {
+          meanings[i] = lookupVerifiedTurkishMeaning(w.text_uthmani || '', null);
+          i += 1;
+          continue;
+        }
+
+        const apiText = w.translation.text.trim();
+
+        // Quran.com Türkçe veri setinde edat + fiil/isim kalıplarının birleşik anlamı
+        // baştaki edata (لا / لم / لن / ما / في / من ...) yazılıp asıl kelime İngilizce bırakılabiliyor.
+        // Bu durumda birleşik anlamı asıl kelimeye kaydırıp edata kendi anlamını veriyoruz.
+        let end = i;
+        while (end + 1 < len && !hasApiTurkish(actualWords[end + 1])) {
+          end += 1;
+        }
+
+        if (end > i) {
+          const particleMeaning = lookupShiftedParticleMeaning(w.text_uthmani || '', apiText);
+          if (particleMeaning) {
+            meanings[i] = particleMeaning;
+
+            for (let k = i + 1; k < end; k++) {
+              const midAr = actualWords[k].text_uthmani || '';
+              meanings[k] = lookupShiftedParticleMeaning(midAr, apiText) || lookupVerifiedTurkishMeaning(midAr, null);
+            }
+
+            const nextHasDuplicate =
+              end + 1 < len &&
+              hasApiTurkish(actualWords[end + 1]) &&
+              actualWords[end + 1].translation.text.trim().toLocaleLowerCase('tr-TR') === apiText.toLocaleLowerCase('tr-TR');
+            const endOwnLexicon = nextHasDuplicate
+              ? lookupVerifiedTurkishMeaning(actualWords[end].text_uthmani || '', null)
+              : '';
+
+            let movedText = apiText;
+            const startNorm = normalizeArabicKey(w.text_uthmani || '');
+            if (startNorm.startsWith('و') && /^ve\s+/i.test(movedText)) {
+              movedText = movedText.replace(/^ve\s+/i, '').trim() || apiText;
+            }
+            meanings[end] = endOwnLexicon || movedText;
+            i = end + 1;
+            continue;
+          }
+        }
+
+        meanings[i] = apiText;
+        i += 1;
+      }
+
+      return meanings;
+    }
+
     function toTurkishTransliteration(rawTranslit, arabicFallback = '') {
       if (!rawTranslit || !rawTranslit.trim()) {
         return arabicFallback;
@@ -1634,7 +1840,11 @@
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-          const res = await fetch(url, { signal: controller.signal });
+          const res = await fetch(url, {
+            signal: controller.signal,
+            mode: 'cors',
+            credentials: 'omit'
+          });
           if (res.status === 429 || res.status >= 500) {
             if (attempt < retries) {
               clearTimeout(timer);
@@ -1785,16 +1995,15 @@
 
     function isWordMaskedByRecall(verse, word, wIdx) {
       if (!state.recallEnabled || !verse || !word) return false;
-      if (wIdx === 0) return false; // İlk kelime her zaman açık
       if (state.recallRevealedVerseUids.has(verse.uid)) return false;
       if (state.recallRevealedWordIds.has(word.id)) return false;
       return true;
     }
 
     function isVerseFullyRevealedInRecall(verse) {
-      if (!verse || verse.words.length <= 1) return true;
+      if (!verse || verse.words.length === 0) return true;
       if (state.recallRevealedVerseUids.has(verse.uid)) return true;
-      for (let i = 1; i < verse.words.length; i++) {
+      for (let i = 0; i < verse.words.length; i++) {
         if (!state.recallRevealedWordIds.has(verse.words[i].id)) return false;
       }
       return true;
@@ -1830,7 +2039,7 @@
     function syncWordChipRecallState(chip, verse, word, wIdx) {
       if (!chip || !verse || !word) return;
       const masked = isWordMaskedByRecall(verse, word, wIdx);
-      const peeked = state.recallEnabled && wIdx > 0 && !masked;
+      const peeked = state.recallEnabled && !masked;
       chip.classList.toggle('recall-masked', masked);
       chip.classList.toggle('recall-peeked', peeked);
       if (masked) {
@@ -1846,7 +2055,7 @@
       if (!verse) return;
       const btn = document.getElementById(`verse-recall-btn-${verse.uid}`);
       if (!btn) return;
-      const showBtn = state.recallEnabled && verse.words.length > 1;
+      const showBtn = state.recallEnabled && verse.words.length > 0;
       btn.classList.toggle('hidden', !showBtn);
       if (!showBtn) return;
 
@@ -1855,7 +2064,7 @@
       if (labelEl) {
         labelEl.textContent = revealed ? 'Gizle' : 'Göster';
       }
-      btn.title = revealed ? 'Ayetin devamını tekrar gizle' : 'Ayetin tamamını göster';
+      btn.title = revealed ? 'Ayetin kelimelerini tekrar gizle' : 'Ayetin tamamını göster';
     }
 
     function revealWordForRecall(wordId, verse) {
@@ -1877,11 +2086,11 @@
     }
 
     function toggleVerseRecallVisibility(verse) {
-      if (!state.recallEnabled || !verse || verse.words.length <= 1) return;
+      if (!state.recallEnabled || !verse || verse.words.length === 0) return;
       const fullyRevealed = isVerseFullyRevealedInRecall(verse);
       if (fullyRevealed) {
         state.recallRevealedVerseUids.delete(verse.uid);
-        for (let i = 1; i < verse.words.length; i++) {
+        for (let i = 0; i < verse.words.length; i++) {
           state.recallRevealedWordIds.delete(verse.words[i].id);
         }
       } else {
@@ -1901,6 +2110,7 @@
           : 0;
         updateFocusCardForVerse(verse, activeWordIdx);
       }
+      syncInlineVerseWordActionBar();
     }
 
     function applyRecallStateToDOM() {
@@ -2567,11 +2777,12 @@
       let words = [];
       if (qVerse && Array.isArray(qVerse.words)) {
         const actualWords = qVerse.words.filter((w) => w.char_type_name === 'word');
+        const resolvedMeanings = resolveTurkishWordMeanings(actualWords);
         words = actualWords.map((w, wIdx) => {
           const arWord = w.text_uthmani || '';
           const rawTr = w.transliteration && w.transliteration.text ? w.transliteration.text : '';
           const trWord = toTurkishTransliteration(rawTr, arWord);
-          const meWord = lookupVerifiedTurkishMeaning(arWord, w.translation);
+          const meWord = resolvedMeanings[wIdx] || '';
           return {
             id: `${uid}-${wIdx + 1}`,
             position: Number(w.position) || (wIdx + 1),
@@ -2625,6 +2836,43 @@
         diyanetTranslation: trText || '',
         words
       };
+    }
+
+    function extractCleanQcomTranslation(qVerse) {
+      const raw = qVerse && Array.isArray(qVerse.translations) && qVerse.translations[0]
+        ? qVerse.translations[0].text || ''
+        : '';
+      if (!raw) return '';
+      return raw
+        .replace(/<sup[^>]*>.*?<\/sup>/gi, '')
+        .replace(/<[^>]+>/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function buildVerseFromQcomOnly(qVerse, fallbackSurahNumber, fallbackPageNumber) {
+      const parts = String(qVerse?.verse_key || '').split(':');
+      const sNum = Number(parts[0]) || fallbackSurahNumber || 1;
+      const numInSurah = Number(parts[1]) || Number(qVerse?.verse_number) || 1;
+      const pageNum = Number(qVerse?.page_number) || fallbackPageNumber || 1;
+      const juzNum = Number(qVerse?.juz_number) || getJuzForPage(pageNum);
+      const arText = qVerse?.text_uthmani ||
+        (Array.isArray(qVerse?.words)
+          ? qVerse.words.filter((w) => w.char_type_name === 'word').map((w) => w.text_uthmani || '').join(' ')
+          : '');
+      return buildVerseObject({
+        arAyah: {
+          surah: { number: sNum },
+          numberInSurah: numInSurah,
+          page: pageNum,
+          juz: juzNum,
+          text: arText
+        },
+        trText: extractCleanQcomTranslation(qVerse),
+        qVerse,
+        fallbackSurahNumber: sNum,
+        fallbackPageNumber: pageNum
+      });
     }
 
     function updateBannerForSurahMode(surahMeta) {
@@ -2691,37 +2939,47 @@
 
       try {
         const [alquranRes, qcomWordsRes] = await Promise.all([
-          fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${clampedSurah}/editions/quran-uthmani,tr.diyanet`, 11000),
-          fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_chapter/${clampedSurah}?language=tr&words=true&word_fields=text_uthmani,transliteration&per_page=300`, 11000).catch(() => null)
+          fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${clampedSurah}/editions/quran-uthmani,tr.diyanet`, 11000).catch(() => null),
+          fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_chapter/${clampedSurah}?language=tr&words=true&translations=77&fields=text_uthmani,page_number,juz_number&word_fields=text_uthmani,transliteration&per_page=300`, 11000).catch(() => null)
         ]);
 
         if (loadToken !== state.activeLoadToken) return;
 
-        if (!alquranRes || !Array.isArray(alquranRes.data) || alquranRes.data.length < 2) {
-          throw new Error('Sure verisi alınamadı');
+        const hasAlquran = Boolean(alquranRes && Array.isArray(alquranRes.data) && alquranRes.data.length >= 2);
+        const hasQcom = Boolean(qcomWordsRes && Array.isArray(qcomWordsRes.verses) && qcomWordsRes.verses.length > 0);
+
+        if (!hasAlquran && !hasQcom) {
+          throw new Error('API bağlantısı kurulamadı');
         }
 
-        const arabicAyahs = alquranRes.data[0].ayahs;
-        const diyanetAyahs = alquranRes.data[1].ayahs;
+        if (hasAlquran) {
+          const arabicAyahs = alquranRes.data[0].ayahs;
+          const diyanetAyahs = alquranRes.data[1].ayahs;
 
-        const qcomVerseMap = new Map();
-        if (qcomWordsRes && Array.isArray(qcomWordsRes.verses)) {
-          qcomWordsRes.verses.forEach((v) => {
-            if (v.verse_key) qcomVerseMap.set(v.verse_key, v);
+          const qcomVerseMap = new Map();
+          if (hasQcom) {
+            qcomWordsRes.verses.forEach((v) => {
+              if (v.verse_key) qcomVerseMap.set(v.verse_key, v);
+            });
+          }
+
+          state.verses = arabicAyahs.map((arAyah, idx) => {
+            const vKey = `${clampedSurah}:${arAyah.numberInSurah}`;
+            const trText = diyanetAyahs[idx] && diyanetAyahs[idx].text ? diyanetAyahs[idx].text : '';
+            return buildVerseObject({
+              arAyah,
+              trText,
+              qVerse: qcomVerseMap.get(vKey),
+              fallbackSurahNumber: clampedSurah,
+              fallbackPageNumber: surahMeta.startPage
+            });
           });
+        } else {
+          // Yedek kaynak: api.alquran.cloud erişilemezse Quran.com üzerinden tam metin + Diyanet meali
+          state.verses = qcomWordsRes.verses.map((qVerse) =>
+            buildVerseFromQcomOnly(qVerse, clampedSurah, surahMeta.startPage)
+          );
         }
-
-        state.verses = arabicAyahs.map((arAyah, idx) => {
-          const vKey = `${clampedSurah}:${arAyah.numberInSurah}`;
-          const trText = diyanetAyahs[idx] && diyanetAyahs[idx].text ? diyanetAyahs[idx].text : '';
-          return buildVerseObject({
-            arAyah,
-            trText,
-            qVerse: qcomVerseMap.get(vKey),
-            fallbackSurahNumber: clampedSurah,
-            fallbackPageNumber: surahMeta.startPage
-          });
-        });
 
         await loadReciterTimingDataForCurrentView(
           () => loadToken === state.activeLoadToken && reciterToken === state.reciterLoadToken
@@ -2762,36 +3020,44 @@
       }
 
       const [arPageRes, trPageRes, qcomPageRes] = await Promise.all([
-        fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`, 11000),
-        fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/tr.diyanet`, 11000),
-        fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_page/${p}?language=tr&words=true&word_fields=text_uthmani,transliteration&per_page=50`, 11000).catch(() => null)
+        fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`, 11000).catch(() => null),
+        fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/tr.diyanet`, 11000).catch(() => null),
+        fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_page/${p}?language=tr&words=true&translations=77&fields=text_uthmani,page_number,juz_number&word_fields=text_uthmani,transliteration&per_page=50`, 11000).catch(() => null)
       ]);
 
       const arabicAyahs = arPageRes?.data?.ayahs;
       const diyanetAyahs = trPageRes?.data?.ayahs;
-      if (!Array.isArray(arabicAyahs) || !Array.isArray(diyanetAyahs) || arabicAyahs.length === 0) {
+      const hasAlquranPage = Array.isArray(arabicAyahs) && Array.isArray(diyanetAyahs) && arabicAyahs.length > 0;
+      const hasQcomPage = Boolean(qcomPageRes && Array.isArray(qcomPageRes.verses) && qcomPageRes.verses.length > 0);
+
+      if (!hasAlquranPage && !hasQcomPage) {
         throw new Error(`${p}. sayfa verisi alınamadı`);
       }
 
-      const qcomVerseMap = new Map();
-      if (qcomPageRes && Array.isArray(qcomPageRes.verses)) {
-        qcomPageRes.verses.forEach((v) => {
-          if (v.verse_key) qcomVerseMap.set(v.verse_key, v);
-        });
-      }
+      let verses;
+      if (hasAlquranPage) {
+        const qcomVerseMap = new Map();
+        if (hasQcomPage) {
+          qcomPageRes.verses.forEach((v) => {
+            if (v.verse_key) qcomVerseMap.set(v.verse_key, v);
+          });
+        }
 
-      const verses = arabicAyahs.map((arAyah, idx) => {
-        const sNum = arAyah.surah?.number || 1;
-        const vKey = `${sNum}:${arAyah.numberInSurah}`;
-        const trText = diyanetAyahs[idx] && diyanetAyahs[idx].text ? diyanetAyahs[idx].text : '';
-        return buildVerseObject({
-          arAyah,
-          trText,
-          qVerse: qcomVerseMap.get(vKey),
-          fallbackSurahNumber: sNum,
-          fallbackPageNumber: p
+        verses = arabicAyahs.map((arAyah, idx) => {
+          const sNum = arAyah.surah?.number || 1;
+          const vKey = `${sNum}:${arAyah.numberInSurah}`;
+          const trText = diyanetAyahs[idx] && diyanetAyahs[idx].text ? diyanetAyahs[idx].text : '';
+          return buildVerseObject({
+            arAyah,
+            trText,
+            qVerse: qcomVerseMap.get(vKey),
+            fallbackSurahNumber: sNum,
+            fallbackPageNumber: p
+          });
         });
-      });
+      } else {
+        verses = qcomPageRes.verses.map((qVerse) => buildVerseFromQcomOnly(qVerse, 1, p));
+      }
 
       pageBundleCache.set(p, verses);
       return verses;
@@ -3117,7 +3383,9 @@
           btn.className = 'word-chip flex flex-col items-center justify-between text-center px-3 py-2.5 rounded-xl border border-ivoryBorder/90 dark:border-nightBorder bg-ivoryBg/70 dark:bg-nightBg/70 hover:border-emeraldBrand/60 cursor-pointer min-w-[4.6rem] sm:min-w-[5.5rem]';
 
           const arabicSpan = document.createElement('span');
-          arabicSpan.className = 'arabic-word-text mushaf-arabic text-2xl sm:text-[1.8rem] text-slate-900 dark:text-white leading-relaxed py-0.5';
+          arabicSpan.lang = 'ar';
+          arabicSpan.dir = 'rtl';
+          arabicSpan.className = 'arabic-word-text mushaf-arabic text-2xl sm:text-[1.8rem] text-slate-900 dark:text-white py-0.5';
           arabicSpan.textContent = word.arabic;
           btn.appendChild(arabicSpan);
 
@@ -3183,7 +3451,7 @@
         wordActionBar.innerHTML = `
           <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 min-w-0">
             <span class="text-[11px] text-slate-400 shrink-0">Seçili kelime:</span>
-            <span class="verse-action-arabic mushaf-arabic text-lg text-slate-900 dark:text-white leading-none" dir="rtl"></span>
+            <span class="verse-action-arabic mushaf-arabic text-xl text-slate-900 dark:text-white" dir="rtl" lang="ar"></span>
             <span class="verse-action-meaning text-[11px] text-slate-500 dark:text-slate-400 truncate"></span>
           </div>
           <button type="button" class="verse-mark-weak-btn px-3 py-1 rounded-lg text-xs font-semibold border transition inline-flex items-center gap-1.5">Hatırlayamadım</button>
@@ -3809,7 +4077,7 @@
       const wIdx = verse ? verse.words.findIndex((w) => w.id === word.id) : -1;
 
       if (state.recallEnabled && verse) {
-        if (wIdx > 0 && isWordMaskedByRecall(verse, word, wIdx)) {
+        if (wIdx >= 0 && isWordMaskedByRecall(verse, word, wIdx)) {
           revealWordForRecall(word.id, verse);
         }
       }
