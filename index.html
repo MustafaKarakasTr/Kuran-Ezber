@@ -171,6 +171,1565 @@
       background-color: #fb7185;
       box-shadow: 0 0 0 2px rgba(15, 33, 28, 0.9);
     }
+
+    /* ==========================================================================
+       Diyanet Mushaf Sayfa Görünümü & Etkileşimli Takip Stilleri
+       Saf CSS (sıfır yeni Tailwind bağımlılığı), Açık & Gece Mushafı (.dark)
+       ========================================================================== */
+
+    /* --------------------------------------------------------------------------
+       1. Sayfa Görünüm Modu Çubuğu (#pageDisplayModeBar)
+       -------------------------------------------------------------------------- */
+    .page-display-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.625rem 0.875rem;
+      padding: 0.625rem 0.875rem;
+      margin-bottom: 0.875rem;
+      border-radius: 1rem;
+      border: 1px solid #e6dfd1;
+      background: linear-gradient(180deg, #ffffff 0%, #faf7f0 100%);
+      box-shadow: 0 2px 10px -4px rgba(55, 42, 18, 0.08);
+      color: #1e293b;
+    }
+
+    .page-display-bar.hidden,
+    #pageDisplayModeBar.hidden,
+    #mushafMealPanel.hidden {
+      display: none !important;
+    }
+
+    .dark .page-display-bar {
+      border-color: #1b3830;
+      background: linear-gradient(180deg, #112620 0%, #0f211c 100%);
+      box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.45);
+      color: #e2e8f0;
+    }
+
+    .page-display-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem;
+      border-radius: 0.75rem;
+      border: 1px solid #e6dfd1;
+      background-color: #faf7f0;
+      gap: 0.2rem;
+    }
+
+    .dark .page-display-switch {
+      border-color: #1b3830;
+      background-color: #091512;
+    }
+
+    .page-display-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.78rem;
+      border-radius: 0.56rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .page-display-btn:hover:not(.is-active) {
+      color: #065f46;
+      background-color: rgba(6, 95, 70, 0.07);
+    }
+
+    .dark .page-display-btn {
+      color: #94a3b8;
+    }
+
+    .dark .page-display-btn:hover:not(.is-active) {
+      color: #6ee7b7;
+      background-color: rgba(16, 185, 129, 0.12);
+    }
+
+    .page-display-btn.is-active {
+      background-color: #065f46;
+      border-color: #065f46;
+      color: #ffffff;
+      box-shadow: 0 2px 6px -1px rgba(6, 95, 70, 0.35);
+    }
+
+    .dark .page-display-btn.is-active {
+      background-color: #065f46;
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #fef3c7;
+      box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+    }
+
+    .page-display-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #b45309;
+      letter-spacing: 0.01em;
+    }
+
+    .dark .page-display-meta {
+      color: #fbbf24;
+    }
+
+    .page-display-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .page-display-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.38rem 0.72rem;
+      border-radius: 0.625rem;
+      border: 1px solid #e6dfd1;
+      background-color: #faf7f0;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    .page-display-nav-btn:hover:not(:disabled) {
+      border-color: #065f46;
+      color: #065f46;
+      background-color: #ecfdf5;
+    }
+
+    .page-display-nav-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .dark .page-display-nav-btn {
+      border-color: #1b3830;
+      background-color: #091512;
+      color: #cbd5e1;
+    }
+
+    .dark .page-display-nav-btn:hover:not(:disabled) {
+      border-color: #10b981;
+      color: #fde68a;
+      background-color: #064e3b;
+    }
+
+    /* --------------------------------------------------------------------------
+       2. Diyanet Mushaf Sayfası & Cedvel (.mushaf-sheet, .mushaf-page)
+       -------------------------------------------------------------------------- */
+    .mushaf-sheet {
+      container-type: inline-size;
+      width: 100%;
+      max-width: 700px;
+      margin-inline: auto;
+    }
+
+    .mushaf-ottoman-divider {
+      width: 100%;
+      max-width: 700px;
+      margin-inline: auto;
+    }
+
+    .mushaf-page {
+      position: relative;
+      border-radius: 14px;
+      padding: clamp(10px, 2.4cqi, 24px);
+      color: #1a1612;
+      background: radial-gradient(ellipse at 50% 45%, #fbf6e9 0%, #f7f0dc 62%, #efe5c8 100%);
+      border: 1px solid rgba(180, 148, 86, 0.42);
+      box-shadow:
+        0 10px 32px -12px rgba(55, 42, 18, 0.22),
+        inset 0 0 28px rgba(180, 140, 70, 0.08);
+    }
+
+    .dark .mushaf-page {
+      color: #f3ead8;
+      background: radial-gradient(ellipse at 50% 45%, #0f241e 0%, #0b1b17 65%, #081411 100%);
+      border-color: rgba(16, 185, 129, 0.26);
+      box-shadow:
+        0 14px 36px -14px rgba(0, 0, 0, 0.58),
+        inset 0 0 32px rgba(6, 95, 70, 0.14);
+    }
+
+    /* Üst Boşluk (Cüz & Sure Adı) */
+    .mushaf-top-margin {
+      display: flex;
+      direction: rtl;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0 0.25rem 0.45rem;
+      margin-bottom: 0.2rem;
+      font-size: clamp(12px, 2.2cqi, 15px);
+    }
+
+    .mushaf-top-juz,
+    .mushaf-top-surah {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      min-width: 0;
+    }
+
+    .mushaf-top-arabic {
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      font-size: clamp(14px, 2.7cqi, 18px);
+      font-weight: 700;
+      color: #065f46;
+      line-height: 1.4;
+    }
+
+    .dark .mushaf-top-arabic {
+      color: #6ee7b7;
+    }
+
+    .mushaf-top-tr {
+      direction: ltr;
+      font-size: clamp(10.5px, 1.8cqi, 12px);
+      font-weight: 600;
+      color: #92400e;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+
+    .dark .mushaf-top-tr {
+      color: #fcd34d;
+    }
+
+    /* Gövde Düzeni & Hamiş (Dış Kenar Sütunu) */
+    .mushaf-body-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .mushaf-side-margin {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding-inline: 0.15rem;
+    }
+
+    .mushaf-side-margin:empty {
+      display: none;
+    }
+
+    .mushaf-margin-badge {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(184, 134, 11, 0.52);
+      background: rgba(251, 246, 233, 0.9);
+      color: #78350f;
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      box-shadow: 0 2px 6px -2px rgba(55, 42, 18, 0.16);
+    }
+
+    .mushaf-margin-badge.is-juz,
+    .mushaf-margin-badge.is-hizb {
+      border-color: rgba(6, 95, 70, 0.48);
+      color: #065f46;
+    }
+
+    .mushaf-margin-badge.is-sajdah {
+      border-color: rgba(159, 18, 57, 0.52);
+      background: rgba(255, 241, 242, 0.85);
+      color: #9f1239;
+    }
+
+    .dark .mushaf-margin-badge {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(15, 36, 30, 0.92);
+      color: #fde68a;
+      box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.45);
+    }
+
+    .dark .mushaf-margin-badge.is-juz,
+    .dark .mushaf-margin-badge.is-hizb {
+      border-color: rgba(52, 211, 153, 0.42);
+      color: #6ee7b7;
+    }
+
+    .dark .mushaf-margin-badge.is-sajdah {
+      border-color: rgba(251, 113, 133, 0.5);
+      background: rgba(76, 5, 25, 0.55);
+      color: #fecdd3;
+    }
+
+    .mushaf-margin-badge-sub {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.62rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    @media (min-width: 640px) {
+      .mushaf-body-wrap {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 0.55rem;
+      }
+
+      .mushaf-side-margin {
+        width: 2.5rem;
+        flex: 0 0 2.5rem;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0;
+      }
+
+      .mushaf-side-margin:empty {
+        display: flex;
+      }
+
+      .mushaf-margin-badge {
+        flex-direction: column;
+        width: 2.35rem;
+        min-height: 2.35rem;
+        padding: 0.25rem 0.15rem;
+        border-radius: 0.65rem;
+        font-size: 0.74rem;
+        gap: 0.08rem;
+      }
+    }
+
+    /* Çift Çizgili Diyanet Cedveli */
+    .mushaf-cedvel {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      border: 2px solid #065f46;
+      padding: 3px;
+      border-radius: 6px;
+      background: transparent;
+    }
+
+    .dark .mushaf-cedvel {
+      border-color: rgba(16, 185, 129, 0.52);
+    }
+
+    .mushaf-cedvel-inner {
+      position: relative;
+      border: 1px solid #b8860b;
+      border-radius: 3px;
+      padding: clamp(8px, 2cqi, 18px) clamp(10px, 2.4cqi, 22px);
+      box-shadow:
+        inset 0 0 0 2px #fbf6e9,
+        inset 0 0 0 3px rgba(6, 95, 70, 0.22);
+    }
+
+    .dark .mushaf-cedvel-inner {
+      border-color: rgba(217, 119, 6, 0.55);
+      box-shadow:
+        inset 0 0 0 2px #0c1f1a,
+        inset 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+
+    /* 4 Köşe Tezhip Braketleri */
+    .mushaf-corner {
+      position: absolute;
+      width: clamp(12px, 2.4cqi, 18px);
+      height: clamp(12px, 2.4cqi, 18px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .mushaf-corner::before {
+      content: '';
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: #b8860b;
+    }
+
+    .dark .mushaf-corner::before {
+      background-color: rgba(251, 191, 36, 0.8);
+    }
+
+    .mushaf-corner.top-left {
+      top: 4px;
+      left: 4px;
+      border-top: 2px solid #b8860b;
+      border-left: 2px solid #b8860b;
+      border-top-left-radius: 3px;
+    }
+
+    .mushaf-corner.top-left::before {
+      top: 2px;
+      left: 2px;
+    }
+
+    .mushaf-corner.top-right {
+      top: 4px;
+      right: 4px;
+      border-top: 2px solid #b8860b;
+      border-right: 2px solid #b8860b;
+      border-top-right-radius: 3px;
+    }
+
+    .mushaf-corner.top-right::before {
+      top: 2px;
+      right: 2px;
+    }
+
+    .mushaf-corner.bottom-left {
+      bottom: 4px;
+      left: 4px;
+      border-bottom: 2px solid #b8860b;
+      border-left: 2px solid #b8860b;
+      border-bottom-left-radius: 3px;
+    }
+
+    .mushaf-corner.bottom-left::before {
+      bottom: 2px;
+      left: 2px;
+    }
+
+    .mushaf-corner.bottom-right {
+      bottom: 4px;
+      right: 4px;
+      border-bottom: 2px solid #b8860b;
+      border-right: 2px solid #b8860b;
+      border-bottom-right-radius: 3px;
+    }
+
+    .mushaf-corner.bottom-right::before {
+      bottom: 2px;
+      right: 2px;
+    }
+
+    .dark .mushaf-corner.top-left,
+    .dark .mushaf-corner.top-right,
+    .dark .mushaf-corner.bottom-left,
+    .dark .mushaf-corner.bottom-right {
+      border-color: rgba(245, 158, 11, 0.65);
+    }
+
+    /* Serlevha Sayfaları (1. & 2. Sayfa - Fatiha & Bakara Başı) */
+    .mushaf-page.mushaf-serlevha .mushaf-cedvel {
+      border: 2px solid #b8860b;
+      padding: 5px;
+      border-radius: 10px;
+      background: linear-gradient(
+        135deg,
+        rgba(6, 95, 70, 0.14) 0%,
+        rgba(184, 134, 11, 0.22) 50%,
+        rgba(6, 95, 70, 0.14) 100%
+      );
+      box-shadow:
+        inset 0 0 0 1px rgba(6, 95, 70, 0.45),
+        0 4px 16px -6px rgba(180, 134, 11, 0.28);
+    }
+
+    .dark .mushaf-page.mushaf-serlevha .mushaf-cedvel {
+      border-color: rgba(245, 158, 11, 0.62);
+      background: linear-gradient(
+        135deg,
+        rgba(6, 95, 70, 0.26) 0%,
+        rgba(180, 83, 9, 0.24) 50%,
+        rgba(6, 95, 70, 0.26) 100%
+      );
+      box-shadow:
+        inset 0 0 0 1px rgba(16, 185, 129, 0.35),
+        0 6px 20px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    .mushaf-page.mushaf-serlevha .mushaf-cedvel-inner {
+      border: 1.5px solid #065f46;
+      padding: clamp(12px, 3cqi, 26px) clamp(10px, 2.4cqi, 22px);
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(255, 252, 244, 0.72) 0%,
+        rgba(247, 240, 220, 0.45) 100%
+      );
+      box-shadow:
+        inset 0 0 0 2px #fbf6e9,
+        inset 0 0 0 3.5px rgba(184, 134, 11, 0.65);
+    }
+
+    .dark .mushaf-page.mushaf-serlevha .mushaf-cedvel-inner {
+      border-color: rgba(52, 211, 153, 0.48);
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(15, 36, 30, 0.85) 0%,
+        rgba(8, 20, 17, 0.75) 100%
+      );
+      box-shadow:
+        inset 0 0 0 2px #0b1b17,
+        inset 0 0 0 3.5px rgba(245, 158, 11, 0.48);
+    }
+
+    .mushaf-serlevha-inner {
+      max-width: 84%;
+      margin-inline: auto;
+      padding: clamp(10px, 2.5cqi, 22px);
+      border: 1px solid rgba(184, 134, 11, 0.55);
+      border-radius: 10px;
+      background: rgba(255, 252, 244, 0.45);
+      box-shadow: inset 0 0 0 2px rgba(6, 95, 70, 0.14);
+    }
+
+    .dark .mushaf-serlevha-inner {
+      border-color: rgba(245, 158, 11, 0.42);
+      background: rgba(6, 78, 59, 0.22);
+      box-shadow: inset 0 0 0 2px rgba(251, 191, 36, 0.12);
+    }
+
+    .mushaf-page.mushaf-serlevha .mushaf-lines-grid {
+      min-height: clamp(320px, 68cqi, 560px);
+      justify-content: center;
+      gap: clamp(4px, 1.1cqi, 10px);
+    }
+
+    .mushaf-page.mushaf-serlevha .mushaf-line,
+    .mushaf-serlevha-inner .mushaf-line {
+      justify-content: center;
+      gap: 0.42em;
+    }
+
+    /* Standart 15 Satırlı Sayfa Düzeni */
+    .mushaf-lines-grid {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: clamp(470px, 96cqi, 790px);
+    }
+
+    .mushaf-line {
+      display: flex;
+      flex-direction: row;
+      direction: rtl;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      width: 100%;
+      font-family: 'Scheherazade New', 'Amiri Quran', 'Amiri', serif;
+      font-weight: 400 !important;
+      letter-spacing: 0 !important;
+      font-feature-settings: "ccmp" 1, "liga" 1, "calt" 1, "mark" 1, "mkmk" 1;
+      font-variant-ligatures: common-ligatures contextual;
+      text-rendering: optimizeLegibility;
+      font-size: clamp(16.5px, 3.85cqi, 27px);
+      line-height: 1.85 !important;
+      min-height: clamp(31px, 6.4cqi, 50px);
+      padding-top: 0.14em;
+    }
+
+    .mushaf-line.mushaf-line-centered {
+      justify-content: center;
+      gap: 0.4em;
+    }
+
+    .mushaf-line.mushaf-line-short {
+      justify-content: flex-start;
+      gap: 0.36em;
+    }
+
+    .mushaf-flow-fallback {
+      direction: rtl;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.22em 0.36em;
+      align-items: baseline;
+      font-family: 'Scheherazade New', 'Amiri Quran', 'Amiri', serif;
+      font-weight: 400 !important;
+      letter-spacing: 0 !important;
+      font-feature-settings: "ccmp" 1, "liga" 1, "calt" 1, "mark" 1, "mkmk" 1;
+      font-variant-ligatures: common-ligatures contextual;
+      text-rendering: optimizeLegibility;
+      font-size: clamp(16.5px, 3.85cqi, 27px);
+      line-height: 1.85 !important;
+    }
+
+    /* Sure Başlık Bandı (Tezhipli Kartuş) */
+    .mushaf-surah-band {
+      display: flex;
+      direction: rtl;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      padding: clamp(5px, 1.1cqi, 10px) clamp(10px, 2cqi, 18px);
+      margin-block: 0.12em;
+      border-radius: 4px;
+      background: linear-gradient(
+        90deg,
+        rgba(6, 95, 70, 0.12),
+        rgba(184, 134, 11, 0.16) 50%,
+        rgba(6, 95, 70, 0.12)
+      );
+      border-top: 1.5px solid #065f46;
+      border-bottom: 1.5px solid #065f46;
+      box-shadow:
+        inset 0 0 0 2px #fbf6e9,
+        inset 0 0 0 3px rgba(184, 134, 11, 0.65);
+    }
+
+    .dark .mushaf-surah-band {
+      background: linear-gradient(
+        90deg,
+        rgba(16, 185, 129, 0.14),
+        rgba(217, 119, 6, 0.18) 50%,
+        rgba(16, 185, 129, 0.14)
+      );
+      border-top-color: rgba(52, 211, 153, 0.58);
+      border-bottom-color: rgba(52, 211, 153, 0.58);
+      box-shadow:
+        inset 0 0 0 2px #0c1f1a,
+        inset 0 0 0 3px rgba(245, 158, 11, 0.45);
+    }
+
+    .mushaf-surah-title {
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      font-weight: 700;
+      font-size: clamp(16px, 3.4cqi, 24px);
+      line-height: 1.35;
+      color: #065f46;
+      text-align: center;
+      flex: 1 1 auto;
+    }
+
+    .dark .mushaf-surah-title {
+      color: #fde68a;
+    }
+
+    .mushaf-surah-meta {
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      font-size: clamp(11px, 2cqi, 14px);
+      font-weight: 700;
+      color: #78350f;
+      white-space: nowrap;
+      opacity: 0.9;
+    }
+
+    .dark .mushaf-surah-meta {
+      color: #6ee7b7;
+    }
+
+    /* Besmele Satırı */
+    .mushaf-besmele-line {
+      display: flex;
+      direction: rtl;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      text-align: center;
+      font-family: 'Amiri Quran', 'Scheherazade New', serif;
+      font-weight: 400 !important;
+      letter-spacing: 0 !important;
+      font-feature-settings: "ccmp" 1, "liga" 1, "calt" 1, "mark" 1, "mkmk" 1;
+      font-variant-ligatures: common-ligatures contextual;
+      text-rendering: optimizeLegibility;
+      font-size: clamp(17px, 3.9cqi, 27px);
+      line-height: 1.85 !important;
+      min-height: clamp(31px, 6.4cqi, 50px);
+      color: #065f46;
+    }
+
+    .dark .mushaf-besmele-line {
+      color: #fde68a;
+    }
+
+    /* Satır İçi Ayet Sonu Durak Gülü */
+    .mushaf-durak {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 1.28em;
+      height: 1.28em;
+      vertical-align: middle;
+      flex-shrink: 0;
+      cursor: pointer;
+      margin-inline: 0.08em;
+      color: #78350f;
+      user-select: none;
+      transition: transform 140ms ease, color 140ms ease;
+    }
+
+    .mushaf-durak svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .mushaf-durak-num {
+      position: relative;
+      z-index: 1;
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      font-size: 0.5em;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0;
+      color: #78350f;
+    }
+
+    .mushaf-durak:hover {
+      color: #065f46;
+    }
+
+    .dark .mushaf-durak {
+      color: #fde68a;
+    }
+
+    .dark .mushaf-durak-num {
+      color: #fde68a;
+    }
+
+    .dark .mushaf-durak:hover {
+      color: #6ee7b7;
+    }
+
+    /* Secde Ayeti Üst Çizgi Vurgusu (düzeni kaydırmadan) */
+    .mushaf-sajdah-word {
+      box-shadow: inset 0 2px 0 rgba(180, 83, 9, 0.72);
+    }
+
+    .dark .mushaf-sajdah-word {
+      box-shadow: inset 0 2px 0 rgba(251, 191, 36, 0.75);
+    }
+
+    /* Alt Boşluk (Sayfa Madalyonu & Müş'ir / Sonraki Sayfa İpucu) */
+    .mushaf-bottom-margin {
+      display: flex;
+      direction: rtl;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding-top: 0.55rem;
+      min-height: 2rem;
+    }
+
+    .mushaf-page-medallion {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      min-width: 2.35rem;
+      height: 1.7rem;
+      padding: 0 0.7rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(184, 134, 11, 0.62);
+      background: linear-gradient(180deg, rgba(255, 252, 244, 0.92), rgba(244, 232, 200, 0.85));
+      color: #78350f;
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow:
+        inset 0 0 0 2px rgba(6, 95, 70, 0.16),
+        0 2px 6px -2px rgba(55, 42, 18, 0.18);
+    }
+
+    .dark .mushaf-page-medallion {
+      border-color: rgba(245, 158, 11, 0.52);
+      background: linear-gradient(180deg, rgba(15, 36, 30, 0.95), rgba(8, 20, 17, 0.95));
+      color: #fde68a;
+      box-shadow:
+        inset 0 0 0 2px rgba(16, 185, 129, 0.18),
+        0 2px 8px -2px rgba(0, 0, 0, 0.5);
+    }
+
+    .mushaf-catchword {
+      position: absolute;
+      left: 0.25rem;
+      bottom: 0;
+      font-family: 'Scheherazade New', 'Amiri', serif;
+      font-size: clamp(13px, 2.3cqi, 16px);
+      color: rgba(120, 53, 15, 0.72);
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .dark .mushaf-catchword {
+      color: rgba(253, 230, 138, 0.65);
+    }
+
+    /* --------------------------------------------------------------------------
+       3. Sıfır-Kayma (Zero-Jitter) Etkileşimli Kelime Takibi (.mushaf-view)
+          Varsayılan .word-chip kart stillerini temiz biçimde geçersiz kılar
+       -------------------------------------------------------------------------- */
+    .mushaf-view .word-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      padding: 0 0.07em !important;
+      margin: 0 !important;
+      border: 0 !important;
+      border-radius: 0.26em;
+      background: transparent !important;
+      color: inherit;
+      font-family: inherit;
+      font-weight: 400 !important;
+      font-size: inherit;
+      line-height: 1.85 !important;
+      min-width: 0 !important;
+      box-shadow: none;
+      cursor: pointer;
+      scroll-margin-top: 110px;
+      scroll-margin-bottom: 130px;
+      transition: background-color 100ms ease, color 100ms ease, box-shadow 100ms ease;
+    }
+
+    .mushaf-view .word-chip .arabic-word-text {
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 400 !important;
+      letter-spacing: 0 !important;
+      line-height: inherit !important;
+      color: inherit;
+    }
+
+    .mushaf-view .word-chip:hover {
+      transform: none !important;
+      background-color: rgba(6, 95, 70, 0.10) !important;
+    }
+
+    .dark .mushaf-view .word-chip:hover {
+      background-color: rgba(16, 185, 129, 0.14) !important;
+    }
+
+    /* Aktif Ayetin Diğer Kelimeleri (yumuşak rehber zemin) */
+    .mushaf-view .word-chip.mushaf-active-ayah:not(.active-word) {
+      background-color: rgba(180, 83, 9, 0.06) !important;
+    }
+
+    .dark .mushaf-view .word-chip.mushaf-active-ayah:not(.active-word) {
+      background-color: rgba(251, 191, 36, 0.07) !important;
+    }
+
+    /* Aktif Kelime (ölçekleme/kayma yok, net çerçeve ve yüksek kontrast) */
+    .mushaf-view .word-chip.active-word {
+      transform: none !important;
+      background-color: rgba(6, 95, 70, 0.20) !important;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.72), 0 2px 8px -2px rgba(6, 95, 70, 0.35) !important;
+      z-index: 4;
+    }
+
+    .mushaf-view .word-chip.active-word .arabic-word-text {
+      color: #065f46 !important;
+    }
+
+    .dark .mushaf-view .word-chip.active-word {
+      background-color: rgba(245, 158, 11, 0.24) !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.72) !important;
+    }
+
+    .dark .mushaf-view .word-chip.active-word .arabic-word-text {
+      color: #fde68a !important;
+    }
+
+    /* Aktif Hatırlama (Active Recall) Maskeleme — tam kelime genişliğini korur */
+    .mushaf-view .word-chip.recall-masked {
+      position: relative;
+      background-color: rgba(180, 83, 9, 0.08) !important;
+      box-shadow: inset 0 0 0 1px rgba(180, 83, 9, 0.32) !important;
+      border-style: none !important;
+    }
+
+    .dark .mushaf-view .word-chip.recall-masked {
+      background-color: rgba(251, 191, 36, 0.09) !important;
+      box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.34) !important;
+    }
+
+    .mushaf-view .word-chip.recall-masked .arabic-word-text {
+      filter: blur(6px);
+      opacity: 0.14;
+    }
+
+    .mushaf-view .word-chip.recall-masked::after {
+      content: '•••';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.48em;
+      letter-spacing: 0.12em;
+      color: rgba(180, 83, 9, 0.72);
+      pointer-events: none;
+    }
+
+    .dark .mushaf-view .word-chip.recall-masked::after {
+      color: rgba(251, 191, 36, 0.7);
+    }
+
+    .mushaf-view .word-chip.recall-masked.active-word {
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.72), inset 0 0 0 1px rgba(180, 83, 9, 0.32) !important;
+    }
+
+    .mushaf-view .word-chip.recall-masked.active-word::after {
+      color: #065f46;
+    }
+
+    .dark .mushaf-view .word-chip.recall-masked.active-word::after {
+      color: #fde68a;
+    }
+
+    /* Zayıf / Hatırlayamadım Kelime Vurgusu (harekeyle çakışmaması için alt çizgi) */
+    .mushaf-view .word-chip.weak-word {
+      background-color: rgba(225, 29, 72, 0.08) !important;
+      box-shadow: inset 0 -2px 0 0 rgba(225, 29, 72, 0.80) !important;
+    }
+
+    .dark .mushaf-view .word-chip.weak-word {
+      background-color: rgba(244, 63, 94, 0.14) !important;
+      box-shadow: inset 0 -2px 0 0 rgba(251, 113, 133, 0.85) !important;
+    }
+
+    .mushaf-view .word-chip.weak-word.active-word {
+      box-shadow:
+        0 0 0 2px rgba(217, 119, 6, 0.72),
+        inset 0 -2px 0 0 rgba(225, 29, 72, 0.85) !important;
+    }
+
+    .mushaf-view .word-chip.weak-word::before {
+      display: none !important;
+    }
+
+    /* Kelime İçi Kur'an Vakıf / Secavend İşaretleri */
+    .mushaf-pause-mark {
+      color: #9f1239;
+      font-weight: 400;
+    }
+
+    .dark .mushaf-pause-mark {
+      color: #fbbf24;
+    }
+
+    /* --------------------------------------------------------------------------
+       4. Canlı Mushaf Meal & Hızlı Eylem Paneli (#mushafMealPanel)
+       -------------------------------------------------------------------------- */
+    .mushaf-meal-panel {
+      width: 100%;
+      max-width: 700px;
+      margin-inline: auto;
+      margin-top: 0.875rem;
+      border-radius: 1rem;
+      border: 1px solid #e6dfd1;
+      background-color: #ffffff;
+      box-shadow: 0 4px 16px -6px rgba(55, 42, 18, 0.12);
+      overflow: hidden;
+      color: #1e293b;
+    }
+
+    .dark .mushaf-meal-panel {
+      border-color: #1b3830;
+      background-color: #0f211c;
+      box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+      color: #e2e8f0;
+    }
+
+    .mushaf-meal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid #e6dfd1;
+      background: linear-gradient(90deg, rgba(6, 95, 70, 0.06), rgba(180, 83, 9, 0.05));
+    }
+
+    .dark .mushaf-meal-header {
+      border-bottom-color: #1b3830;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.09), rgba(245, 158, 11, 0.07));
+    }
+
+    .mushaf-meal-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .mushaf-meal-verse-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.18rem 0.55rem;
+      border-radius: 9999px;
+      background-color: #065f46;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .dark .mushaf-meal-verse-badge {
+      background-color: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+    }
+
+    .mushaf-meal-surah {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dark .mushaf-meal-surah {
+      color: #cbd5e1;
+    }
+
+    .mushaf-meal-modes {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem;
+      border-radius: 0.65rem;
+      border: 1px solid #e6dfd1;
+      background-color: #faf7f0;
+      gap: 0.18rem;
+    }
+
+    .dark .mushaf-meal-modes {
+      border-color: #1b3830;
+      background-color: #091512;
+    }
+
+    .mushaf-meal-mode-btn {
+      padding: 0.26rem 0.58rem;
+      border-radius: 0.48rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .mushaf-meal-mode-btn:hover:not(.is-active) {
+      color: #065f46;
+      background-color: rgba(6, 95, 70, 0.08);
+    }
+
+    .mushaf-meal-mode-btn.is-active {
+      background-color: #b45309;
+      color: #ffffff;
+    }
+
+    .dark .mushaf-meal-mode-btn {
+      color: #94a3b8;
+    }
+
+    .dark .mushaf-meal-mode-btn:hover:not(.is-active) {
+      color: #fde68a;
+      background-color: rgba(245, 158, 11, 0.12);
+    }
+
+    .dark .mushaf-meal-mode-btn.is-active {
+      background-color: #b45309;
+      color: #fef3c7;
+    }
+
+    .mushaf-meal-body {
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .mushaf-meal-text {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: #1e293b;
+    }
+
+    .dark .mushaf-meal-text {
+      color: #f1f5f9;
+    }
+
+    .mushaf-meal-page-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-height: 15rem;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+
+    .mushaf-meal-page-item {
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.65rem;
+      border: 1px solid transparent;
+      background-color: #faf7f0;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #334155;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .mushaf-meal-page-item.is-active {
+      border-color: rgba(6, 95, 70, 0.42);
+      background-color: #ecfdf5;
+      color: #064e3b;
+    }
+
+    .dark .mushaf-meal-page-item {
+      background-color: #091512;
+      color: #cbd5e1;
+    }
+
+    .dark .mushaf-meal-page-item.is-active {
+      border-color: rgba(16, 185, 129, 0.45);
+      background-color: rgba(6, 95, 70, 0.28);
+      color: #f8fafc;
+    }
+
+    .mushaf-meal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .mushaf-meal-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.36rem 0.72rem;
+      border-radius: 0.625rem;
+      border: 1px solid #e6dfd1;
+      background-color: #faf7f0;
+      color: #065f46;
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .mushaf-meal-action-btn:hover {
+      border-color: #065f46;
+      background-color: #ecfdf5;
+    }
+
+    .dark .mushaf-meal-action-btn {
+      border-color: #1b3830;
+      background-color: #091512;
+      color: #6ee7b7;
+    }
+
+    .dark .mushaf-meal-action-btn:hover {
+      border-color: #10b981;
+      background-color: #064e3b;
+    }
+
+    /* Seçili Kelime İnceleme ve Hatırlayamadım Çubuğu */
+    .mushaf-selected-word-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+      padding: 0.65rem 1rem;
+      border-top: 1px solid #e6dfd1;
+      background-color: #faf7f0;
+    }
+
+    .dark .mushaf-selected-word-bar {
+      border-top-color: #1b3830;
+      background-color: #091512;
+    }
+
+    .mushaf-selected-word-info {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem 0.65rem;
+      min-width: 0;
+    }
+
+    .mushaf-selected-word-arabic {
+      font-family: 'Scheherazade New', 'Amiri Quran', 'Amiri', serif;
+      font-size: 1.35rem;
+      line-height: 1.4;
+      color: #065f46;
+    }
+
+    .dark .mushaf-selected-word-arabic {
+      color: #fde68a;
+    }
+
+    .mushaf-selected-word-translit {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #b45309;
+    }
+
+    .dark .mushaf-selected-word-translit {
+      color: #fbbf24;
+    }
+
+    .mushaf-selected-word-meaning {
+      font-size: 0.82rem;
+      color: #334155;
+    }
+
+    .dark .mushaf-selected-word-meaning {
+      color: #cbd5e1;
+    }
+
+    .mushaf-weak-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.36rem 0.72rem;
+      border-radius: 0.625rem;
+      border: 1px solid rgba(225, 29, 72, 0.38);
+      background-color: #fff1f2;
+      color: #be123c;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .mushaf-weak-toggle-btn:hover {
+      background-color: #ffe4e6;
+      border-color: #e11d48;
+    }
+
+    .mushaf-weak-toggle-btn.is-weak {
+      background-color: #e11d48;
+      border-color: #e11d48;
+      color: #ffffff;
+    }
+
+    .dark .mushaf-weak-toggle-btn {
+      border-color: rgba(251, 113, 133, 0.42);
+      background-color: rgba(76, 5, 25, 0.48);
+      color: #fecdd3;
+    }
+
+    .dark .mushaf-weak-toggle-btn:hover {
+      background-color: rgba(136, 19, 55, 0.65);
+    }
+
+    .dark .mushaf-weak-toggle-btn.is-weak {
+      background-color: #be123c;
+      border-color: #fb7185;
+      color: #ffffff;
+    }
+
+    /* Ek Hizib/Durak/Madalyon/Meal Satır Düzeni Yardımcıları */
+    .mushaf-line-slot {
+      width: 100%;
+    }
+
+    .mushaf-surah-band-ornament {
+      width: clamp(16px, 2.8cqi, 22px);
+      height: clamp(16px, 2.8cqi, 22px);
+      color: #b8860b;
+      flex-shrink: 0;
+    }
+
+    .dark .mushaf-surah-band-ornament {
+      color: #fcd34d;
+    }
+
+    .mushaf-margin-svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .mushaf-margin-ar {
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      font-size: 0.72rem;
+      line-height: 1.15;
+    }
+
+    .mushaf-medallion-tr {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+
+    .mushaf-meal-active-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .mushaf-meal-page-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mushaf-meal-row-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .mushaf-meal-row-text {
+      display: block;
+    }
+
+    /* --------------------------------------------------------------------------
+       5. Diyanet Secavend (Vakıf / Durak) & Ayn (Rükû) İşaretleri
+       -------------------------------------------------------------------------- */
+    .mushaf-margin-badge.is-ruku {
+      border-color: rgba(159, 18, 57, 0.36);
+      background: rgba(255, 241, 242, 0.72);
+      color: #9f1239;
+    }
+
+    .dark .mushaf-margin-badge.is-ruku {
+      border-color: rgba(251, 113, 133, 0.45);
+      background: rgba(76, 5, 25, 0.5);
+      color: #fda4af;
+    }
+
+    .mushaf-secavend {
+      position: absolute;
+      top: -0.06em;
+      left: -0.08em;
+      pointer-events: none;
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      font-size: 0.45em;
+      font-weight: 700;
+      line-height: 1;
+      z-index: 5;
+      white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(251, 246, 233, 0.92);
+    }
+
+    .mushaf-durak-secavend {
+      position: absolute;
+      top: -0.58em;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      font-size: 0.56em;
+      font-weight: 700;
+      line-height: 1;
+      z-index: 6;
+      white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(251, 246, 233, 0.92);
+    }
+
+    .dark .mushaf-secavend,
+    .dark .mushaf-durak-secavend {
+      text-shadow: 0 1px 2px rgba(8, 20, 17, 0.9);
+    }
+
+    .mushaf-secavend.is-must,
+    .mushaf-secavend.is-forbid,
+    .mushaf-durak-secavend.is-must,
+    .mushaf-durak-secavend.is-forbid {
+      color: #b91c1c;
+    }
+
+    .dark .mushaf-secavend.is-must,
+    .dark .mushaf-secavend.is-forbid,
+    .dark .mushaf-durak-secavend.is-must,
+    .dark .mushaf-durak-secavend.is-forbid {
+      color: #fda4af;
+    }
+
+    .mushaf-secavend.is-stop,
+    .mushaf-durak-secavend.is-stop {
+      color: #065f46;
+    }
+
+    .dark .mushaf-secavend.is-stop,
+    .dark .mushaf-durak-secavend.is-stop {
+      color: #6ee7b7;
+    }
+
+    .mushaf-secavend.is-ruku,
+    .mushaf-durak-secavend.is-ruku {
+      color: #9f1239;
+    }
+
+    .dark .mushaf-secavend.is-ruku,
+    .dark .mushaf-durak-secavend.is-ruku {
+      color: #fb7185;
+    }
+
+    .mushaf-secavend.is-choice,
+    .mushaf-secavend.is-pass,
+    .mushaf-durak-secavend.is-choice,
+    .mushaf-durak-secavend.is-pass {
+      color: #92400e;
+    }
+
+    .dark .mushaf-secavend.is-choice,
+    .dark .mushaf-secavend.is-pass,
+    .dark .mushaf-durak-secavend.is-choice,
+    .dark .mushaf-durak-secavend.is-pass {
+      color: #fcd34d;
+    }
+
+    .mushaf-view .word-chip.recall-masked .mushaf-secavend {
+      opacity: 0;
+    }
+
+    .mushaf-secavend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(180, 148, 86, 0.42);
+      background: rgba(250, 245, 232, 0.92);
+      color: #78350f;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .dark .mushaf-secavend-pill {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(15, 36, 30, 0.88);
+      color: #fde68a;
+    }
+
+    .mushaf-secavend-pill-sym {
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .mushaf-secavend-legend {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .mushaf-secavend-legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .mushaf-secavend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.58rem 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid #e6dfd1;
+      background-color: #faf7f0;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: #334155;
+    }
+
+    .dark .mushaf-secavend-item {
+      border-color: #1b3830;
+      background-color: #0b1b17;
+      color: #cbd5e1;
+    }
+
+    .mushaf-secavend-sym {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.25rem;
+      height: 2.25rem;
+      padding: 0 0.35rem;
+      border-radius: 0.625rem;
+      border: 1px solid rgba(180, 148, 86, 0.45);
+      background: #ffffff;
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .dark .mushaf-secavend-sym {
+      border-color: rgba(16, 185, 129, 0.32);
+      background: #0f241e;
+    }
+
+    .mushaf-secavend-sym.is-must,
+    .mushaf-secavend-sym.is-forbid {
+      color: #b91c1c;
+    }
+
+    .dark .mushaf-secavend-sym.is-must,
+    .dark .mushaf-secavend-sym.is-forbid {
+      color: #fda4af;
+    }
+
+    .mushaf-secavend-sym.is-stop {
+      color: #065f46;
+    }
+
+    .dark .mushaf-secavend-sym.is-stop {
+      color: #6ee7b7;
+    }
+
+    .mushaf-secavend-sym.is-ruku {
+      color: #9f1239;
+    }
+
+    .dark .mushaf-secavend-sym.is-ruku {
+      color: #fb7185;
+    }
+
+    .mushaf-secavend-sym.is-choice,
+    .mushaf-secavend-sym.is-pass {
+      color: #92400e;
+    }
+
+    .dark .mushaf-secavend-sym.is-choice,
+    .dark .mushaf-secavend-sym.is-pass {
+      color: #fcd34d;
+    }
   </style>
 </head>
 <body class="bg-ivoryBg text-slate-800 dark:bg-nightBg dark:text-slate-100 min-h-screen flex flex-col pb-24 lg:pb-0 transition-colors duration-200 selection:bg-emerald-200 selection:text-emerald-950">
@@ -343,7 +1902,7 @@
               Adıyla
             </div>
             <div class="mt-2.5 flex justify-center">
-              <button id="focusWeakWordBtn" type="button" class="px-3 py-1 rounded-full text-xs font-semibold border border-white/20 bg-black/25 hover:bg-rose-600/80 hover:border-rose-300/60 text-emerald-100 transition inline-flex items-center gap-1.5" title="Bu kelimeyi hatırlayamadıklarım arasına ekle veya kaldır">
+              <button id="focusWeakWordBtn" type="button" class="hidden px-3 py-1 rounded-full text-xs font-semibold border border-white/20 bg-black/25 hover:bg-rose-600/80 hover:border-rose-300/60 text-emerald-100 transition inline-flex items-center gap-1.5" title="Bu kelimeyi hatırlayamadıklarım arasına ekle veya kaldır">
                 <span id="focusWeakWordDot" class="w-2 h-2 rounded-full bg-rose-400 hidden"></span>
                 <span id="focusWeakWordText">Hatırlayamadım</span>
               </button>
@@ -648,10 +2207,22 @@
           </button>
         </div>
 
+        <!-- Sayfa Modu Bilgi & Hızlı Geçiş Çubuğu -->
+        <div id="pageDisplayModeBar" class="page-display-bar hidden">
+          <div id="pageDisplayMeta" class="page-display-meta">1. Sayfa • 1. Cüz • Fatiha</div>
+          <div class="page-display-nav">
+            <button id="pageBarPrevBtn" type="button" class="page-display-nav-btn">‹ Önceki</button>
+            <button id="pageBarNextBtn" type="button" class="page-display-nav-btn">Sonraki ›</button>
+          </div>
+        </div>
+
         <!-- Ayet Listesi -->
         <div id="versesListContainer" class="space-y-4">
           <!-- JS ile doldurulacak -->
         </div>
+
+        <!-- Mushaf Modu Alt Meal & Seçili Kelime Paneli -->
+        <section id="mushafMealPanel" class="hidden" aria-live="polite"></section>
 
         <!-- Sayfa Modu Alt Sayfa Geçiş Çubuğu -->
         <div id="bottomPageNav" class="hidden rounded-2xl bg-ivoryCard dark:bg-nightCard border border-ivoryBorder dark:border-nightBorder p-3.5 flex items-center justify-between gap-2 shadow-xs">
@@ -1656,6 +3227,7 @@
       mediaSessionArtworkUrl: null,
       lastScrolledVerseUid: null,
       lastScrollTimestamp: 0,
+      pageDisplayMode: 'mushaf',
       showTranslit: true,
       showWordMeaning: true,
       recallEnabled: false,
@@ -1809,7 +3381,12 @@
       loadingSpinner: document.getElementById('loadingSpinner'),
       feedbackMessage: document.getElementById('feedbackMessage'),
       retryLoadBtn: document.getElementById('retryLoadBtn'),
+      pageDisplayModeBar: document.getElementById('pageDisplayModeBar'),
+      pageDisplayMeta: document.getElementById('pageDisplayMeta'),
+      pageBarPrevBtn: document.getElementById('pageBarPrevBtn'),
+      pageBarNextBtn: document.getElementById('pageBarNextBtn'),
       versesListContainer: document.getElementById('versesListContainer'),
+      mushafMealPanel: document.getElementById('mushafMealPanel'),
       bottomPageNav: document.getElementById('bottomPageNav'),
       bottomPrevPageBtn: document.getElementById('bottomPrevPageBtn'),
       bottomPageLabel: document.getElementById('bottomPageLabel'),
@@ -2199,7 +3776,9 @@
           : 0;
         updateFocusCardForVerse(activeVerse, activeWordIdx);
       }
+      updateFocusWeakWordButtonUI();
       syncInlineVerseWordActionBar();
+      if (typeof syncMushafMealPanel === 'function') syncMushafMealPanel();
     }
 
     function saveWeakWordsMap() {
@@ -2254,7 +3833,8 @@
       const info = state.focusedWordInfo;
       const verse = info ? state.verses[info.verseIdx] : null;
       const word = verse ? verse.words[info.wordIdx] : null;
-      const canMark = !state.isPlayingIntro &&
+      const canMark = Boolean(state.recallEnabled) &&
+        !state.isPlayingIntro &&
         Boolean(verse && word) &&
         !isWordMaskedByRecall(verse, word, info.wordIdx);
 
@@ -2280,6 +3860,7 @@
       document.querySelectorAll('.verse-word-action-bar').forEach((el) => {
         el.classList.add('hidden');
       });
+      if (!state.recallEnabled) return;
       const sel = state.inlineActionWord;
       if (!sel) return;
       const verse = state.verses[sel.verseIdx];
@@ -2320,6 +3901,7 @@
         };
       }
       syncInlineVerseWordActionBar();
+      if (typeof syncMushafMealPanel === 'function') syncMushafMealPanel();
     }
 
     function toggleWeakWord(verseKey, position) {
@@ -2397,6 +3979,7 @@
       updateRepeatUI();
       syncInlineVerseWordActionBar();
       updateFocusWeakWordButtonUI();
+      if (typeof syncMushafMealPanel === 'function') syncMushafMealPanel();
     }
 
     function formatVerseShortLabel(verse) {
@@ -2709,7 +4292,11 @@
       dom.ottomanControlPanel.classList.toggle('hidden', !isOttoman);
       dom.surahHeaderBanner.classList.toggle('hidden', isOttoman);
       dom.bottomPageNav.classList.toggle('hidden', !isPage);
+      if (isSurah && dom.versesListContainer) {
+        dom.versesListContainer.classList.remove('mushaf-view');
+      }
 
+      updatePageDisplayModeUI();
       updateEndActionUI();
 
       if (triggerLoad) {
@@ -2832,30 +4419,255 @@
       }
     }
 
+    const HAFS_SEKTE_VERSE_KEYS = new Set(['18:1', '36:52', '75:27', '83:14']);
+
+    const DIYANET_SECAVEND_META = {
+      mim: {
+        code: 'mim',
+        symbol: 'م',
+        name: 'Mim (Vakf-ı Lâzım)',
+        rule: 'Durulması zorunludur; geçilirse mana bozulabilir.',
+        tone: 'must'
+      },
+      ti: {
+        code: 'ti',
+        symbol: 'ط',
+        name: 'Tı (Vakf-ı Mutlak)',
+        rule: 'Mana tamamlanmıştır; durmak evlâdır (tercih edilir).',
+        tone: 'stop'
+      },
+      cim: {
+        code: 'cim',
+        symbol: 'ج',
+        name: 'Cim (Vakf-ı Câiz)',
+        rule: 'Durmak da geçmek de caizdir; durmak evlâdır.',
+        tone: 'choice'
+      },
+      ze: {
+        code: 'ze',
+        symbol: 'ز',
+        name: 'Ze (Vakf-ı Mücevvez)',
+        rule: 'Geçmek evlâdır; nefes kesilirse durulabilir.',
+        tone: 'pass'
+      },
+      sad: {
+        code: 'sad',
+        symbol: 'ص',
+        name: 'Sad (Vakf-ı Murahhas)',
+        rule: 'Ayet uzunluğu sebebiyle durmaya ruhsat vardır; geçmek evlâdır.',
+        tone: 'pass'
+      },
+      kaf: {
+        code: 'kaf',
+        symbol: 'ق',
+        name: 'Kaf (Kîle Aleyhi’l-Vakf)',
+        rule: 'Durulabilir ancak geçmek tercih edilir.',
+        tone: 'pass'
+      },
+      kif: {
+        code: 'kif',
+        symbol: 'قف',
+        name: 'Kıf (Dur)',
+        rule: 'Mananın netleşmesi için burada durulması uygundur.',
+        tone: 'stop'
+      },
+      la: {
+        code: 'la',
+        symbol: 'لا',
+        name: 'Lâ (Vakf-ı Memnû)',
+        rule: 'Durulmaz, geçilir. Zaruretle durulursa geriden alınır.',
+        tone: 'forbid'
+      },
+      ayn: {
+        code: 'ayn',
+        symbol: 'ع',
+        name: 'Ayn (Rükû / Bölüm Durağı)',
+        rule: 'Konu bütünlüğü / rükû bölümü sonunu gösterir.',
+        tone: 'ruku'
+      },
+      muanaka: {
+        code: 'muanaka',
+        symbol: '∴',
+        name: 'Muânaka (Üç Nokta)',
+        rule: 'İki işaretten birinde durulup diğerinden geçilir.',
+        tone: 'choice'
+      },
+      sekte: {
+        code: 'sekte',
+        symbol: 'سكتة',
+        name: 'Sekte',
+        rule: 'Nefes almadan çok kısa ses kesilip devam edilir.',
+        tone: 'must'
+      },
+      vakfe: {
+        code: 'vakfe',
+        symbol: 'وقفة',
+        name: 'Vakfe',
+        rule: 'Sekteten biraz daha uzun durulur ama nefes alınmaz.',
+        tone: 'must'
+      },
+      kila: {
+        code: 'kila',
+        symbol: 'قلى',
+        name: 'Kılâ (el-Vakfu Evlâ)',
+        rule: 'Durmak geçmekten daha evlâdır.',
+        tone: 'stop'
+      },
+      sila: {
+        code: 'sila',
+        symbol: 'صلى',
+        name: 'Sılâ (el-Vaslu Evlâ)',
+        rule: 'Geçmek durmaktan daha evlâdır.',
+        tone: 'choice'
+      }
+    };
+
+    const SECAVEND_CODEPOINT_MAP = {
+      '\u0615': 'ti',
+      '\u0617': 'ze',
+      '\u08D5': 'sad',
+      '\u08D6': 'ayn',
+      '\u08D7': 'kaf',
+      '\u08DD': 'sekte',
+      '\u08DE': 'kif',
+      '\u08DF': 'vakfe',
+      '\u06D8': 'mim',
+      '\u06D9': 'la',
+      '\u06DA': 'cim',
+      '\u06DB': 'muanaka',
+      '\u06D7': 'kila',
+      '\u06D6': 'sila'
+    };
+
+    const SECAVEND_LITERAL_TOKEN_MAP = {
+      'قف': 'kif',
+      'سكتة': 'sekte',
+      'سكته': 'sekte',
+      'وقفة': 'vakfe',
+      'وقفه': 'vakfe',
+      'قلى': 'kila',
+      'صلى': 'sila',
+      'لا': 'la',
+      'ط': 'ti',
+      'م': 'mim',
+      'ج': 'cim',
+      'ز': 'ze',
+      'ص': 'sad',
+      'ق': 'kaf',
+      'ع': 'ayn',
+      '∴': 'muanaka',
+      'س': 'sekte'
+    };
+
+    function deduplicateSecavendMarks(marks) {
+      if (!Array.isArray(marks) || marks.length === 0) return [];
+      const seen = new Set();
+      const out = [];
+      for (let i = 0; i < marks.length; i++) {
+        const m = marks[i];
+        if (!m || !m.code || seen.has(m.code)) continue;
+        seen.add(m.code);
+        out.push(m);
+      }
+      return out;
+    }
+
+    function extractSecavendMarksFromText(rawText, verseKey = '', isStandalonePause = false) {
+      const str = String(rawText || '').trim();
+      if (!str) return [];
+      const found = [];
+
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        const mapped = SECAVEND_CODEPOINT_MAP[ch];
+        if (mapped && DIYANET_SECAVEND_META[mapped]) {
+          found.push(DIYANET_SECAVEND_META[mapped]);
+        } else if (ch === '\u06DC') {
+          const isTrailingSeen = /[\u06DC][\u064B-\u065F\u0670\u0615\u0617\u06D6-\u06DB\u08D4-\u08E1\s]*$/.test(str);
+          if (isStandalonePause || HAFS_SEKTE_VERSE_KEYS.has(verseKey) || isTrailingSeen) {
+            found.push(DIYANET_SECAVEND_META.sekte);
+          }
+        }
+      }
+
+      if (isStandalonePause && found.length === 0) {
+        const cleaned = str.replace(/[\u064B-\u065F\u0670\s]+/g, '');
+        const litCode = SECAVEND_LITERAL_TOKEN_MAP[cleaned];
+        if (litCode && DIYANET_SECAVEND_META[litCode]) {
+          found.push(DIYANET_SECAVEND_META[litCode]);
+        }
+      }
+
+      return deduplicateSecavendMarks(found);
+    }
+
+    function stripRawPauseCharsFromWord(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/[\u0615\u0617\u06D6-\u06DB\u08D4-\u08E1]/g, '')
+        .replace(/[\u06DC]+(?=\s|$)/g, '');
+    }
+
     function buildVerseObject({ arAyah, trText, qVerse, fallbackSurahNumber, fallbackPageNumber }) {
       const surahNum = (arAyah.surah && arAyah.surah.number) || fallbackSurahNumber || 1;
       const surahMeta = state.surahs.find((s) => s.number === surahNum) || FALLBACK_SURAHS[0];
       const numInSurah = arAyah.numberInSurah;
       const pageNumber = arAyah.page || (qVerse && qVerse.page_number) || fallbackPageNumber || surahMeta.startPage || 1;
       const juzNumber = arAyah.juz || (qVerse && qVerse.juz_number) || getJuzForPage(pageNumber);
+      const rukuNumber = Number(arAyah?.ruku) || Number(qVerse?.ruku_number) || null;
       const verseKey = `${surahNum}:${numInSurah}`;
       const uid = `${surahNum}-${numInSurah}`;
 
       const cleanArabicText = stripLeadingBasmalahIfNeeded(arAyah.text || '', surahNum, numInSurah);
 
       let words = [];
+      let endToken = null;
+      const endAttachedPauses = [];
       const simpleTokens = tokenizeSimpleArabicPreservingMarks(cleanArabicText);
       if (qVerse && Array.isArray(qVerse.words)) {
-        const actualWords = qVerse.words.filter((w) => w.char_type_name === 'word');
+        const actualWords = [];
+        const pauseTokensPerWord = [];
+        for (let i = 0; i < qVerse.words.length; i++) {
+          const tok = qVerse.words[i];
+          if (!tok) continue;
+          if (tok.char_type_name === 'word') {
+            actualWords.push(tok);
+            pauseTokensPerWord.push([]);
+          } else if (tok.char_type_name === 'end') {
+            endToken = tok;
+          } else if (tok.char_type_name === 'pause') {
+            if (endToken) {
+              endAttachedPauses.push(tok);
+            } else if (pauseTokensPerWord.length > 0) {
+              pauseTokensPerWord[pauseTokensPerWord.length - 1].push(tok);
+            }
+          }
+        }
+
         const resolvedMeanings = resolveTurkishWordMeanings(actualWords);
         const alignedSimpleTokens = alignSimpleTokensToQcomWords(simpleTokens, actualWords);
         words = actualWords.map((w, wIdx) => {
           const arWord = (alignedSimpleTokens && alignedSimpleTokens[wIdx])
             ? alignedSimpleTokens[wIdx]
-            : (w.text_uthmani || '');
+            : (w.text_imlaei || w.text_uthmani || '');
           const rawTr = w.transliteration && w.transliteration.text ? w.transliteration.text : '';
           const trWord = toTurkishTransliteration(rawTr, arWord);
           const meWord = resolvedMeanings[wIdx] || '';
+
+          const attachedPauses = pauseTokensPerWord[wIdx] || [];
+          const indopakInline = extractSecavendMarksFromText(w.text_indopak_nastaleeq || w.text_indopak || '', verseKey, false);
+          const indopakPauses = attachedPauses.flatMap((p) =>
+            extractSecavendMarksFromText(p.text_indopak_nastaleeq || p.text_indopak || '', verseKey, true)
+          );
+          const indopakAll = deduplicateSecavendMarks([...indopakInline, ...indopakPauses]);
+
+          const uthmaniInline = extractSecavendMarksFromText(w.text_uthmani || '', verseKey, false);
+          const uthmaniPauses = attachedPauses.flatMap((p) =>
+            extractSecavendMarksFromText(p.text_uthmani || p.text_indopak_nastaleeq || p.text_indopak || '', verseKey, true)
+          );
+          const uthmaniAll = deduplicateSecavendMarks([...uthmaniInline, ...uthmaniPauses]);
+          const pauseMarks = indopakAll.length > 0 ? indopakAll : uthmaniAll;
+
           return {
             id: `${uid}-${wIdx + 1}`,
             position: Number(w.position) || (wIdx + 1),
@@ -2865,6 +4677,8 @@
             arabic: arWord,
             translit: trWord,
             meaning: meWord,
+            pauseMarks,
+            lineNumber: Number(w.line_number) || null,
             relStart: wIdx / Math.max(1, actualWords.length),
             relEnd: (wIdx + 1) / Math.max(1, actualWords.length)
           };
@@ -2884,10 +4698,27 @@
           arabic: tok,
           translit: '',
           meaning: lookupVerifiedTurkishMeaning(tok, null),
+          pauseMarks: extractSecavendMarksFromText(tok, verseKey, false),
           relStart: wIdx / Math.max(1, splitTokens.length),
           relEnd: (wIdx + 1) / Math.max(1, splitTokens.length)
         }));
       }
+
+      const endIndopak = endToken
+        ? extractSecavendMarksFromText(endToken.text_indopak_nastaleeq || endToken.text_indopak || '', verseKey, false)
+        : [];
+      const endExtraIndopak = endAttachedPauses.flatMap((p) =>
+        extractSecavendMarksFromText(p.text_indopak_nastaleeq || p.text_indopak || '', verseKey, true)
+      );
+      const endUthmani = endToken
+        ? extractSecavendMarksFromText(endToken.text_uthmani || '', verseKey, false)
+        : [];
+      const endExtraUthmani = endAttachedPauses.flatMap((p) =>
+        extractSecavendMarksFromText(p.text_uthmani || p.text_indopak_nastaleeq || p.text_indopak || '', verseKey, true)
+      );
+      const endPauseMarks = (endIndopak.length + endExtraIndopak.length) > 0
+        ? deduplicateSecavendMarks([...endIndopak, ...endExtraIndopak])
+        : deduplicateSecavendMarks([...endUthmani, ...endExtraUthmani]);
 
       const weights = words.map((w) => Math.max(2, w.arabic.replace(/[\u064B-\u065F\u0670]/g, '').length));
       const totalW = weights.reduce((a, b) => a + b, 0) || 1;
@@ -2906,9 +4737,15 @@
         numberInSurah: numInSurah,
         pageNumber,
         juzNumber,
+        rukuNumber,
         verseKey,
         arabicText: cleanArabicText,
         diyanetTranslation: trText || '',
+        endLineNumber: Number(endToken?.line_number) || null,
+        endPauseMarks,
+        hizbNumber: Number(qVerse?.hizb_number) || null,
+        rubNumber: Number(qVerse?.rub_el_hizb_number) || null,
+        sajdahNumber: qVerse?.sajdah_number ?? null,
         words
       };
     }
@@ -2931,9 +4768,9 @@
       const numInSurah = Number(parts[1]) || Number(qVerse?.verse_number) || 1;
       const pageNum = Number(qVerse?.page_number) || fallbackPageNumber || 1;
       const juzNum = Number(qVerse?.juz_number) || getJuzForPage(pageNum);
-      const arText = qVerse?.text_uthmani ||
+      const arText = qVerse?.text_imlaei || qVerse?.text_uthmani ||
         (Array.isArray(qVerse?.words)
-          ? qVerse.words.filter((w) => w.char_type_name === 'word').map((w) => w.text_uthmani || '').join(' ')
+          ? qVerse.words.filter((w) => w.char_type_name === 'word').map((w) => w.text_imlaei || w.text_uthmani || '').join(' ')
           : '');
       return buildVerseObject({
         arAyah: {
@@ -2941,6 +4778,7 @@
           numberInSurah: numInSurah,
           page: pageNum,
           juz: juzNum,
+          ruku: Number(qVerse?.ruku_number) || null,
           text: arText
         },
         trText: extractCleanQcomTranslation(qVerse),
@@ -2991,6 +4829,12 @@
       dom.bottomPageLabel.textContent = `${pageNumber}. Sayfa / 604 (${juz}. Cüz)`;
       dom.bottomPrevPageBtn.disabled = pageNumber <= 1;
       dom.bottomNextPageBtn.disabled = pageNumber >= 604;
+      if (dom.pageDisplayMeta) {
+        dom.pageDisplayMeta.textContent = `${pageNumber}. Sayfa • ${juz}. Cüz • ${surahSummary}`;
+      }
+      if (dom.pageBarPrevBtn) dom.pageBarPrevBtn.disabled = pageNumber <= 1;
+      if (dom.pageBarNextBtn) dom.pageBarNextBtn.disabled = pageNumber >= 604;
+      updatePageDisplayModeUI();
     }
 
     async function loadSurahData(surahNumber, autoPlayOnReady = false) {
@@ -3015,7 +4859,7 @@
       try {
         const [alquranRes, qcomWordsRes] = await Promise.all([
           fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${clampedSurah}/editions/quran-simple,tr.diyanet`, 11000).catch(() => null),
-          fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_chapter/${clampedSurah}?language=tr&words=true&translations=77&fields=text_uthmani,page_number,juz_number&word_fields=text_uthmani,transliteration&per_page=300`, 11000).catch(() => null)
+          fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_chapter/${clampedSurah}?mushaf=1&language=tr&words=true&translations=77&fields=text_uthmani,text_imlaei,page_number,juz_number,hizb_number,rub_el_hizb_number,ruku_number,sajdah_number&word_fields=text_uthmani,text_imlaei,text_indopak,text_indopak_nastaleeq,line_number,char_type_name,transliteration&per_page=300`, 11000).catch(() => null)
         ]);
 
         if (loadToken !== state.activeLoadToken) return;
@@ -3097,7 +4941,7 @@
       const [arPageRes, trPageRes, qcomPageRes] = await Promise.all([
         fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/quran-simple`, 11000).catch(() => null),
         fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/tr.diyanet`, 11000).catch(() => null),
-        fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_page/${p}?language=tr&words=true&translations=77&fields=text_uthmani,page_number,juz_number&word_fields=text_uthmani,transliteration&per_page=50`, 11000).catch(() => null)
+        fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_page/${p}?mushaf=1&language=tr&words=true&translations=77&fields=text_uthmani,text_imlaei,page_number,juz_number,hizb_number,rub_el_hizb_number,ruku_number,sajdah_number&word_fields=text_uthmani,text_imlaei,text_indopak,text_indopak_nastaleeq,line_number,char_type_name,transliteration&per_page=50`, 11000).catch(() => null)
       ]);
 
       const arabicAyahs = arPageRes?.data?.ayahs;
@@ -3349,70 +5193,1229 @@
       return banner;
     }
 
-    function renderVersesList() {
-      resetRecallReveals();
-      state.inlineActionWord = null;
-      dom.versesListContainer.innerHTML = '';
+    /**
+         * ============================================================================
+         * DİYANET 15 SATIR MUSHAF GÖRÜNÜMÜ, SÜSLEMELER & CANLI MEAL/KELİME ŞERİDİ
+         * ============================================================================
+         */
 
-      state.verses.forEach((verse, vIdx) => {
-        // Osmanlı ezber modunda her yeni sayfa başlangıcında HAM / HAS sayfa ayırıcı başlık göster
-        if (state.viewMode === 'ottoman' && (vIdx === 0 || state.verses[vIdx - 1].pageNumber !== verse.pageNumber)) {
-          const isHam = verse.ottomanRole === 'ham';
-          const pageHeader = document.createElement('div');
-          pageHeader.id = `ottoman-page-divider-${verse.pageNumber}`;
-          pageHeader.className = isHam
-            ? 'scroll-mt-24 rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-50/90 to-ivoryCard dark:from-amber-500/20 dark:via-nightCard dark:to-nightCard border-2 border-amber-500/50 p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-xs'
-            : 'scroll-mt-24 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-emerald-50/70 to-ivoryCard dark:from-emerald-900/30 dark:via-nightCard dark:to-nightCard border border-emeraldBrand/35 p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-xs';
-          const roleText = isHam
-            ? 'HAM SAYFA (Bugünkü Yeni Ezber)'
-            : `${verse.ottomanHasOrder}. HAS SAYFA (Önceki Ezber / Pekiştirme)`;
-          pageHeader.innerHTML = `
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${isHam ? 'bg-amber-500 text-white' : 'bg-emeraldBrand text-white'}">
-                ${verse.pageNumber}. Sayfa
-              </span>
-              <div>
-                <div class="text-xs font-bold text-slate-900 dark:text-white">${roleText}</div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">${verse.juzNumber}. Cüz • ${verse.surahTurkishName} Suresi</div>
-              </div>
-            </div>
-            <button type="button" data-ott-page-start-idx="${vIdx}" class="ott-page-play-btn px-3 py-1.5 rounded-xl bg-ivoryCard dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder hover:border-emeraldBrand text-xs font-semibold text-emeraldBrand dark:text-emerald-300 transition flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <span>Bu Sayfadan Başlat</span>
-            </button>
-          `;
-          dom.versesListContainer.appendChild(pageHeader);
+        // Standart Diyanet Mushafı Sure Nüzul Yerleri ('M' = Mekki / مكية, 'D' = Medeni / مدنية)
+        const SURAH_REVELATION_PLACE = [
+          'M', 'D', 'D', 'D', 'D', 'M', 'M', 'D', 'D', 'M', // 1 - 10
+          'M', 'M', 'D', 'M', 'M', 'M', 'M', 'M', 'M', 'M', // 11 - 20
+          'M', 'D', 'M', 'D', 'M', 'M', 'M', 'M', 'M', 'M', // 21 - 30
+          'M', 'M', 'D', 'M', 'M', 'M', 'M', 'M', 'M', 'M', // 31 - 40
+          'M', 'M', 'M', 'M', 'M', 'M', 'D', 'D', 'D', 'M', // 41 - 50
+          'M', 'M', 'M', 'M', 'D', 'M', 'D', 'D', 'D', 'D', // 51 - 60
+          'D', 'D', 'D', 'D', 'D', 'D', 'M', 'M', 'M', 'M', // 61 - 70
+          'M', 'M', 'M', 'M', 'M', 'D', 'M', 'M', 'M', 'M', // 71 - 80
+          'M', 'M', 'M', 'M', 'M', 'M', 'M', 'M', 'M', 'M', // 81 - 90
+          'M', 'M', 'M', 'M', 'M', 'M', 'M', 'D', 'D', 'M', // 91 - 100
+          'M', 'M', 'M', 'M', 'M', 'M', 'M', 'M', 'M', 'D', // 101 - 110
+          'M', 'M', 'M', 'M'                                // 111 - 114
+        ];
+
+        // Diyanet Mushafı Tilavet Secdesi Ayetleri (14 Secde)
+        const DIYANET_SAJDAH_KEYS = new Set([
+          '7:206', '13:15', '16:50', '17:109', '19:58', '22:18', '25:60',
+          '27:26', '32:15', '38:24', '41:38', '53:62', '84:21', '96:19'
+        ]);
+
+        const MUSHAF_MEAL_STORAGE_KEY = 'kuranEzber_mushafMealMode';
+        let mushafMealModeFallback = 'active';
+        let mushafResizeTimerId = null;
+
+        function escapeMushafHtml(str) {
+          if (str === null || str === undefined) return '';
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
         }
 
-        // Sayfa veya Osmanlı modunda yeni bir sure başlıyorsa veya sayfa bir surenin ortasından başlıyorsa bilgilendirici başlık ekle
-        if (state.viewMode !== 'surah') {
-          if (verse.numberInSurah === 1) {
-            dom.versesListContainer.appendChild(createInlineSurahDivider(verse));
-          } else if (vIdx === 0 || state.verses[vIdx - 1].surahNumber !== verse.surahNumber) {
-            const contNote = document.createElement('div');
-            contNote.className = 'px-3.5 py-2 rounded-xl bg-ivoryCard/80 dark:bg-nightCard/80 border border-ivoryBorder dark:border-nightBorder text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-between';
-            contNote.innerHTML = `
-              <span>${verse.surahNumber}. ${verse.surahTurkishName} Suresi (${verse.numberInSurah}. ayetten devam)</span>
-              <span class="mushaf-arabic text-base text-emeraldBrand dark:text-emerald-300" dir="rtl">${verse.surahArabicName}</span>
-            `;
-            dom.versesListContainer.appendChild(contNote);
+        function getMushafMealMode() {
+          try {
+            const saved = localStorage.getItem(MUSHAF_MEAL_STORAGE_KEY);
+            if (saved === 'active' || saved === 'page' || saved === 'secavend' || saved === 'hidden') {
+              mushafMealModeFallback = saved;
+              return saved;
+            }
+          } catch (_) {}
+          return mushafMealModeFallback;
+        }
+
+        function setMushafMealMode(mode) {
+          const normalized = (mode === 'page' || mode === 'secavend' || mode === 'hidden') ? mode : 'active';
+          mushafMealModeFallback = normalized;
+          try {
+            localStorage.setItem(MUSHAF_MEAL_STORAGE_KEY, normalized);
+          } catch (_) {}
+        }
+
+        /**
+         * Arapça harflerin bitişmesini bozmadan yalnızca kelime sonundaki veya tek başına duran
+         * Kur'an vakıf/secavend işaretlerini vurgulu span içine alır.
+         */
+        function formatArabicWordWithPauseMarks(text) {
+          const escaped = escapeMushafHtml(text || '');
+          if (!escaped) return '';
+          const pauseMarkPattern = /([\u06D6-\u06DC\u06DF-\u06E4\u06E7-\u06E8\u06EA-\u06ED]+)(?=\s|$)/g;
+          if (!pauseMarkPattern.test(escaped)) {
+            return escaped;
+          }
+          pauseMarkPattern.lastIndex = 0;
+          return escaped.replace(pauseMarkPattern, '<span class="mushaf-pause-mark">$1</span>');
+        }
+
+        /**
+         * Tezhipli Mushaf Çerçevesi İçin 4 Köşe Arabesk SVG Süslemesi
+         */
+        function buildMushafCornersHtml() {
+          return [
+            '<span class="mushaf-corner top-left" aria-hidden="true"></span>',
+            '<span class="mushaf-corner top-right" aria-hidden="true"></span>',
+            '<span class="mushaf-corner bottom-left" aria-hidden="true"></span>',
+            '<span class="mushaf-corner bottom-right" aria-hidden="true"></span>'
+          ].join('');
+        }
+
+        /**
+         * Tezhipli Sure Başlığı Bandı (Mekki/Medeni • Sure Adı • Ayet Sayısı)
+         */
+        function buildMushafSurahBandHtml(surahNum, surahMeta) {
+          const sNum = Math.max(1, Math.min(114, Number(surahNum) || 1));
+          const meta = surahMeta || FALLBACK_SURAHS[sNum - 1] || { number: sNum, name: '', turkishName: '', numberOfAyahs: 0 };
+          const revCode = SURAH_REVELATION_PLACE[sNum - 1] || 'M';
+          const revArabic = revCode === 'D' ? 'مدنية' : 'مكية';
+          const revTurkish = revCode === 'D' ? 'Medenî' : 'Mekkî';
+          const ayahCount = Number(meta.numberOfAyahs) || 0;
+          const ayahArabic = `آياتها ${toArabicIndicDigits(ayahCount)}`;
+          const tooltip = `${sNum}. ${meta.turkishName || ''} Suresi — ${revTurkish} (${ayahCount} Ayet)`;
+
+          return `
+            <div class="mushaf-surah-band" dir="rtl" title="${escapeMushafHtml(tooltip)}">
+              <svg class="mushaf-surah-band-ornament" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 2L17.5 10.5L26 14L17.5 17.5L14 26L10.5 17.5L2 14L10.5 10.5Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.14"/>
+                <circle cx="14" cy="14" r="3.2" stroke="currentColor" stroke-width="1"/>
+              </svg>
+              <span class="mushaf-surah-meta" lang="ar">${revArabic}</span>
+              <span class="mushaf-surah-title" lang="ar">${escapeMushafHtml(meta.name || '')}</span>
+              <span class="mushaf-surah-meta" lang="ar">${ayahArabic}</span>
+              <svg class="mushaf-surah-band-ornament" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 2L17.5 10.5L26 14L17.5 17.5L14 26L10.5 17.5L2 14L10.5 10.5Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.14"/>
+                <circle cx="14" cy="14" r="3.2" stroke="currentColor" stroke-width="1"/>
+              </svg>
+            </div>
+          `;
+        }
+
+        /**
+         * 8 Yapraklı Altın Kenarlı Durak Gülü (Ayet Sonu Madalyonu)
+         */
+        function buildDurakRosetteHtml(numInSurah) {
+          const arDigits = toArabicIndicDigits(numInSurah);
+          return `
+            <svg class="mushaf-durak-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 2.5C22.4 6.2 25.4 6.8 29.2 4.8C29.4 9.1 31.6 11.1 35.8 11.2C33.6 14.9 34.2 17.8 37.8 20C34.2 22.2 33.6 25.1 35.8 28.8C31.6 28.9 29.4 30.9 29.2 35.2C25.4 33.2 22.4 33.8 20 37.5C17.6 33.8 14.6 33.2 10.8 35.2C10.6 30.9 8.4 28.9 4.2 28.8C6.4 25.1 5.8 22.2 2.2 20C5.8 17.8 6.4 14.9 4.2 11.2C8.4 11.1 10.6 9.1 10.8 4.8C14.6 6.8 17.6 6.2 20 2.5Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="20" cy="20" r="11.2" stroke="currentColor" stroke-width="1.05" stroke-dasharray="1.5 1.5" opacity="0.85"/>
+            </svg>
+            <span class="mushaf-durak-num" lang="ar" dir="rtl">${arDigits}</span>
+          `;
+        }
+
+        /**
+         * Kenar Süsü (Hamiş): Sekizgen Rub'ul-Hizb Cüz / Hizib Gülü
+         */
+        function buildMarginHizibBadgeHtml(juzNum, hizibLabelArabic, hizibLabelTr, isJuzStart = false) {
+          const trTitle = `${juzNum}. Cüz • ${hizibLabelTr}`;
+          return `
+            <div class="mushaf-margin-badge ${isJuzStart ? 'is-juz' : 'is-hizb'}" title="${escapeMushafHtml(trTitle)}">
+              <svg class="mushaf-margin-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect x="7" y="7" width="22" height="22" stroke="currentColor" stroke-width="1.25" fill="currentColor" fill-opacity="0.1"/>
+                <rect x="7" y="7" width="22" height="22" transform="rotate(45 18 18)" stroke="currentColor" stroke-width="1.25" fill="currentColor" fill-opacity="0.08"/>
+                <circle cx="18" cy="18" r="5" stroke="currentColor" stroke-width="1.05"/>
+              </svg>
+              <span class="mushaf-margin-ar" lang="ar" dir="rtl">${escapeMushafHtml(hizibLabelArabic)}</span>
+              <span class="mushaf-margin-badge-sub">${escapeMushafHtml(hizibLabelTr)}</span>
+            </div>
+          `;
+        }
+
+        /**
+         * Kenar Süsü (Hamiş): Klasik Secde İşareti
+         */
+        function buildMarginSajdahBadgeHtml(verseKey) {
+          return `
+            <div class="mushaf-margin-badge is-sajdah" title="Tilavet Secdesi Ayeti (${escapeMushafHtml(verseKey)})">
+              <svg class="mushaf-margin-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <path d="M18 3C22 8 29 10 31 18C29 26 22 28 18 33C14 28 7 26 5 18C7 10 14 8 18 3Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M18 9L24 18L18 27L12 18Z" stroke="currentColor" stroke-width="1" opacity="0.8"/>
+              </svg>
+              <span class="mushaf-margin-ar" lang="ar" dir="rtl">سجدة</span>
+              <span class="mushaf-margin-badge-sub">${escapeMushafHtml(verseKey)} Secde</span>
+            </div>
+          `;
+        }
+
+        /**
+         * Kenar Süsü (Hamiş): Rükû / Konu Bölümü Sonu (Ayn Durağı 'ع')
+         */
+        function buildMarginRukuBadgeHtml(rukuNum, verseKey) {
+          const rLabel = rukuNum ? `${rukuNum}. Rükû` : 'Rükû';
+          const title = `Ayn Durağı (ع) — ${rLabel} Sonu (${verseKey})`;
+          return `
+            <div class="mushaf-margin-badge is-ruku" title="${escapeMushafHtml(title)}">
+              <svg class="mushaf-margin-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="12.5" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.25"/>
+                <circle cx="18" cy="18" r="8.8" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 1.8" opacity="0.75"/>
+              </svg>
+              <span class="mushaf-margin-ar" lang="ar" dir="rtl">ع</span>
+              <span class="mushaf-margin-badge-sub">${escapeMushafHtml(verseKey)} Ayn</span>
+            </div>
+          `;
+        }
+
+        /**
+         * Alt Kenar Tezhipli Sayfa Numarası Madalyonu
+         */
+        function buildPageNumberMedallionHtml(pageNumber) {
+          const p = Math.max(1, Math.min(604, Number(pageNumber) || 1));
+          return `
+            <div class="mushaf-page-medallion" title="${p}. Mushaf Sayfası">
+              <span lang="ar" dir="rtl">${toArabicIndicDigits(p)}</span>
+              <span class="mushaf-medallion-tr">${p} / 604</span>
+            </div>
+          `;
+        }
+
+        /**
+         * Mushaf içinden ayet veya durak tıklanınca ortak oynatma hazırlığı
+         */
+        function triggerVersePlaybackFromMushaf(vIdx) {
+          if (vIdx < 0 || vIdx >= state.verses.length) return;
+          unlockBackgroundKeepAlive();
+          clearPauseTimer();
+          state.pausedPendingAction = null;
+          state.isPausedMidSession = false;
+          state.isPlayingIntro = false;
+          if (dom.surahHeaderBanner) {
+            dom.surahHeaderBanner.classList.remove('ring-2', 'ring-amber-400/70', 'border-amber-400');
+          }
+
+          if (vIdx < state.rangeStartIdx || vIdx > state.rangeEndIdx) {
+            state.rangeStartIdx = vIdx;
+            state.rangeEndIdx = Math.max(vIdx, state.rangeEndIdx);
+            if (dom.startVerseSelect) dom.startVerseSelect.value = String(state.rangeStartIdx);
+            if (dom.endVerseSelect) dom.endVerseSelect.value = String(state.rangeEndIdx);
+          }
+          state.chainTargetIdx = vIdx;
+          state.chainPhase = 'drill';
+          state.repeatCounter = 1;
+          updateRepeatUI();
+          playVerse(vIdx, 0, 0);
+        }
+
+        /**
+         * Kart ve Mushaf görünümleri arasında ortak kelime tıklama yöneticisi
+         */
+        function handleWordChipClick(verse, word, vIdx, wIdx) {
+          if (!verse || !word) return;
+
+          // Aktif Hatırlama modunda gizli kelimeye ilk dokunuş: sesi başlatmadan ipucu aç
+          if (isWordMaskedByRecall(verse, word, wIdx)) {
+            revealWordForRecall(word.id, verse);
+            updateFocusCardForVerse(verse, wIdx);
+            setInlineWordAction(verse, word, vIdx, wIdx);
+            if (typeof syncMushafMealPanel === 'function') {
+              syncMushafMealPanel();
+            }
+            return;
+          }
+
+          setInlineWordAction(verse, word, vIdx, wIdx);
+          if (typeof syncMushafMealPanel === 'function') {
+            syncMushafMealPanel();
+          }
+          triggerVersePlaybackFromMushaf(vIdx);
+        }
+
+        function createMushafWordButton(verse, word, vIdx, wIdx, isSajdah) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = `word-chip-${word.id}`;
+          btn.className = `word-chip mushaf-word${isSajdah ? ' mushaf-sajdah-word' : ''}`;
+          btn.dataset.verseUid = verse.uid;
+          btn.dataset.verseIdx = String(vIdx);
+          btn.dataset.wordIdx = String(wIdx);
+
+          const arSpan = document.createElement('span');
+          arSpan.lang = 'ar';
+          arSpan.dir = 'rtl';
+          arSpan.className = 'arabic-word-text';
+          arSpan.textContent = stripRawPauseCharsFromWord(word.arabic);
+          btn.appendChild(arSpan);
+
+          if (Array.isArray(word.pauseMarks) && word.pauseMarks.length > 0) {
+            const primary = word.pauseMarks[0];
+            const secSpan = document.createElement('span');
+            secSpan.className = `mushaf-secavend is-${primary.tone || 'stop'}`;
+            secSpan.lang = 'ar';
+            secSpan.dir = 'rtl';
+            secSpan.textContent = word.pauseMarks.map((m) => m.symbol).join(' ');
+            secSpan.setAttribute('aria-hidden', 'true');
+            btn.appendChild(secSpan);
+            btn.title = word.pauseMarks.map((m) => `${m.name}: ${m.rule}`).join(' | ');
+          }
+
+          btn.addEventListener('click', () => {
+            handleWordChipClick(verse, word, vIdx, wIdx);
+          });
+
+          return btn;
+        }
+
+        function createMushafDurakButton(verse, vIdx, isRukuEnd = false) {
+          const durakBtn = document.createElement('button');
+          durakBtn.type = 'button';
+          durakBtn.className = 'mushaf-durak';
+          durakBtn.dataset.verseUid = verse.uid;
+          durakBtn.dataset.verseIdx = String(vIdx);
+
+          const rawDurakMarks = Array.isArray(verse.endPauseMarks) ? [...verse.endPauseMarks] : [];
+          if (isRukuEnd) {
+            rawDurakMarks.push(DIYANET_SECAVEND_META.ayn);
+          }
+          const durakMarks = deduplicateSecavendMarks(rawDurakMarks);
+
+          const titleParts = [`${verse.numberInSurah}. Ayet`];
+          if (durakMarks.length > 0) {
+            titleParts.push(...durakMarks.map((m) => `${m.name} (${m.symbol})`));
+          }
+          titleParts.push('Dinlemek için dokunun');
+          const titleStr = titleParts.join(' • ');
+          durakBtn.title = titleStr;
+          durakBtn.setAttribute('aria-label', titleStr);
+          durakBtn.innerHTML = buildDurakRosetteHtml(verse.numberInSurah);
+
+          if (durakMarks.length > 0) {
+            const primary = durakMarks[0];
+            const supEl = document.createElement('span');
+            supEl.className = `mushaf-durak-secavend is-${primary.tone || 'ruku'}`;
+            supEl.lang = 'ar';
+            supEl.dir = 'rtl';
+            supEl.textContent = durakMarks.map((m) => m.symbol).join(' ');
+            supEl.setAttribute('aria-hidden', 'true');
+            durakBtn.appendChild(supEl);
+          }
+
+          durakBtn.addEventListener('click', () => {
+            updateFocusCardForVerse(verse, 0);
+            updateMushafActiveAyahHighlight(verse);
+            syncMushafMealPanel();
+            triggerVersePlaybackFromMushaf(vIdx);
+          });
+
+          return durakBtn;
+        }
+
+        /**
+         * Taşma olan Mushaf satırlarında yazı boyutunu toplu okuyup-yazarak daraltır
+         */
+        function fitMushafLinesToWidth() {
+          if (!dom.versesListContainer || !dom.versesListContainer.classList.contains('mushaf-view')) return;
+          const lines = Array.from(dom.versesListContainer.querySelectorAll('.mushaf-line'));
+          if (!lines.length) return;
+
+          lines.forEach((lineEl) => {
+            lineEl.style.fontSize = '';
+          });
+
+          const adjustments = [];
+          lines.forEach((lineEl) => {
+            if (lineEl.classList.contains('mushaf-line-empty')) return;
+            const avail = lineEl.clientWidth;
+            const needed = lineEl.scrollWidth;
+            if (avail > 0 && needed > avail + 1) {
+              const basePx = parseFloat(window.getComputedStyle(lineEl).fontSize) || 24;
+              const ratio = Math.max(0.62, (avail - 2) / needed);
+              const fitted = Math.max(12, basePx * ratio);
+              adjustments.push({ lineEl, fitted });
+            }
+          });
+
+          adjustments.forEach(({ lineEl, fitted }) => {
+            lineEl.style.fontSize = `${fitted.toFixed(2)}px`;
+          });
+
+          const secondPass = [];
+          adjustments.forEach(({ lineEl, fitted }) => {
+            const avail = lineEl.clientWidth;
+            const needed = lineEl.scrollWidth;
+            if (avail > 0 && needed > avail + 1) {
+              secondPass.push({
+                lineEl,
+                fontSize: Math.max(12, fitted * ((avail - 2) / needed))
+              });
+            }
+          });
+
+          secondPass.forEach(({ lineEl, fontSize }) => {
+            lineEl.style.fontSize = `${fontSize.toFixed(2)}px`;
+          });
+        }
+
+        /**
+         * Aktif ayetteki tüm Mushaf kelimelerini vurgular
+         */
+        function updateMushafActiveAyahHighlight(verse) {
+          if (!dom.versesListContainer) return;
+          dom.versesListContainer.querySelectorAll('.mushaf-active-ayah').forEach((el) => {
+            el.classList.remove('mushaf-active-ayah');
+          });
+          if (!verse || !verse.uid || !dom.versesListContainer.classList.contains('mushaf-view')) return;
+
+          dom.versesListContainer
+            .querySelectorAll(`.word-chip[data-verse-uid="${verse.uid}"], .mushaf-durak[data-verse-uid="${verse.uid}"]`)
+            .forEach((el) => {
+              el.classList.add('mushaf-active-ayah');
+            });
+        }
+
+        /**
+         * Tek bir Diyanet Mushaf Sayfası DOM Öğesi Oluşturucu (15 satır / Serlevha)
+         */
+        function buildDiyanetMushafSheetElement(pageNumber, pageVerseEntries, options = {}) {
+          const pNum = Math.max(1, Math.min(604, Number(pageNumber) || 1));
+          const entries = Array.isArray(pageVerseEntries) ? pageVerseEntries : [];
+          const pageVerses = entries.map((e) => e.verse);
+          const isSerlevha = (pNum === 1 || pNum === 2);
+          const trimEmptyLines = Boolean(options && options.trimEmptyLines);
+
+          const juz = pageVerses[0]?.juzNumber || getJuzForPage(pNum);
+          const juzRange = JUZ_PAGE_RANGES.find((r) => r[0] === juz) || [juz, 1, 21];
+          const juzStartPage = juzRange[1];
+
+          // Sayfadaki tekil sureleri sıralı topla
+          const distinctSurahs = [];
+          const seenSurahNums = new Set();
+          pageVerses.forEach((v) => {
+            if (!seenSurahNums.has(v.surahNumber)) {
+              seenSurahNums.add(v.surahNumber);
+              distinctSurahs.push({
+                number: v.surahNumber,
+                arabicName: v.surahArabicName,
+                turkishName: v.surahTurkishName
+              });
+            }
+          });
+
+          // Hamiş (Kenar) İşaretleri: Cüz Gülü, 5 Sayfalık Hizib Gülü ve Tilavet Secdesi
+          const marginBadgesHtml = [];
+          if (pNum === juzStartPage) {
+            marginBadgesHtml.push(
+              buildMarginHizibBadgeHtml(juz, `الجزء ${toArabicIndicDigits(juz)}`, `${juz}. Cüz`, true)
+            );
+          } else if (
+            pNum > juzStartPage &&
+            (pNum - juzStartPage) % 5 === 0 &&
+            (pNum - juzStartPage) <= 15
+          ) {
+            const hizibInJuz = Math.floor((pNum - juzStartPage) / 5) + 1;
+            marginBadgesHtml.push(
+              buildMarginHizibBadgeHtml(juz, 'حزب', `${hizibInJuz}. Hizib`, false)
+            );
+          } else {
+            // Eğer rubNumber verisi mevcutsa ve tek çeyrek geçişi varsa yedek Hizib tespiti
+            for (let i = 0; i < pageVerses.length; i++) {
+              const v = pageVerses[i];
+              const prevRub = i > 0 ? pageVerses[i - 1].rubNumber : null;
+              if (
+                Number.isInteger(v.rubNumber) &&
+                v.rubNumber > 1 &&
+                (v.rubNumber - 1) % 4 === 0 &&
+                (prevRub === null || prevRub !== v.rubNumber)
+              ) {
+                const hizibInJuz = (((Math.ceil(v.rubNumber / 4) - 1) % 2) === 0) ? 1 : 2;
+                marginBadgesHtml.push(
+                  buildMarginHizibBadgeHtml(juz, 'حزب', `${hizibInJuz}. Hizib`, false)
+                );
+                break;
+              }
+            }
+          }
+
+          const rukuEndKeys = new Set();
+          entries.forEach(({ verse }, localIdx) => {
+            const nextVerse = entries[localIdx + 1]?.verse || options?.nextPageFirstVerse || null;
+            const vMeta = state.surahs.find((s) => s.number === verse.surahNumber);
+            const hasAynMark = Boolean(verse.endPauseMarks && verse.endPauseMarks.some((m) => m.code === 'ayn'));
+            const rukuChanged = Boolean(nextVerse && verse.rukuNumber && nextVerse.rukuNumber && nextVerse.rukuNumber !== verse.rukuNumber);
+            const isSurahEnd = Boolean(vMeta && verse.numberInSurah === vMeta.numberOfAyahs);
+            if (hasAynMark || rukuChanged || isSurahEnd) {
+              rukuEndKeys.add(verse.verseKey);
+            }
+          });
+
+          pageVerses.forEach((v) => {
+            if (DIYANET_SAJDAH_KEYS.has(v.verseKey) || Boolean(v.sajdahNumber)) {
+              marginBadgesHtml.push(buildMarginSajdahBadgeHtml(v.verseKey));
+            }
+            if (rukuEndKeys.has(v.verseKey)) {
+              marginBadgesHtml.push(buildMarginRukuBadgeHtml(v.rukuNumber, v.verseKey));
+            }
+          });
+
+          // Mushaf Sayfa Kabı (.mushaf-sheet > .mushaf-page)
+          const sheet = document.createElement('div');
+          sheet.className = 'mushaf-sheet';
+
+          const pageEl = document.createElement('div');
+          pageEl.className = `mushaf-page${isSerlevha ? ' mushaf-serlevha' : ''}`;
+          pageEl.dataset.pageNumber = String(pNum);
+
+          // Üst Kenar (Top Margin)
+          const topMargin = document.createElement('div');
+          topMargin.className = 'mushaf-top-margin';
+          topMargin.dir = 'rtl';
+          const surahArSummary = distinctSurahs.map((s) => s.arabicName).join(' • ');
+          const surahTrSummary = distinctSurahs.map((s) => `${s.number}. ${s.turkishName}`).join(', ');
+          topMargin.innerHTML = `
+            <div class="mushaf-top-juz">
+              <span class="mushaf-top-arabic" lang="ar">الجزء ${toArabicIndicDigits(juz)}</span>
+              <span class="mushaf-top-tr">${juz}. Cüz</span>
+            </div>
+            <div class="mushaf-top-surah" title="${escapeMushafHtml(surahTrSummary)}">
+              <span class="mushaf-top-arabic" lang="ar">${escapeMushafHtml(surahArSummary)}</span>
+              <span class="mushaf-top-tr">${escapeMushafHtml(surahTrSummary)}</span>
+            </div>
+          `;
+          pageEl.appendChild(topMargin);
+
+          // Gövde: Hamiş (Dış Kenar) + Çift Çizgili Cedvel
+          const bodyWrap = document.createElement('div');
+          bodyWrap.className = 'mushaf-body-wrap';
+
+          const cedvel = document.createElement('div');
+          cedvel.className = 'mushaf-cedvel';
+
+          const cedvelInner = document.createElement('div');
+          cedvelInner.className = 'mushaf-cedvel-inner';
+          cedvelInner.insertAdjacentHTML('beforeend', buildMushafCornersHtml());
+
+          // Ana Metin Alanı (Serlevha iç çerçevesi veya Standart 15 Satır)
+          const textArea = document.createElement('div');
+          textArea.className = isSerlevha ? 'mushaf-serlevha-inner' : 'mushaf-text-area';
+
+          const hasLineNumbers = pageVerses.some(
+            (v) => Array.isArray(v.words) && v.words.some((w) => Number.isInteger(w.lineNumber) && w.lineNumber >= 1 && w.lineNumber <= 15)
+          );
+
+          if (hasLineNumbers) {
+            const lineBuckets = Array.from({ length: 16 }, () => ({
+              headers: [],
+              hasBasmalah: false,
+              compactBand: false,
+              items: []
+            }));
+
+            entries.forEach(({ verse, globalIdx }) => {
+              const isSajdah = DIYANET_SAJDAH_KEYS.has(verse.verseKey) || Boolean(verse.sajdahNumber);
+              let lastWordLine = 1;
+
+              verse.words.forEach((word, wIdx) => {
+                const ln = (Number.isInteger(word.lineNumber) && word.lineNumber >= 1 && word.lineNumber <= 15)
+                  ? word.lineNumber
+                  : lastWordLine;
+                lastWordLine = ln;
+                lineBuckets[ln].items.push({
+                  type: 'word',
+                  verse,
+                  vIdx: globalIdx,
+                  word,
+                  wIdx,
+                  isSajdah
+                });
+              });
+
+              const durakLine = (Number.isInteger(verse.endLineNumber) && verse.endLineNumber >= 1 && verse.endLineNumber <= 15)
+                ? verse.endLineNumber
+                : lastWordLine;
+              lineBuckets[durakLine].items.push({
+                type: 'durak',
+                verse,
+                vIdx: globalIdx,
+                isRukuEnd: rukuEndKeys.has(verse.verseKey)
+              });
+            });
+
+            // Sayfada başlayan surelerin başlık bandı ve Besmele yuvalarını yerleştir
+            entries.forEach(({ verse }) => {
+              if (verse.numberInSurah !== 1) return;
+              const surahMeta = state.surahs.find((s) => s.number === verse.surahNumber) || {
+                number: verse.surahNumber,
+                name: verse.surahArabicName,
+                turkishName: verse.surahTurkishName,
+                numberOfAyahs: 0
+              };
+              const bandHtml = buildMushafSurahBandHtml(verse.surahNumber, surahMeta);
+              const firstLine = (verse.words[0] && Number.isInteger(verse.words[0].lineNumber))
+                ? verse.words[0].lineNumber
+                : 2;
+
+              if (isSerlevha) {
+                lineBuckets[1].headers.push(bandHtml);
+                if (pNum === 2 && verse.surahNumber === 2) {
+                  lineBuckets[2].hasBasmalah = true;
+                }
+              } else if (verse.surahNumber === 9) {
+                const targetSlot = Math.max(1, firstLine - 1);
+                lineBuckets[targetSlot].headers.push(bandHtml);
+              } else if (firstLine <= 2) {
+                lineBuckets[1].headers.push(bandHtml);
+                lineBuckets[1].hasBasmalah = true;
+                lineBuckets[1].compactBand = true;
+              } else {
+                const headerSlot = Math.max(1, firstLine - 2);
+                const basmalahSlot = Math.max(1, firstLine - 1);
+                lineBuckets[headerSlot].headers.push(bandHtml);
+                lineBuckets[basmalahSlot].hasBasmalah = true;
+              }
+            });
+
+            // En son dolu kelime satırını bul (kısa bitiş satırını doğru hizalamak için)
+            let lastPopulatedLine = 0;
+            let firstOccupiedLine = 1;
+            let lastOccupiedLine = 15;
+            if (trimEmptyLines) {
+              firstOccupiedLine = 16;
+              lastOccupiedLine = 0;
+            }
+            for (let ln = 1; ln <= 15; ln++) {
+              const b = lineBuckets[ln];
+              if (b.items.length > 0) {
+                lastPopulatedLine = ln;
+              }
+              if (trimEmptyLines && (b.headers.length > 0 || b.hasBasmalah || b.items.length > 0)) {
+                if (ln < firstOccupiedLine) firstOccupiedLine = ln;
+                if (ln > lastOccupiedLine) lastOccupiedLine = ln;
+              }
+            }
+            if (trimEmptyLines && firstOccupiedLine > lastOccupiedLine) {
+              firstOccupiedLine = 1;
+              lastOccupiedLine = 0;
+            }
+
+            const linesGrid = document.createElement('div');
+            linesGrid.className = 'mushaf-lines-grid';
+            linesGrid.dir = 'rtl';
+
+            for (let ln = 1; ln <= 15; ln++) {
+              if (trimEmptyLines && (ln < firstOccupiedLine || ln > lastOccupiedLine)) {
+                continue;
+              }
+
+              const bucket = lineBuckets[ln];
+              const hasSlotContent = bucket.headers.length > 0 || bucket.hasBasmalah || bucket.items.length > 0;
+
+              if (isSerlevha && !hasSlotContent) {
+                continue;
+              }
+
+              const slotEl = document.createElement('div');
+              slotEl.className = 'mushaf-line-slot';
+              slotEl.dataset.lineNumber = String(ln);
+
+              if (bucket.headers.length > 0) {
+                const bandWrap = document.createElement('div');
+                bandWrap.className = `mushaf-surah-band-slot${bucket.compactBand ? ' mushaf-surah-band-compact' : ''}${isSerlevha ? ' mushaf-surah-band-serlevha' : ''}`;
+                bandWrap.innerHTML = bucket.headers.join('');
+                slotEl.appendChild(bandWrap);
+              }
+
+              if (bucket.hasBasmalah) {
+                const basmalahEl = document.createElement('div');
+                basmalahEl.className = `mushaf-besmele-line${bucket.compactBand ? ' mushaf-besmele-compact' : ''}`;
+                basmalahEl.lang = 'ar';
+                basmalahEl.dir = 'rtl';
+                basmalahEl.textContent = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+                slotEl.appendChild(basmalahEl);
+              }
+
+              if (bucket.items.length > 0) {
+                const wordItems = bucket.items.filter((it) => it.type === 'word');
+                const wordCount = wordItems.length;
+                const lastItem = bucket.items[bucket.items.length - 1];
+
+                let isSurahEndLine = false;
+                if (lastItem && lastItem.type === 'durak') {
+                  const vMeta = state.surahs.find((s) => s.number === lastItem.verse.surahNumber);
+                  if (vMeta && lastItem.verse.numberInSurah === vMeta.numberOfAyahs) {
+                    isSurahEndLine = true;
+                  }
+                }
+                if (!isSurahEndLine && ln < 15) {
+                  const nextBucket = lineBuckets[ln + 1];
+                  if (nextBucket && (nextBucket.headers.length > 0 || nextBucket.hasBasmalah)) {
+                    isSurahEndLine = true;
+                  }
+                }
+
+                const isShortEnding = !isSerlevha && wordCount > 0 && wordCount <= 3 && (
+                  isSurahEndLine || ln === lastPopulatedLine || wordCount <= 2
+                );
+
+                const lineEl = document.createElement('div');
+                lineEl.className = 'mushaf-line';
+                if (isSerlevha) {
+                  lineEl.classList.add('mushaf-line-centered');
+                } else if (isShortEnding) {
+                  lineEl.classList.add('mushaf-line-short');
+                }
+
+                bucket.items.forEach((item) => {
+                  if (item.type === 'word') {
+                    lineEl.appendChild(
+                      createMushafWordButton(item.verse, item.word, item.vIdx, item.wIdx, item.isSajdah)
+                    );
+                  } else {
+                    lineEl.appendChild(createMushafDurakButton(item.verse, item.vIdx, Boolean(item.isRukuEnd)));
+                  }
+                });
+
+                slotEl.appendChild(lineEl);
+              } else if (!isSerlevha && bucket.headers.length === 0 && !bucket.hasBasmalah) {
+                const emptyLine = document.createElement('div');
+                emptyLine.className = 'mushaf-line mushaf-line-empty';
+                emptyLine.innerHTML = '&nbsp;';
+                slotEl.appendChild(emptyLine);
+              }
+
+              linesGrid.appendChild(slotEl);
+            }
+
+            textArea.appendChild(linesGrid);
+          } else {
+            // Yedek Akış Görünümü (lineNumber verisi yoksa aynı Diyanet cedveli içinde)
+            const flowWrap = document.createElement('div');
+            flowWrap.className = 'mushaf-flow-fallback';
+            flowWrap.dir = 'rtl';
+
+            entries.forEach(({ verse, globalIdx }) => {
+              if (verse.numberInSurah === 1) {
+                const surahMeta = state.surahs.find((s) => s.number === verse.surahNumber) || {
+                  number: verse.surahNumber,
+                  name: verse.surahArabicName,
+                  turkishName: verse.surahTurkishName,
+                  numberOfAyahs: 0
+                };
+                const headerSlot = document.createElement('div');
+                headerSlot.className = 'mushaf-flow-surah-header';
+                headerSlot.innerHTML = buildMushafSurahBandHtml(verse.surahNumber, surahMeta);
+                flowWrap.appendChild(headerSlot);
+
+                if (verse.surahNumber !== 1 && verse.surahNumber !== 9) {
+                  const basmalahEl = document.createElement('div');
+                  basmalahEl.className = 'mushaf-besmele-line';
+                  basmalahEl.lang = 'ar';
+                  basmalahEl.dir = 'rtl';
+                  basmalahEl.textContent = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+                  flowWrap.appendChild(basmalahEl);
+                }
+              }
+
+              const isSajdah = DIYANET_SAJDAH_KEYS.has(verse.verseKey) || Boolean(verse.sajdahNumber);
+              verse.words.forEach((word, wIdx) => {
+                flowWrap.appendChild(createMushafWordButton(verse, word, globalIdx, wIdx, isSajdah));
+              });
+              flowWrap.appendChild(createMushafDurakButton(verse, globalIdx, rukuEndKeys.has(verse.verseKey)));
+            });
+
+            textArea.appendChild(flowWrap);
+          }
+
+          cedvelInner.appendChild(textArea);
+          cedvel.appendChild(cedvelInner);
+
+          // Hamiş Kenar Rozetleri (dış kenar sütunu)
+          const sideMargin = document.createElement('aside');
+          sideMargin.className = 'mushaf-side-margin';
+          sideMargin.setAttribute('aria-label', 'Sayfa Kenar İşaretleri');
+          if (marginBadgesHtml.length > 0) {
+            sideMargin.innerHTML = marginBadgesHtml.join('');
+          }
+          bodyWrap.appendChild(cedvel);
+          bodyWrap.appendChild(sideMargin);
+          pageEl.appendChild(bodyWrap);
+
+          // Alt Kenar: Sayfa Madalyonu ve (varsa) Sonraki Sayfa Müş'iresi
+          const bottomMargin = document.createElement('div');
+          bottomMargin.className = 'mushaf-bottom-margin';
+          bottomMargin.innerHTML = buildPageNumberMedallionHtml(pNum);
+
+          const catchwordText = (options && options.nextCatchword) || pageBundleCache.get(pNum + 1)?.[0]?.words?.[0]?.arabic;
+          if (catchwordText) {
+            const catchEl = document.createElement('span');
+            catchEl.className = 'mushaf-catchword';
+            catchEl.lang = 'ar';
+            catchEl.dir = 'rtl';
+            catchEl.title = `${pNum + 1}. sayfanın ilk kelimesi`;
+            catchEl.textContent = catchwordText;
+            bottomMargin.appendChild(catchEl);
+          }
+
+          pageEl.appendChild(bottomMargin);
+          sheet.appendChild(pageEl);
+          return sheet;
+        }
+
+        /**
+         * Sure, Sayfa ve Osmanlı modları için çoklu/tekli Diyanet Mushaf sayfalarını çizer
+         */
+        function renderDiyanetMushafPages(verses, options = {}) {
+          const preserveSessionUI = Boolean(options && options.preserveSessionUI);
+          if (!preserveSessionUI) {
+            resetRecallReveals();
+            state.inlineActionWord = null;
+          }
+          if (!dom.versesListContainer) return;
+
+          dom.versesListContainer.innerHTML = '';
+          dom.versesListContainer.classList.add('mushaf-view');
+
+          const list = Array.isArray(verses) ? verses : [];
+          const pageGroups = [];
+          list.forEach((verse, globalIdx) => {
+            const pNum = Math.max(1, Math.min(604, Number(verse.pageNumber) || state.currentPageNumber || 1));
+            const lastGroup = pageGroups[pageGroups.length - 1];
+            if (!lastGroup || lastGroup.pageNumber !== pNum) {
+              pageGroups.push({
+                pageNumber: pNum,
+                firstGlobalIdx: globalIdx,
+                firstVerse: verse,
+                entries: [{ verse, globalIdx }]
+              });
+            } else {
+              lastGroup.entries.push({ verse, globalIdx });
+            }
+          });
+
+          const frag = document.createDocumentFragment();
+          const trimPartial = state.viewMode === 'surah';
+
+          pageGroups.forEach((group, gIdx) => {
+            if (state.viewMode === 'ottoman') {
+              const v = group.firstVerse;
+              const isHam = v.ottomanRole === 'ham';
+              const pageHeader = document.createElement('div');
+              pageHeader.id = `ottoman-page-divider-${v.pageNumber}`;
+              pageHeader.className = isHam
+                ? 'mushaf-ottoman-divider scroll-mt-24 rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-50/90 to-ivoryCard dark:from-amber-500/20 dark:via-nightCard dark:to-nightCard border-2 border-amber-500/50 p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-xs'
+                : 'mushaf-ottoman-divider scroll-mt-24 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-emerald-50/70 to-ivoryCard dark:from-emerald-900/30 dark:via-nightCard dark:to-nightCard border border-emeraldBrand/35 p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-xs';
+              const roleText = isHam
+                ? 'HAM SAYFA (Bugünkü Yeni Ezber)'
+                : `${v.ottomanHasOrder}. HAS SAYFA (Önceki Ezber / Pekiştirme)`;
+              pageHeader.innerHTML = `
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${isHam ? 'bg-amber-500 text-white' : 'bg-emeraldBrand text-white'}">
+                    ${v.pageNumber}. Sayfa
+                  </span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900 dark:text-white">${roleText}</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">${v.juzNumber}. Cüz • ${v.surahTurkishName} Suresi</div>
+                  </div>
+                </div>
+                <button type="button" data-ott-page-start-idx="${group.firstGlobalIdx}" class="ott-page-play-btn px-3 py-1.5 rounded-xl bg-ivoryCard dark:bg-nightBg border border-ivoryBorder dark:border-nightBorder hover:border-emeraldBrand text-xs font-semibold text-emeraldBrand dark:text-emerald-300 transition flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <span>Bu Sayfadan Başlat</span>
+                </button>
+              `;
+              frag.appendChild(pageHeader);
+            }
+
+            const nextGroup = pageGroups[gIdx + 1];
+            const nextPageFirstVerse = nextGroup?.entries?.[0]?.verse || pageBundleCache.get(group.pageNumber + 1)?.[0] || null;
+            const nextCatchword = nextPageFirstVerse?.words?.[0]?.arabic || '';
+            const sheet = buildDiyanetMushafSheetElement(group.pageNumber, group.entries, {
+              trimEmptyLines: trimPartial,
+              nextCatchword,
+              nextPageFirstVerse
+            });
+            frag.appendChild(sheet);
+          });
+
+          dom.versesListContainer.appendChild(frag);
+
+          if (state.viewMode === 'ottoman') {
+            dom.versesListContainer.querySelectorAll('.ott-page-play-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const idx = Number(btn.dataset.ottPageStartIdx);
+                if (!state.verses[idx]) return;
+                unlockBackgroundKeepAlive();
+                clearPauseTimer();
+                state.pausedPendingAction = null;
+                state.isPausedMidSession = false;
+                state.isPlayingIntro = false;
+                state.rangeStartIdx = idx;
+                state.rangeEndIdx = state.verses.length - 1;
+                dom.startVerseSelect.value = String(idx);
+                dom.endVerseSelect.value = String(state.rangeEndIdx);
+                state.chainTargetIdx = idx;
+                state.chainPhase = 'drill';
+                state.repeatCounter = 1;
+                updateRepeatUI();
+                updateChainStatusText();
+                startVerseOrBasmalah(idx, true);
+              });
+            });
+          }
+
+          // Aktif hatırlama, takıldığım kelimeler, aktif ayet vurgusu ve meal panelini eşitle
+          applyRecallStateToDOM();
+          applyWeakWordsAndBoostToDOM();
+          updateMushafActiveAyahHighlight(state.verses[state.currentVerseIdx] || state.verses[0]);
+          syncMushafMealPanel();
+
+          if (preserveSessionUI && state.activeWordId) {
+            const activeChip = document.getElementById(`word-chip-${state.activeWordId}`);
+            if (activeChip) activeChip.classList.add('active-word');
+          }
+
+          requestAnimationFrame(() => fitMushafLinesToWidth());
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+              if (dom.versesListContainer && dom.versesListContainer.classList.contains('mushaf-view')) {
+                requestAnimationFrame(() => fitMushafLinesToWidth());
+              }
+            });
           }
         }
 
+        function renderDiyanetMushafPage(pageNumber, verses) {
+          renderDiyanetMushafPages(verses);
+        }
+
+        /**
+         * ============================================================================
+         * CANLI AKTİF MEAL VE KELİME İŞLEM ŞERİDİ (#mushafMealPanel)
+         * ============================================================================
+         */
+        function getMushafMealPanelEl() {
+          return dom.mushafMealPanel || document.getElementById('mushafMealPanel');
+        }
+
+        function renderMushafMealPanel() {
+          const panel = getMushafMealPanelEl();
+          if (!panel) return;
+
+          const isVisible = (state.viewMode === 'page' || state.viewMode === 'ottoman') &&
+            Array.isArray(state.verses) &&
+            state.verses.length > 0;
+
+          panel.classList.toggle('hidden', !isVisible);
+          if (!isVisible) return;
+
+          const mode = getMushafMealMode();
+          const activeIdx = Math.max(0, Math.min(state.verses.length - 1, Number(state.currentVerseIdx) || 0));
+          const activeVerse = state.verses[activeIdx];
+          const recallRevealed = activeVerse ? isVerseFullyRevealedInRecall(activeVerse) : true;
+          const viewKey = `${state.viewMode}:${state.currentSurahNumber}:${state.currentPageNumber}:${state.verses.length}:${state.verses[0]?.uid || ''}`;
+          const listTabLabel = state.viewMode === 'surah'
+            ? 'Sure Meali'
+            : (state.viewMode === 'ottoman' ? 'Ders Meali' : 'Sayfa Meali');
+
+          // Seçili veya odaklanılmış kelime bilgisi (sadece aktif ayetle eşleştiğinde göster)
+          const inlineMatch = state.inlineActionWord && activeVerse && state.inlineActionWord.verseUid === activeVerse.uid
+            ? state.inlineActionWord
+            : null;
+          const focusedMatch = state.focusedWordInfo && activeVerse && state.focusedWordInfo.verseUid === activeVerse.uid
+            ? state.focusedWordInfo
+            : null;
+          const wordRef = inlineMatch || focusedMatch;
+          const selVerse = wordRef ? state.verses[wordRef.verseIdx] : null;
+          const selWord = selVerse && Array.isArray(selVerse.words) ? selVerse.words[wordRef.wordIdx] : null;
+          const isSelMasked = Boolean(selVerse && selWord && isWordMaskedByRecall(selVerse, selWord, wordRef.wordIdx));
+          const isSelWeak = Boolean(selVerse && selWord && isWordWeak(selVerse.verseKey, selWord.position));
+
+          let bodyHtml = '';
+          if (mode === 'active' && activeVerse) {
+            const recallBtnHtml = state.recallEnabled
+              ? `<button type="button" id="mushafMealRecallBtn" class="mushaf-meal-action-btn mushaf-meal-recall-btn" title="${recallRevealed ? 'Ayetin kelimelerini tekrar gizle' : 'Ayetin tamamını göster'}">${recallRevealed ? 'Gizle' : 'Göster'}</button>`
+              : '';
+
+            let selectedWordStripHtml = '';
+            if (selVerse && selWord) {
+              if (isSelMasked) {
+                selectedWordStripHtml = `
+                  <div class="mushaf-selected-word-bar">
+                    <div class="mushaf-selected-word-info">
+                      <span class="mushaf-selected-word-meaning">Seçili kelime: Aktif Hatırlama — İpucu için kelimeye dokunun</span>
+                    </div>
+                  </div>
+                `;
+              } else {
+                const translitHtml = (selWord.translit && state.showTranslit)
+                  ? `<span class="mushaf-selected-word-translit">${escapeMushafHtml(selWord.translit)}</span>`
+                  : '';
+                const meaningHtml = (selWord.meaning && state.showWordMeaning)
+                  ? `<span class="mushaf-selected-word-meaning">${escapeMushafHtml(selWord.meaning)}</span>`
+                  : '';
+                const wordSecavends = Array.isArray(selWord.pauseMarks) ? selWord.pauseMarks : [];
+                const secavendPillHtml = wordSecavends.length > 0
+                  ? wordSecavends.map((m) => `
+                      <span class="mushaf-secavend-pill">
+                        <span class="mushaf-secavend-pill-sym" lang="ar" dir="rtl">${escapeMushafHtml(m.symbol)}</span>
+                        <span>${escapeMushafHtml(m.name)} — ${escapeMushafHtml(m.rule)}</span>
+                      </span>
+                    `).join('')
+                  : '';
+                const weakBtnHtml = state.recallEnabled
+                  ? `<button type="button" id="mushafMealWeakBtn" class="mushaf-weak-toggle-btn${isSelWeak ? ' is-weak' : ''}">
+                      ${isSelWeak ? '✓ İşaretlendi (Kaldır)' : 'Hatırlayamadım'}
+                    </button>`
+                  : '';
+                selectedWordStripHtml = `
+                  <div class="mushaf-selected-word-bar">
+                    <div class="mushaf-selected-word-info">
+                      <span class="mushaf-selected-word-arabic" lang="ar" dir="rtl">${escapeMushafHtml(stripRawPauseCharsFromWord(selWord.arabic))}</span>
+                      ${translitHtml}
+                      ${meaningHtml}
+                      ${secavendPillHtml}
+                    </div>
+                    ${weakBtnHtml}
+                  </div>
+                `;
+              }
+            }
+
+            bodyHtml = `
+              <div class="mushaf-meal-body">
+                <div class="mushaf-meal-active-top">
+                  <div class="mushaf-meal-title-wrap">
+                    <span class="mushaf-meal-verse-badge">${escapeMushafHtml(activeVerse.verseKey)}</span>
+                    <span class="mushaf-meal-surah">${escapeMushafHtml(activeVerse.surahTurkishName)} Suresi • ${activeVerse.numberInSurah}. Ayet</span>
+                  </div>
+                  <div class="mushaf-meal-actions">
+                    ${recallBtnHtml}
+                    <button type="button" id="mushafMealPlayBtn" class="mushaf-meal-action-btn">Dinle</button>
+                    <button type="button" id="mushafMealLoopBtn" class="mushaf-meal-action-btn" title="Bu ayeti tekrar döngüsüne al">Tekrarla</button>
+                  </div>
+                </div>
+                <p class="mushaf-meal-text">${escapeMushafHtml(activeVerse.diyanetTranslation || 'Meal bulunamadı.')}</p>
+              </div>
+              ${selectedWordStripHtml}
+            `;
+          } else if (mode === 'page') {
+            const listItemsHtml = state.verses.map((v, idx) => {
+              const isActiveRow = idx === activeIdx;
+              return `
+                <button type="button" class="mushaf-meal-page-item${isActiveRow ? ' is-active' : ''}" data-mushaf-meal-verse-idx="${idx}">
+                  <span class="mushaf-meal-row-head">
+                    <span class="mushaf-meal-verse-badge">${escapeMushafHtml(v.verseKey)}</span>
+                    <span class="mushaf-meal-surah">${escapeMushafHtml(v.surahTurkishName)}</span>
+                  </span>
+                  <span class="mushaf-meal-row-text">${escapeMushafHtml(v.diyanetTranslation || 'Meal bulunamadı.')}</span>
+                </button>
+              `;
+            }).join('');
+            bodyHtml = `<div class="mushaf-meal-body"><div class="mushaf-meal-page-list">${listItemsHtml}</div></div>`;
+          } else if (mode === 'secavend') {
+            const legendKeys = ['mim', 'ti', 'cim', 'ze', 'sad', 'kaf', 'kif', 'la', 'ayn', 'muanaka', 'sekte', 'kila', 'sila'];
+            const legendHtml = legendKeys.map((k) => {
+              const meta = DIYANET_SECAVEND_META[k];
+              if (!meta) return '';
+              return `
+                <div class="mushaf-secavend-item">
+                  <span class="mushaf-secavend-sym is-${meta.tone}" lang="ar" dir="rtl">${escapeMushafHtml(meta.symbol)}</span>
+                  <div>
+                    <div class="font-bold text-slate-900 dark:text-white">${escapeMushafHtml(meta.name)}</div>
+                    <div class="text-[11px] opacity-90">${escapeMushafHtml(meta.rule)}</div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+            bodyHtml = `<div class="mushaf-meal-body"><div class="mushaf-secavend-legend">${legendHtml}</div></div>`;
+          }
+
+          panel.dataset.mealMode = mode;
+          panel.dataset.renderedViewKey = viewKey;
+          panel.innerHTML = `
+            <div class="mushaf-meal-header">
+              <div class="mushaf-meal-surah">Diyanet Meali &amp; Kelime Takibi</div>
+              <div class="mushaf-meal-modes" role="tablist" aria-label="Meal Görünümü">
+                <button type="button" role="tab" aria-selected="${mode === 'active'}" data-mushaf-meal-tab="active" class="mushaf-meal-mode-btn${mode === 'active' ? ' is-active' : ''}">Aktif Ayet</button>
+                <button type="button" role="tab" aria-selected="${mode === 'page'}" data-mushaf-meal-tab="page" class="mushaf-meal-mode-btn${mode === 'page' ? ' is-active' : ''}">${listTabLabel}</button>
+                <button type="button" role="tab" aria-selected="${mode === 'secavend'}" data-mushaf-meal-tab="secavend" class="mushaf-meal-mode-btn${mode === 'secavend' ? ' is-active' : ''}">Secavend</button>
+                <button type="button" role="tab" aria-selected="${mode === 'hidden'}" data-mushaf-meal-tab="hidden" class="mushaf-meal-mode-btn${mode === 'hidden' ? ' is-active' : ''}">Gizle</button>
+              </div>
+            </div>
+            ${bodyHtml}
+          `;
+
+          // Sekme geçiş olayları
+          panel.querySelectorAll('[data-mushaf-meal-tab]').forEach((tabBtn) => {
+            tabBtn.addEventListener('click', () => {
+              const nextMode = tabBtn.dataset.mushafMealTab;
+              setMushafMealMode(nextMode);
+              renderMushafMealPanel();
+            });
+          });
+
+          // Aktif ayet hızlı butonları
+          const playBtn = panel.querySelector('#mushafMealPlayBtn');
+          if (playBtn) {
+            playBtn.addEventListener('click', () => {
+              triggerVersePlaybackFromMushaf(activeIdx);
+            });
+          }
+
+          const loopBtn = panel.querySelector('#mushafMealLoopBtn');
+          if (loopBtn) {
+            loopBtn.addEventListener('click', () => {
+              if (!state.verses[activeIdx]) return;
+              unlockBackgroundKeepAlive();
+              clearPauseTimer();
+              state.pausedPendingAction = null;
+              state.isPausedMidSession = false;
+              state.isPlayingIntro = false;
+              if (dom.surahHeaderBanner) {
+                dom.surahHeaderBanner.classList.remove('ring-2', 'ring-amber-400/70', 'border-amber-400');
+              }
+              state.rangeStartIdx = activeIdx;
+              state.rangeEndIdx = activeIdx;
+              if (dom.startVerseSelect) dom.startVerseSelect.value = String(activeIdx);
+              if (dom.endVerseSelect) dom.endVerseSelect.value = String(activeIdx);
+              if (state.repeatTarget === 1) {
+                setRepeatTarget(5);
+              }
+              state.chainTargetIdx = activeIdx;
+              state.chainPhase = 'drill';
+              state.repeatCounter = 1;
+              updateRepeatUI();
+              updateChainStatusText();
+              playVerse(activeIdx, 0, 0);
+            });
+          }
+
+          const recallBtn = panel.querySelector('#mushafMealRecallBtn');
+          if (recallBtn && activeVerse) {
+            recallBtn.addEventListener('click', () => {
+              toggleVerseRecallVisibility(activeVerse);
+              syncMushafMealPanel();
+            });
+          }
+
+          const weakBtn = panel.querySelector('#mushafMealWeakBtn');
+          if (weakBtn && selVerse && selWord) {
+            weakBtn.addEventListener('click', () => {
+              toggleWeakWord(selVerse.verseKey, selWord.position);
+              syncMushafMealPanel();
+            });
+          }
+
+          // Sayfa meali modunda ayet satırına tıklama
+          panel.querySelectorAll('[data-mushaf-meal-verse-idx]').forEach((rowBtn) => {
+            rowBtn.addEventListener('click', () => {
+              const idx = Number(rowBtn.dataset.mushafMealVerseIdx);
+              const v = state.verses[idx];
+              if (!v) return;
+              updateFocusCardForVerse(v, 0);
+              updateMushafActiveAyahHighlight(v);
+              triggerVersePlaybackFromMushaf(idx);
+            });
+          });
+        }
+
+        function syncMushafMealPanel() {
+          const panel = getMushafMealPanelEl();
+          if (!panel) return;
+
+          const isVisible = (state.viewMode === 'page' || state.viewMode === 'ottoman') &&
+            Array.isArray(state.verses) &&
+            state.verses.length > 0;
+
+          if (!isVisible) {
+            panel.classList.add('hidden');
+            return;
+          }
+
+          const mode = getMushafMealMode();
+          const viewKey = `${state.viewMode}:${state.currentSurahNumber}:${state.currentPageNumber}:${state.verses.length}:${state.verses[0]?.uid || ''}`;
+          // Liste görünümünde liste zaten çizilmişse kaydırma konumunu bozmadan aktif satırı güncelle
+          if (
+            mode === 'page' &&
+            panel.dataset.mealMode === 'page' &&
+            panel.dataset.renderedViewKey === viewKey
+          ) {
+            const activeIdx = Math.max(0, Math.min(state.verses.length - 1, Number(state.currentVerseIdx) || 0));
+            const rows = panel.querySelectorAll('[data-mushaf-meal-verse-idx]');
+            if (rows.length === state.verses.length) {
+              panel.classList.remove('hidden');
+              rows.forEach((row) => {
+                row.classList.toggle('is-active', Number(row.dataset.mushafMealVerseIdx) === activeIdx);
+              });
+              return;
+            }
+          }
+
+          renderMushafMealPanel();
+        }
+
+        // Pencere yeniden boyutlandırma veya telefon döndürmede satırları sığdır
+        window.addEventListener('resize', () => {
+          if (!dom.versesListContainer || !dom.versesListContainer.classList.contains('mushaf-view')) return;
+          if (mushafResizeTimerId) {
+            clearTimeout(mushafResizeTimerId);
+          }
+          mushafResizeTimerId = setTimeout(() => {
+            mushafResizeTimerId = null;
+            if (dom.versesListContainer && dom.versesListContainer.classList.contains('mushaf-view')) {
+              fitMushafLinesToWidth();
+            }
+          }, 120);
+        });
+
+    function updatePageDisplayModeUI() {
+      if (dom.pageDisplayModeBar) {
+        dom.pageDisplayModeBar.classList.toggle('hidden', state.viewMode !== 'page');
+      }
+      if (dom.surahHeaderBanner) {
+        const hideBanner = state.viewMode === 'ottoman' || (state.viewMode === 'page' && !state.isPlayingIntro);
+        dom.surahHeaderBanner.classList.toggle('hidden', hideBanner);
+      }
+      if (typeof syncMushafMealPanel === 'function') {
+        syncMushafMealPanel();
+      }
+    }
+
+    function renderVersesList(options = {}) {
+      if (state.viewMode === 'page' || state.viewMode === 'ottoman') {
+        renderDiyanetMushafPages(state.verses, options);
+        updatePageDisplayModeUI();
+        return;
+      }
+
+      const preserveSessionUI = Boolean(options && options.preserveSessionUI);
+      if (!preserveSessionUI) {
+        resetRecallReveals();
+        state.inlineActionWord = null;
+      }
+      dom.versesListContainer.classList.remove('mushaf-view');
+      dom.versesListContainer.innerHTML = '';
+      updatePageDisplayModeUI();
+
+      state.verses.forEach((verse, vIdx) => {
         const card = document.createElement('article');
         card.id = `verse-card-${verse.uid}`;
         card.className = 'verse-card rounded-2xl bg-ivoryCard dark:bg-nightCard border border-ivoryBorder dark:border-nightBorder p-4 sm:p-5 shadow-xs transition-all duration-200';
-
-        const badgeLabel = state.viewMode === 'surah'
-          ? verse.verseKey
-          : `${verse.surahTurkishName} • ${verse.verseKey}`;
 
         const topRow = document.createElement('div');
         topRow.className = 'flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-ivoryBorder/70 dark:border-nightBorder/70';
         topRow.innerHTML = `
           <div class="flex items-center gap-2 flex-wrap">
             <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emeraldBrand dark:text-emerald-300 font-mono text-xs font-bold border border-emeraldBrand/20">
-              ${badgeLabel}
+              ${verse.verseKey}
             </span>
             <span class="px-2 py-0.5 rounded-md bg-ivoryBg dark:bg-nightBg text-slate-500 dark:text-slate-400 text-[11px] font-medium border border-ivoryBorder/70 dark:border-nightBorder/70">
               S.${verse.pageNumber} • Cüz ${verse.juzNumber}
@@ -3480,35 +6483,7 @@
             btn.appendChild(meaningSpan);
           }
 
-          btn.addEventListener('click', () => {
-            // Aktif Hatırlama modunda gizli kelimeye ilk dokunuş: sesi başlatmadan ipucu aç
-            if (isWordMaskedByRecall(verse, word, wIdx)) {
-              revealWordForRecall(word.id, verse);
-              updateFocusCardForVerse(verse, wIdx);
-              setInlineWordAction(verse, word, vIdx, wIdx);
-              return;
-            }
-
-            setInlineWordAction(verse, word, vIdx, wIdx);
-            unlockBackgroundKeepAlive();
-            clearPauseTimer();
-            state.pausedPendingAction = null;
-            state.isPausedMidSession = false;
-            state.isPlayingIntro = false;
-            dom.surahHeaderBanner.classList.remove('ring-2', 'ring-amber-400/70', 'border-amber-400');
-
-            if (vIdx < state.rangeStartIdx || vIdx > state.rangeEndIdx) {
-              state.rangeStartIdx = vIdx;
-              state.rangeEndIdx = Math.max(vIdx, state.rangeEndIdx);
-              dom.startVerseSelect.value = String(state.rangeStartIdx);
-              dom.endVerseSelect.value = String(state.rangeEndIdx);
-            }
-            state.chainTargetIdx = vIdx;
-            state.chainPhase = 'drill';
-            state.repeatCounter = 1;
-            updateRepeatUI();
-            playVerse(vIdx, 0, 0);
-          });
+          btn.addEventListener('click', () => handleWordChipClick(verse, word, vIdx, wIdx));
 
           wordsWrap.appendChild(btn);
         });
@@ -3599,28 +6574,6 @@
         });
       });
 
-      document.querySelectorAll('.ott-page-play-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.ottPageStartIdx);
-          if (!state.verses[idx]) return;
-          unlockBackgroundKeepAlive();
-          clearPauseTimer();
-          state.pausedPendingAction = null;
-          state.isPausedMidSession = false;
-          state.isPlayingIntro = false;
-          state.rangeStartIdx = idx;
-          state.rangeEndIdx = state.verses.length - 1;
-          dom.startVerseSelect.value = String(idx);
-          dom.endVerseSelect.value = String(state.rangeEndIdx);
-          state.chainTargetIdx = idx;
-          state.chainPhase = 'drill';
-          state.repeatCounter = 1;
-          updateRepeatUI();
-          updateChainStatusText();
-          startVerseOrBasmalah(idx, true);
-        });
-      });
-
       document.querySelectorAll('.verse-recall-toggle-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.recallVerseIdx);
@@ -3647,6 +6600,10 @@
 
       applyRecallStateToDOM();
       applyWeakWordsAndBoostToDOM();
+      if (preserveSessionUI && state.activeWordId) {
+        const activeChip = document.getElementById(`word-chip-${state.activeWordId}`);
+        if (activeChip) activeChip.classList.add('active-word');
+      }
     }
 
     /**
@@ -4101,6 +7058,10 @@
 
     function updateFocusCardForVerse(verse, wordIdx = 0) {
       if (!verse) return;
+      if (state.inlineActionWord && state.inlineActionWord.verseUid !== verse.uid) {
+        state.inlineActionWord = null;
+        syncInlineVerseWordActionBar();
+      }
       const verseIdx = state.verses.indexOf(verse);
       const effectiveWordIdx = verse.words[wordIdx] ? wordIdx : 0;
       const word = verse.words[effectiveWordIdx];
@@ -4140,6 +7101,12 @@
       if (activeCard) {
         activeCard.classList.add('ring-2', 'ring-emeraldBrand/45');
       }
+      if (typeof updateMushafActiveAyahHighlight === 'function') {
+        updateMushafActiveAyahHighlight(verse);
+      }
+      if (typeof syncMushafMealPanel === 'function') {
+        syncMushafMealPanel();
+      }
     }
 
     function highlightWord(word, verse) {
@@ -4147,6 +7114,10 @@
 
       clearAllActiveWordHighlights();
       state.activeWordId = word.id;
+      if (verse && state.inlineActionWord && state.inlineActionWord.verseUid !== verse.uid) {
+        state.inlineActionWord = null;
+        syncInlineVerseWordActionBar();
+      }
 
       const verseIdx = verse ? state.verses.indexOf(verse) : -1;
       const wIdx = verse ? verse.words.findIndex((w) => w.id === word.id) : -1;
@@ -4181,6 +7152,12 @@
       dom.focusMeaning.textContent = word.meaning || 'Tam anlamı aşağıda Diyanet Mealinde';
       dom.mobileFocusWord.textContent = word.meaning || word.translit || word.arabic;
       updateFocusWeakWordButtonUI();
+      if (typeof updateMushafActiveAyahHighlight === 'function') {
+        updateMushafActiveAyahHighlight(verse);
+      }
+      if (typeof syncMushafMealPanel === 'function') {
+        syncMushafMealPanel();
+      }
     }
 
     function preloadNextVerseAudio(nextIdx) {
@@ -4997,6 +7974,16 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
+    if (dom.pageBarPrevBtn) {
+      dom.pageBarPrevBtn.addEventListener('click', () => {
+        if (state.currentPageNumber > 1) loadPageData(state.currentPageNumber - 1);
+      });
+    }
+    if (dom.pageBarNextBtn) {
+      dom.pageBarNextBtn.addEventListener('click', () => {
+        if (state.currentPageNumber < 604) loadPageData(state.currentPageNumber + 1);
+      });
+    }
     dom.pageNumberInput.addEventListener('change', (e) => {
       const val = Math.max(1, Math.min(604, parseInt(e.target.value, 10) || 1));
       loadPageData(val);
@@ -5241,6 +8228,7 @@
       });
       dom.dotTranslit.classList.toggle('bg-emerald-500', state.showTranslit);
       dom.dotTranslit.classList.toggle('bg-slate-400', !state.showTranslit);
+      if (typeof syncMushafMealPanel === 'function') syncMushafMealPanel();
     });
 
     dom.toggleWordMeaningBtn.addEventListener('click', () => {
@@ -5250,6 +8238,7 @@
       });
       dom.dotWordMeaning.classList.toggle('bg-emerald-500', state.showWordMeaning);
       dom.dotWordMeaning.classList.toggle('bg-slate-400', !state.showWordMeaning);
+      if (typeof syncMushafMealPanel === 'function') syncMushafMealPanel();
     });
 
     dom.themeToggleBtn.addEventListener('click', () => {
@@ -5282,6 +8271,7 @@
     // Başlangıç: İlk açılışta 1. Fatiha Suresi
     populateJuzSelect();
     populateOttomanSelects();
+    updatePageDisplayModeUI();
     updateEndActionUI();
     updateWakeLockToggleUI();
     updateRecallToggleUI();
