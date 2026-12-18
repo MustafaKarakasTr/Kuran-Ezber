@@ -5969,6 +5969,9 @@
         verses = qcomPageRes.verses.map((qVerse) => buildVerseFromQcomOnly(qVerse, 1, p));
       }
 
+      // Quran.com bazen aynı sayfadaki son ayete bir sonraki sayfa numarasını verir (örn. 89:23 -> 594);
+      // Sayfa paketi bütünlüğünü korumak için bu sayfanın numarasını sabitle.
+      verses.forEach((v) => { v.pageNumber = p; });
       lruCacheSet(pageBundleCache, p, verses, 90);
       return verses;
     }
@@ -6997,7 +7000,9 @@
           const list = Array.isArray(verses) ? verses : [];
           const pageGroups = [];
           list.forEach((verse, globalIdx) => {
-            const pNum = Math.max(1, Math.min(604, Number(verse.pageNumber) || state.currentPageNumber || 1));
+            const pNum = state.viewMode === 'page'
+              ? Math.max(1, Math.min(604, Number(state.currentPageNumber) || 1))
+              : Math.max(1, Math.min(604, Number(verse.pageNumber) || state.currentPageNumber || 1));
             const lastGroup = pageGroups[pageGroups.length - 1];
             if (!lastGroup || lastGroup.pageNumber !== pNum) {
               pageGroups.push({
